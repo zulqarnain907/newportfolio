@@ -1,31 +1,73 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+// import { QueryClient,  } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import Projects from "./pages/Projects";
-import AboutPage from "./pages/AboutPage";
-import SkillsPage from "./pages/SkillsPage";
-import LearnToCodePage from "./pages/LearnToCodePage";
-import TeachingPage from "./pages/TeachingPage";
-import ContactPage from "./pages/ContactPage";
-import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient();
+import AboutPage from "./pages/AboutPage";
+
+// import LearnToCodePage from "./pages/LearnToCodePage";
+import TeachingPage from "./pages/TeachingPage";
+import AllCompilers from "./pages/compilers/All compilers/AllCompilers"
+import InterviewPreparation from "./pages/interview-preparation/InterviewPreparation"
+import NotFound from "./pages/NotFound";
+import LearnSkill from "./pages/LearnCode/LearnCodingLayout";
+import LoginPage from "./pages/Auth/LoginPage";
+import Signup from "./pages/Auth/SignUpPage";
+
+import SelectSkills from "./pages/LearnCode/SelecttoLearn";
+import JavaScriptIntroPage from "./pages/LearnCode/Programming/javascript/jsIntro";
+import { Navbar } from "./components/layout/Navbar";
+import { Footer } from "./components/layout/Footer";
+// const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
+  
     <BrowserRouter>
+   <div className="pb-16">  <Navbar /></div>
       <Routes>
+       
         <Route path="/" element={<Index />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/skills" element={<SkillsPage />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/learnToCode" element={<LearnToCodePage />} />
+        <Route path="/coding/:Skill/:Topic" element={<LearnSkill/>} />
+        <Route path="/startToLearn" element={<SelectSkills />} />
+       
+        
+       
         <Route path="/teaching" element={<TeachingPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        
+
+{/* Auth */}
+<Route path="/login" element={<LoginPage/>}/>
+<Route path="/signup" element={<Signup/>}/>
+
+
+{/* javascript */}
+        {/* <Route path="javascript/javascriptIntroduction" element={<IntroductionToJavaScript />} /> */}
+
         <Route path="*" element={<NotFound />} />
+
+
+
+
+{/* javascript tutorial*/}
+
+<Route path="/javascriptIntroduction" element={<JavaScriptIntroPage/>}/>
+
+
+{/* all compilers */}
+
+<Route path="/all-compilers" element={<AllCompilers/>}/>
+
+
+
+
+ {/* interview preparation */}
+
+ <Route path="/interview-preparation" element={<InterviewPreparation/>} />
+ 
       </Routes>
+      <Footer/>
     </BrowserRouter>
-  // </QueryClientProvider>
+
 );
 
 export default App;

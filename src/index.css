@@ -8,6 +8,7 @@
 
 @layer base {
   :root {
+    
     --background: 220 20% 97%;
     --foreground: 220 20% 10%;
 
@@ -53,6 +54,7 @@
     --sidebar-accent-foreground: 220 20% 10%;
     --sidebar-border: 220 15% 88%;
     --sidebar-ring: 142 76% 45%;
+    
   }
 
   .dark {
@@ -153,5 +155,14 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -1,48 +1,102 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Terminal } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X, Terminal, MenuIcon, } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { cn } from "../../lib/utils";
+const  skills= [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Vue.js",
+  "Angular",
+  "Tailwind CSS",
+  "Bootstrap",
+  "SASS",  "Node.js",
+  "Express.js",
+  "NestJS",
+  "Java",
+  "Spring Boot",
+  "Python",
+  "Django",
+  "Flask",
+  "PHP",
+  "Laravel",
+  "Ruby on Rails","SQL Basics",
+  "MySQL",
+  "PostgreSQL",
+  "MongoDB",
+  "Redis",
+  "Firebase",
+  "SQLite","React Native",
+  "Flutter",
+  "Android (Java)",
+  "Android (Kotlin)",
+  "iOS (Swift)",
+ "Git",
+  "GitHub",
+  "Docker",
+  "Kubernetes",
+  "AWS",
+  "Azure",
+  "Google Cloud",
+  "CI/CD",
+  "Linux Basics",
+  "Nginx", "Data Structures",
+  "Algorithms",
+  "OOP Concepts",
+  "Design Patterns",
+  "Operating Systems",
+  "Computer Networks",
+  "Database Design",
+];
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/skills", label: "Skills" },
-  { href: "/projects", label: "Projects" },
-  { href: "/learnToCode", label: "Learn to Code" },
-  { href: "/teaching", label: "Teaching" },
-  { href: "/contact", label: "Contact" },
+   { href: "/startToLearn", label: "Coding Tutorials" },
+  { href: "/about", label: "About Me" },
+  { href: "/all-compilers", label: "Compilers" },
+  
+
+{ href: "/interview-preparation", label: "Interview Preparation" },
+ 
+   
+
+  
 ];
 
 export function Navbar() {
+  const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 glass-card">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-gray-700">
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link
-            to="/"
-            className="flex items-center gap-2 text-xl font-bold font-mono"
+        
+          <div
+            className="flex items-center gap-5 text-xl cursor-pointer font-bold font-mono"
           >
-            <Terminal className="w-6 h-6 text-primary" />
-            <span className="gradient-text">zulqarnain</span>
+              <MenuIcon  className="w-6 h-6 text-primary " />
+            <Terminal      className="w-6 h-6 text-primary" />
+            <span onClick={()=>navigate("/")} className="gradient-text">zulqarnain</span>
             <span className="text-primary animate-blink">_</span>
-          </Link>
+          </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8 ">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary relative",
+                  "text-sm font-medium transition-colors hover:text-green-500  relative",
                   location.pathname === link.href
                     ? "text-primary"
-                    : "text-muted-foreground"
+                    : "text-white"
                 )}
               >
                 {link.label}
@@ -54,12 +108,17 @@ export function Navbar() {
           </div>
 
           {/* CTA Button */}
-          <div className="hidden md:block">
-            <a href="#contact">
-              <Button className="glow-primary font-mono">
-                Get In Touch
+          <div className="hidden md:block ">
+            
+              
+                <Button onClick={()=>navigate("/login")}
+                className="glow-primary font-mono mx-3">
+                Login
+              </Button>  <Button onClick={()=>navigate("/signup")}
+               className="glow-primary font-mono">
+                Sign Up
               </Button>
-            </a>
+          
           </div>
 
           {/* Mobile Menu Button */}
@@ -85,21 +144,37 @@ export function Navbar() {
                     "text-sm font-medium transition-colors hover:text-primary py-2",
                     location.pathname === link.href
                       ? "text-primary"
-                      : "text-muted-foreground"
+                      : "text-white"
                   )}
                 >
                   {link.label}
                 </Link>
               ))}
-              <a href="#contact" onClick={() => setIsOpen(false)}>
-                <Button className="mt-2 glow-primary font-mono w-full">
-                  Get In Touch
+             <Button onClick={()=>{navigate("/login")
+
+setIsOpen(!isOpen)
+
+             }}
+              className="mt-2 glow-primary font-mono w-full">
+                 Login
                 </Button>
-              </a>
+                <Button onClick={()=>navigate("/signup")}
+                 className="mt-2 glow-primary font-mono w-full">
+                  Sign Up
+                </Button>
             </div>
           </div>
         )}
       </nav>
+      
+      <div className="flex p-2 text-gray-800 cursor-pointer gap-7 text-md border overflow-x-auto whitespace-nowrap scrollbar-hide bg-white">
+  {skills.map((skill, index) => (
+    <span onClick={()=>navigate(`/${skill}`)} key={index} className="inline-block">
+      {skill}
+    </span>
+  ))}
+</div>
+
     </header>
   );
 }

@@ -1,10 +1,10 @@
 import { Navbar } from "../components/layout/Navbar";
-import { Footer } from "../components/layout/Footer";
+
 import { Hero } from "../components/section/Hero";
 import { About } from "../components/section/About";
-import { Skills } from "../components/section/Skills";
+// import { Skills } from "../components/section/Skills";
 import { FeaturedProjects } from "../components/section/FeaturedProjects";
-import { Contact } from "../components/section/Contact";
+// import { Contact } from "../components/section/Contact";
 
 const Index = () => {
   return (
@@ -13,11 +13,11 @@ const Index = () => {
       <main>
         <Hero />
         <About />
-        <Skills />
+     
         <FeaturedProjects />
-        <Contact />
+       
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 };

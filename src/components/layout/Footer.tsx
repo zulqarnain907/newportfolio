@@ -1,53 +1,74 @@
-import { Github, Linkedin, Mail, Terminal } from "lucide-react";
-import { bio } from "../../data/portfolio";
+import { Link } from "react-router-dom";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border bg-card/50">
-      <div className="container mx-auto px-4 py-12">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <div className="flex items-center gap-2 font-mono">
-            <Terminal className="w-5 h-5 text-primary" />
-            <span className="gradient-text font-bold">zulqarnain</span>
-          </div>
+    <footer className="bg-[#282A35] text-[#E7E9EB] text-sm">
+      {/* Top Section */}
+      <div className="max-w-7xl mx-auto px-6 py-2 grid grid-cols-2 md:grid-cols-4 gap-8">
 
-          {/* Social Links */}
-          <div className="flex items-center gap-4">
-            <a
-              href={bio.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors hover:glow-primary"
-              aria-label="GitHub"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href={bio.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors hover:glow-accent"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a
-              href={`mailto:${bio.email}`}
-              className="p-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors hover:glow-primary"
-              aria-label="Email"
-            >
-              <Mail className="w-5 h-5" />
-            </a>
-          </div>
+        {/* Learn */}
+        <div>
+          <h4 className="font-bold mb-4 text-white">Learn</h4>
+          <ul className="space-y-2">
+            <li><Link to="/learn/html" className="hover:underline">HTML</Link></li>
+            <li><Link to="/learn/css" className="hover:underline">CSS</Link></li>
+            <li><Link to="/learn/javascript" className="hover:underline">JavaScript</Link></li>
+            <li><Link to="/learn/react" className="hover:underline">React</Link></li>
+            <li><Link to="/learn/python" className="hover:underline">Python</Link></li>
+          </ul>
+        </div>
 
-          {/* Copyright */}
-          <p className="text-sm text-muted-foreground font-mono">
-            <span className="text-code-comment">// </span>
-            {currentYear} {bio.name}
+        {/* Tutorials */}
+        <div>
+          <h4 className="font-bold mb-4 text-white">Tutorials</h4>
+          <ul className="space-y-2">
+            <li><Link to="/tutorials/java" className="hover:underline">Java</Link></li>
+            <li><Link to="/tutorials/node" className="hover:underline">Node.js</Link></li>
+            <li><Link to="/tutorials/sql" className="hover:underline">SQL</Link></li>
+            <li><Link to="/tutorials/git" className="hover:underline">Git</Link></li>
+            <li><Link to="/tutorials/docker" className="hover:underline">Docker</Link></li>
+          </ul>
+        </div>
+
+        {/* References */}
+        <div>
+          <h4 className="font-bold mb-4 text-white">References</h4>
+          <ul className="space-y-2">
+            <li><Link to="/reference/html" className="hover:underline">HTML Reference</Link></li>
+            <li><Link to="/reference/css" className="hover:underline">CSS Reference</Link></li>
+            <li><Link to="/reference/js" className="hover:underline">JavaScript Reference</Link></li>
+            <li><Link to="/reference/react" className="hover:underline">React API</Link></li>
+            <li><Link to="/reference/sql" className="hover:underline">SQL Reference</Link></li>
+          </ul>
+        </div>
+
+        {/* Tools */}
+        <div>
+          <h4 className="font-bold mb-4 text-white">Tools</h4>
+          <ul className="space-y-2">
+            <li><Link to="/compiler/html" className="hover:underline">HTML Compiler</Link></li>
+            <li><Link to="/compiler/js" className="hover:underline">JS Compiler</Link></li>
+            <li><Link to="/compiler/python" className="hover:underline">Python Compiler</Link></li>
+            <li><Link to="/compiler/java" className="hover:underline">Java Compiler</Link></li>
+            <li><Link to="/compiler/sql" className="hover:underline">SQL Editor</Link></li>
+          </ul>
+        </div>
+
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-[#3A3B45]">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#9AA0A6]">
+          <p>
+            © {year} zulqarnain.com • All rights reserved
           </p>
+          <div className="flex gap-4">
+            <Link to="/about" className="hover:underline">About</Link>
+            <Link to="/contact" className="hover:underline">Contact</Link>
+            <Link to="/privacy" className="hover:underline">Privacy Policy</Link>
+          </div>
         </div>
       </div>
     </footer>

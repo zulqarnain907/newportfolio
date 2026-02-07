@@ -2,7 +2,9 @@ import { ArrowDown, Github, Linkedin } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { bio } from "../../data/portfolio";
 
+
 export function Hero() {
+  
   return (
     <section className="min-h-screen flex items-center justify-center pt-20 pb-12 relative overflow-hidden">
       {/* Background effects */}
@@ -68,26 +70,13 @@ export function Hero() {
               </Button>
             </a>
             <div className="flex items-center gap-3">
-              <a
-                href={bio.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <Button variant="outline" size="icon" className="rounded-full">
-                  <Github className="w-5 h-5" />
-                </Button>
-              </a>
-              <a
-                href={bio.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <Button variant="outline" size="icon" className="rounded-full">
+             <button onClick={()=>window.open("https://github.com/zulqarnainthedev", "_blank")}><Github /></button>
+              
+                <Button onClick={()=>window.open("https://www.linkedin.com/in/zulqarnain-ahmad-775b6539b/", "_blank")}
+                 variant="outline" size="icon" className="rounded-full">
                   <Linkedin className="w-5 h-5" />
                 </Button>
-              </a>
+              
             </div>
           </div>
 

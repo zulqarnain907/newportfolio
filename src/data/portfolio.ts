@@ -39,7 +39,7 @@ export const bio: Bio = {
   name: "Zulqarnain",
   title: "Full Stack Developer & Tech Educator",
   tagline: "Crafting digital experiences. Teaching tomorrow's developers.",
-  company: "Tech Solutions",
+  company: "Sofyrus Technologies",
   location: "India",
   about: [
     "I'm a passionate full-stack developer with deep expertise in modern web technologies, specializing in building scalable, production-ready applications that make a real impact.",
@@ -177,3 +177,27 @@ export const portfolioService = {
     return projects.filter((p) => p.featured);
   },
 };
+export const skillsForSidebar = [{name:"React", Topics: ["Introduction", "Components", "Props & State", "Hooks", "Context API", "React Router", "Forms", "Lifecycle Methods", "Performance Optimization", "Testing"]}
+
+,{name:"Node.js", Topics: ["Getting Started", "Modules", "File System", "Events", "Streams", "Express.js", "Middleware", "REST APIs", "Authentication", "Testing"]}
+,{name:"JavaScript", Topics: ["Basics", "Functions", "Objects", "Arrays", "ES6+ Features", "Asynchronous JS", "DOM Manipulation", "Event Handling", "Error Handling", "Best Practices"]}]
+
+
+
+
+
+export const componentsOfTopicForspecificSkill ={
+  Topic:"React", components: [{topic: "introduction", componentName: "ReactIntroduction"},
+{topic: "components", componentName: "ReactComponents"},
+{topic: "props & state", componentName: "ReactPropsState"},
+{topic: "hooks", componentName: "ReactHooks"},
+{topic: "context api", componentName: "ReactContextAPI"},
+{topic: "react router", componentName: "ReactRouter"},
+{topic: "forms", componentName: "ReactForms"},
+{topic: "lifecycle methods", componentName: "ReactLifecycleMethods"},
+{topic: "performance optimization", componentName: "ReactPerformanceOptimization"},
+{topic: "testing", componentName: "ReactTesting"}]
+
+
+
+}
