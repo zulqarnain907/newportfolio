@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navbar } from "../../components/layout/Navbar";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -71,9 +71,9 @@ const Login = () => {
           <span className="cursor-pointer hover:text-yellow-400">
             Forgot password?
           </span>
-          <span className="cursor-pointer hover:text-yellow-400">
+          <Link to={"/signup"} className="cursor-pointer hover:text-yellow-400">
             Create account
-          </span>
+          </Link>
         </div>
 
       </div>

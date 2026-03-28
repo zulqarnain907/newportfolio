@@ -86,7 +86,7 @@ export function Hero() {
             className="inline-flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors animate-fade-in"
             style={{ animationDelay: "0.5s" }}
           >
-            <span className="text-sm font-mono">scroll down</span>
+            <span className="text-sm font-mono">Download Resume</span>
             <ArrowDown className="w-5 h-5 animate-bounce" />
           </a>
         </div>

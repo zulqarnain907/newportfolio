@@ -46,7 +46,7 @@ export const bio: Bio = {
     "With years of experience in the MERN stack, I architect robust solutions that handle real-world challenges. My focus is on writing clean, maintainable code that teams can build upon and scale.",
     "Beyond coding, I'm dedicated to teaching and mentoring the next generation of developers. I believe knowledge should be shared freely, helping others master technologies like React, Node.js, NestJS, and modern JavaScript.",
   ],
-  email: "contact@zulqarnain.dev",
+  email: "zulqarnainthedev@gmail.com",
   phone: "+91 7983757174",
   github: "https://github.com/zulqarnain",
   linkedin: "https://linkedin.com/in/zulqarnain",
