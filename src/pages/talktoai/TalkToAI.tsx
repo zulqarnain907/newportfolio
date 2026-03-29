@@ -124,7 +124,7 @@ const askClaude = async (
   history: { role: "user" | "assistant"; content: string }[],
   userMessage: string
 ): Promise<string> => {
-  const res = await fetch("http://localhost:3000/api/claude/chat", {
+  const res = await fetch("https://portfoliobackend-production-e15e.up.railway.app/api/claude/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

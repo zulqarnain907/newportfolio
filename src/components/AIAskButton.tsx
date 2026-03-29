@@ -174,7 +174,7 @@ export default function AIAskButton() {
     setLoading(true);
 
     try {
-      const { data } = await axios.post("http://localhost:3000/api/claude/ai-button", {
+      const { data } = await axios.post("https://portfoliobackend-production-e15e.up.railway.app/api/claude/ai-button", {
         model: "llama-3.3-70b-versatile",
         max_tokens: 2048, // increased for deeper explanations
         system: SYSTEM_PROMPT,
