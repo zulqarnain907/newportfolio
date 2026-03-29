@@ -264,7 +264,7 @@ function Glitch404() {
             "inset(0% 0 100% 0)",
           ],
         }}
-        transition={{ duration: 0.4, ease: "steps(4)", delay: 0.05 }}
+transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
       >
         404
       </motion.div>
@@ -291,7 +291,7 @@ function Glitch404() {
             "inset(0% 0 100% 0)",
           ],
         }}
-        transition={{ duration: 0.4, ease: "steps(3)", delay: 0.1 }}
+transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
       >
         404
       </motion.div>
@@ -476,11 +476,22 @@ const stagger = {
   visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
 };
 
-const rise = {
-  hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
+import type { Variants } from "framer-motion";
+
+const rise: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+    filter: "blur(8px)",
+  },
   visible: {
-    opacity: 1, y: 0, filter: "blur(0px)",
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1], // ✅ FIX
+    },
   },
 };
 

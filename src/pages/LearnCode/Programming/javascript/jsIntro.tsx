@@ -1,6 +1,5 @@
 import { useState } from "react";
 
-import { Footer } from "../../../../components/layout/Footer";
 import { Button } from "../../../../components/ui/button";
 import { 
   ChevronRight, 
@@ -198,32 +197,32 @@ const JavaScriptIntroPage = () => {
     }
   ];
 
-  const copyCode = (code) => {
+  const copyCode = (code:any) => {
     navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const codeExample1 = `<!DOCTYPE html>
-<html>
-<body>
+//   const codeExample1 = `<!DOCTYPE html>
+// <html>
+// <body>
 
-<h2>My First JavaScript</h2>
+// <h2>My First JavaScript</h2>
 
-<button type="button"
-onclick="document.getElementById('demo').innerHTML = Date()">
-Click me to display Date and Time.</button>
+// <button type="button"
+// onclick="document.getElementById('demo').innerHTML = Date()">
+// Click me to display Date and Time.</button>
 
-<p id="demo"></p>
+// <p id="demo"></p>
 
-</body>
-</html>`;
+// </body>
+// </html>`;
 
   const codeExample2 = `document.getElementById("demo").innerHTML = "Hello JavaScript";`;
 
   const codeExample3 = `document.getElementById("demo").style.fontSize = "35px";`;
 
-  const codeExample4 = `document.getElementById("demo").style.display = "none";`;
+  // const codeExample4 = `document.getElementById("demo").style.display = "none";`;
 
   return (
     <div className=" ">
@@ -643,27 +642,29 @@ Click me to display Date and Time.</button>
 
       {/* <Footer /> */}
 
-      <style jsx>{`
-        aside::-webkit-scrollbar {
-          width: 6px;
-        }
-        aside::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        aside::-webkit-scrollbar-thumb {
-          background: #04AA6D;
-          border-radius: 3px;
-        }
-        aside::-webkit-scrollbar-thumb:hover {
-          background: #059862;
-        }
-        code {
-          font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-        }
-        pre {
-          margin: 0;
-        }
-      `}</style>
+   <style>
+  {`
+    aside::-webkit-scrollbar {
+      width: 6px;
+    }
+    aside::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    aside::-webkit-scrollbar-thumb {
+      background: #04AA6D;
+      border-radius: 3px;
+    }
+    aside::-webkit-scrollbar-thumb:hover {
+      background: #059862;
+    }
+    code {
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    }
+    pre {
+      margin: 0;
+    }
+  `}
+</style>
     </div>
   );
 };

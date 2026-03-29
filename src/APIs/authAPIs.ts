@@ -5,7 +5,7 @@ import { AllAPIs } from "./APIs";
 
 
 
-export const login = async (email: string, password: string) => {
+export const loginAPICall = async (email: string, password: string) => {
   try {
     const response = await apiConnector("POST", AllAPIs.loginAPI, {
       email,
@@ -15,9 +15,9 @@ export const login = async (email: string, password: string) => {
     const expiryTime = Date.now() + expiresIn; // current time + 1 hour 
 
     console.log("LOGIN API RESPONSE............", response);
-    localStorage.setItem("userId", response.userId);
-    localStorage.setItem("accessToken", response.accessToken);
-    localStorage.setItem("refreshToken", response.refreshToken);
+ localStorage.setItem("userId", response.data.user.id);
+    localStorage.setItem("accessToken", response.data.accessToken);
+    // localStorage.setItem("refreshToken", response.refreshToken);
     localStorage.setItem("tokenExpiry", expiryTime.toString());
 
 

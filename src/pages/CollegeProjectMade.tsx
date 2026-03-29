@@ -54,7 +54,7 @@ const PROJECTS: Project[] = [
 ];
 
 const FEATURES = [
-  { icon: <Zap size={20} />, label: "Delivered in 3–5 Days", color: "#0ff" },
+  { icon: <Zap size={20} />, label: "Delivered in 15-20 Days", color: "#0ff" },
   { icon: <Star size={20} />, label: "Impresses Professors & Recruiters", color: "#fa0" },
   { icon: <Code2 size={20} />, label: "Clean, Documented Code", color: "#f0f" },
   { icon: <Layers size={20} />, label: "Mobile Responsive by Default", color: "#6f6" },
@@ -340,9 +340,17 @@ const PortfolioServicePage = () => {
     visible: { transition: { staggerChildren: 0.1 } },
   };
   const fadeUp = {
-    hidden: { opacity: 0, y: 40, filter: "blur(10px)" },
-    visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-  };
+  hidden: { opacity: 0, y: 40, filter: "blur(10px)" },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1] as const, // ✅ tuple type ban jaata hai
+    },
+  },
+};
 
   return (
     <div
@@ -483,7 +491,7 @@ const PortfolioServicePage = () => {
         <div className="mx-auto grid max-w-4xl grid-cols-3 gap-6 px-4 text-center">
           {[
             { val: 50, suf: "+", label: "Projects Delivered" },
-            { val: 3, suf: " Days", label: "Average Delivery" },
+            { val: 15, suf: " Days", label: "Average Delivery" },
             { val: 100, suf: "%", label: "Client Satisfaction" },
           ].map((s) => (
             <motion.div

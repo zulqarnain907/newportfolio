@@ -5,10 +5,6 @@ import { About } from "../components/section/About";
 import { Code, Heart, Lightbulb, Users } from "lucide-react";
 import { bio, skills} from "../data/portfolio";
 
-// import { Skills } from "../components/section/Skills";
-// import { FeaturedProjects } from "../components/section/FeaturedProjects";
-// import { Contact } from "../components/section/Contact";
-import { CustomCursor } from "./CollegeProjectMade";
 const Index = () => {
   const categories = [
     { key: "frontend", label: "Frontend", color: "primary" },

@@ -1,15 +1,30 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { loginAPICall } from "../../APIs/authAPIs";
 
 const Login = () => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  useEffect(() => {
+    if(localStorage.getItem("accessToken")){
+      navigate("/profile");
+    }
+  }, [navigate]);
 
-  const handleLogin = (e:{email:string, password:string}) => {
+  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Email:", email);
-    console.log("Password:", password);
+  loginAPICall(email, password).then((response) => {
+    console.log("response", response);
+    
+      if (response.success) {
+       localStorage.setItem("userData",JSON.stringify(response))
+        navigate("/profile");
+      } else {
+        alert("Login failed. Please check your credentials.");
+      }})
   };
+
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#0f172a] text-white">

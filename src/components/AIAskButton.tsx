@@ -1,5 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { X, RefreshCw, Send, Sparkles } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import axios from "axios";
+import { X, RefreshCw, Send, Sparkles, GripHorizontal } from "lucide-react";
 
 interface Message {
   role: "user" | "assistant";
@@ -7,13 +8,71 @@ interface Message {
 }
 
 const SUGGESTIONS = [
-  "Explain async/await",
+  "Explain async/await in detail",
   "How does useEffect work?",
   "What is a closure?",
 ];
 
-// Simple renderer: splits on ```code blocks``` and renders them distinctly
+const skills = [
+  "HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Angular",
+  "Tailwind CSS", "Bootstrap", "SASS", "Node.js", "Express.js", "NestJS", "Java",
+  "Spring Boot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby on Rails",
+  "SQL Basics", "MySQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", "SQLite",
+  "React Native", "Flutter", "Android (Java)", "Android (Kotlin)", "iOS (Swift)",
+  "Git", "GitHub", "Docker", "Kubernetes", "AWS", "Azure", "Google Cloud",
+  "CI/CD", "Linux Basics", "Nginx", "Data Structures", "Algorithms", "OOP Concepts",
+  "Design Patterns", "Operating Systems", "Computer Networks", "Database Design",
+];
+
+const SYSTEM_PROMPT = `Aap ek experienced software engineering teacher hain jo apne students ko deeply samjhana chahte hain.
+
+Aap sirf inhi topics par answer dete hain:
+${skills.join(", ")}
+
+RULES jo aap strictly follow karte hain:
+
+1. TOPIC CHECK: Agar student ka question upar diye gaye topics mein se kisi se bhi related nahi hai, toh sirf yeh reply karo — kuch aur mat likho:
+   "Yeh topic hamare curriculum se bahar hai. Lekin agar aap kisi bhi topic par deeply baat karna chahte hain, toh aap yahan ja sakte hain → [AI se baat karo](/talk-to-ai)"
+
+2. DEPTH: Agar topic allowed hai, toh bahut detail mein explain karo:
+   - Pehle concept ko simple words mein batao
+   - Phir ek real-world analogy do
+   - Phir code example do
+   - Phir common mistakes batao jo beginners karte hain
+   - Aur end mein ek quick summary do
+
+3. LANGUAGE: Hinglish mein explain karo (Hindi + English mix). Lekin "yaar" word kabhi mat use karna. Teacher ki tarah baat karo — respectful, clear, aur encouraging.
+
+4. CODE: Code blocks hamesha triple backticks mein likho. Code English mein hoga, sirf explanation Hinglish mein.
+
+5. TONE: Aap ek patient teacher hain. Student ko kabhi bhi rush feel na ho. Har concept clearly step-by-step explain karo.`;
+
+const MIN_WIDTH = 320;
+const MAX_WIDTH = 700;
+const MIN_HEIGHT = 400;
+const MAX_HEIGHT = 800;
+const DEFAULT_WIDTH = 370;
+const DEFAULT_HEIGHT = 500;
+
+// Renders markdown code blocks + clickable [text](link) style links
 function MessageContent({ text }: { text: string }) {
+  const renderWithLinks = (str: string) =>
+    str.split(/(\[.*?\]\(.*?\))/g).map((chunk, i) => {
+      const match = chunk.match(/\[(.*?)\]\((.*?)\)/);
+      if (match) {
+        return (
+          <a
+            key={i}
+            href={match[2]}
+            className="text-violet-400 underline underline-offset-2 hover:text-violet-300 transition-colors"
+          >
+            {match[1]}
+          </a>
+        );
+      }
+      return <span key={i}>{chunk}</span>;
+    });
+
   const parts = text.split(/(```[\s\S]*?```)/g);
   return (
     <>
@@ -31,7 +90,7 @@ function MessageContent({ text }: { text: string }) {
         }
         return (
           <span key={i} className="whitespace-pre-wrap">
-            {part}
+            {renderWithLinks(part)}
           </span>
         );
       })}
@@ -44,6 +103,14 @@ export default function AIAskButton() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // ── Resize state ──
+  const [size, setSize] = useState({ width: DEFAULT_WIDTH, height: DEFAULT_HEIGHT });
+  const isResizing = useRef(false);
+  const resizeDir = useRef<"both" | "horizontal" | "vertical">("both");
+  const startPos = useRef({ x: 0, y: 0 });
+  const startSize = useRef({ width: DEFAULT_WIDTH, height: DEFAULT_HEIGHT });
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -55,6 +122,48 @@ export default function AIAskButton() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  // ── Resize mouse handlers ──
+  const onMouseMove = useCallback((e: MouseEvent) => {
+    if (!isResizing.current) return;
+    const dx = startPos.current.x - e.clientX;
+    const dy = startPos.current.y - e.clientY;
+
+    if (resizeDir.current === "both" || resizeDir.current === "horizontal") {
+      const newWidth = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, startSize.current.width + dx));
+      setSize((s) => ({ ...s, width: newWidth }));
+    }
+    if (resizeDir.current === "both" || resizeDir.current === "vertical") {
+      const newHeight = Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, startSize.current.height + dy));
+      setSize((s) => ({ ...s, height: newHeight }));
+    }
+  }, []);
+
+  const onMouseUp = useCallback(() => {
+    isResizing.current = false;
+    document.body.style.cursor = "";
+    document.body.style.userSelect = "";
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+    return () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+    };
+  }, [onMouseMove, onMouseUp]);
+
+  const startResize = (e: React.MouseEvent, dir: "both" | "horizontal" | "vertical") => {
+    e.preventDefault();
+    isResizing.current = true;
+    resizeDir.current = dir;
+    startPos.current = { x: e.clientX, y: e.clientY };
+    startSize.current = { ...size };
+    document.body.style.cursor =
+      dir === "both" ? "nw-resize" : dir === "horizontal" ? "ew-resize" : "ns-resize";
+    document.body.style.userSelect = "none";
+  };
+
   const sendMessage = async (overrideInput?: string) => {
     const text = (overrideInput ?? input).trim();
     if (!text || loading) return;
@@ -65,39 +174,25 @@ export default function AIAskButton() {
     setLoading(true);
 
     try {
-      // ✅ FIX: calls /api/claude on your own server to avoid CORS.
-      // Vite proxies /api/claude → https://api.anthropic.com/v1/messages
-      // See vite.config.ts setup below.
-      const response = await fetch("/api/claude", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
-          max_tokens: 1000,
-          system:
-            "You are a helpful coding assistant embedded in a developer learning platform. Be concise, clear, and friendly. Format code in triple backtick blocks.",
-          messages: newMessages,
-        }),
+      const { data } = await axios.post("http://localhost:3000/api/claude/ai-button", {
+        model: "llama-3.3-70b-versatile",
+        max_tokens: 2048, // increased for deeper explanations
+        system: SYSTEM_PROMPT,
+        messages: newMessages,
       });
 
-      if (!response.ok) {
-        const err = await response.text();
-        throw new Error(err);
-      }
-
-      const data = await response.json();
-      const reply =
-        data?.content?.find((b: any) => b.type === "text")?.text ??
-        "No response received.";
+      const reply: string =
+        data?.data?.content?.find((b: { type: string; text: string }) => b.type === "text")?.text ??
+        "Kuch technical issue aa gaya. Dobara try kijiye.";
 
       setMessages([...newMessages, { role: "assistant", content: reply }]);
-    } catch (e: any) {
+    } catch (e: unknown) {
+      const errorMsg = axios.isAxiosError(e)
+        ? e.response?.data?.message ?? e.message
+        : "Server se connection mein problem aa gayi.";
       setMessages([
         ...newMessages,
-        {
-          role: "assistant",
-          content: `Error: ${e?.message ?? "Something went wrong. Check your API proxy setup."}`,
-        },
+        { role: "assistant", content: `Error: ${errorMsg}` },
       ]);
     } finally {
       setLoading(false);
@@ -128,7 +223,6 @@ export default function AIAskButton() {
         ) : (
           <Sparkles className="w-5 h-5 text-white" />
         )}
-        {/* Pulse ring — only when closed */}
         {!isOpen && (
           <span className="absolute inset-0 rounded-full bg-violet-500 opacity-50 animate-ping" />
         )}
@@ -136,7 +230,32 @@ export default function AIAskButton() {
 
       {/* ── Chat Panel ── */}
       {isOpen && (
-        <div className="fixed bottom-28 right-7 z-[9998] w-[370px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[calc(100vh-8rem)] bg-gray-900 border border-gray-700/60 rounded-2xl flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200">
+        <div
+          style={{ width: size.width, height: size.height }}
+          className="fixed bottom-28 right-7 z-[9998] bg-gray-900 border border-gray-700/60 rounded-2xl flex flex-col shadow-2xl overflow-hidden animate-in fade-in slide-in-from-bottom-3 duration-200"
+        >
+          {/* ── TOP-LEFT corner: resize both axes ── */}
+          <div
+            onMouseDown={(e) => startResize(e, "both")}
+            className="absolute top-0 left-0 w-5 h-5 z-10 cursor-nw-resize group"
+            title="Drag to resize"
+          >
+            <div className="absolute top-1.5 left-1.5 w-1.5 h-1.5 rounded-full bg-gray-600 group-hover:bg-violet-400 transition-colors" />
+          </div>
+
+          {/* ── LEFT edge: resize width only ── */}
+          <div
+            onMouseDown={(e) => startResize(e, "horizontal")}
+            className="absolute left-0 top-5 bottom-5 w-2 z-10 cursor-ew-resize hover:bg-violet-500/20 transition-colors rounded-l-full"
+            title="Drag to resize width"
+          />
+
+          {/* ── TOP edge: resize height only ── */}
+          <div
+            onMouseDown={(e) => startResize(e, "vertical")}
+            className="absolute top-0 left-5 right-5 h-2 z-10 cursor-ns-resize hover:bg-violet-500/20 transition-colors rounded-t-full"
+            title="Drag to resize height"
+          />
 
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 bg-gray-800/80 border-b border-gray-700/60 shrink-0">
@@ -145,18 +264,31 @@ export default function AIAskButton() {
                 <Sparkles className="w-4 h-4 text-white" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white leading-none">AI Assistant</p>
-                <p className="text-[11px] text-gray-400 mt-0.5">Powered by Claude</p>
+                <p className="text-sm font-semibold text-white leading-none">AI Teacher</p>
+                <p className="text-[11px] text-gray-400 mt-0.5">Powered by Groq</p>
               </div>
             </div>
-            <button
-              onClick={() => setMessages([])}
-              className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs border border-gray-600 hover:border-gray-400 rounded-lg px-2.5 py-1.5 transition-colors"
-              title="Clear chat"
-            >
-              <RefreshCw className="w-3 h-3" />
-              Clear
-            </button>
+
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] text-gray-600 font-mono select-none">
+                {size.width}×{size.height}
+              </span>
+              <button
+                onClick={() => setSize({ width: DEFAULT_WIDTH, height: DEFAULT_HEIGHT })}
+                className="text-gray-500 hover:text-gray-300 transition-colors"
+                title="Reset size"
+              >
+                <GripHorizontal className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => setMessages([])}
+                className="flex items-center gap-1.5 text-gray-400 hover:text-white text-xs border border-gray-600 hover:border-gray-400 rounded-lg px-2.5 py-1.5 transition-colors"
+                title="Clear chat"
+              >
+                <RefreshCw className="w-3 h-3" />
+                Clear
+              </button>
+            </div>
           </div>
 
           {/* Messages */}
@@ -166,9 +298,13 @@ export default function AIAskButton() {
             {messages.length === 0 && (
               <div className="flex flex-col items-center justify-center h-full text-center gap-2 px-4">
                 <div className="text-3xl mb-1">✦</div>
-                <p className="text-white font-semibold text-base">Ask me anything</p>
+                <p className="text-white font-semibold text-base">Kuch bhi poochh sakte hain</p>
                 <p className="text-gray-400 text-sm leading-relaxed">
-                  Questions about code, concepts, or debugging — I'm here to help.
+                  Aap ko jo bhi concept samajhna ho — main step-by-step explain karunga.
+                </p>
+                <p className="text-gray-600 text-xs mt-1 flex items-center gap-1">
+                  <GripHorizontal className="w-3 h-3" />
+                  Left / top edge drag karke panel resize kar sakte hain
                 </p>
                 <div className="flex flex-col gap-2 w-full mt-3">
                   {SUGGESTIONS.map((s) => (
@@ -194,7 +330,7 @@ export default function AIAskButton() {
               >
                 {msg.role === "assistant" && (
                   <span className="text-[10px] font-bold text-violet-400 tracking-widest uppercase px-1">
-                    ✦ Claude
+                    ✦ AI Teacher
                   </span>
                 )}
                 <div
@@ -213,7 +349,7 @@ export default function AIAskButton() {
             {loading && (
               <div className="self-start flex flex-col gap-1 max-w-[88%]">
                 <span className="text-[10px] font-bold text-violet-400 tracking-widest uppercase px-1">
-                  ✦ Claude
+                  ✦ AI Teacher
                 </span>
                 <div className="bg-gray-800 border border-gray-700/60 rounded-2xl rounded-bl-sm px-4 py-3 flex gap-1.5 items-center">
                   {[0, 150, 300].map((delay) => (
@@ -237,7 +373,7 @@ export default function AIAskButton() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask a question… (Enter to send)"
+              placeholder="Apna sawaal likhein… (Enter to send)"
               rows={1}
               disabled={loading}
               className="flex-1 bg-gray-700/60 border border-gray-600 hover:border-gray-500 focus:border-violet-500 rounded-xl text-white placeholder-gray-400 text-sm px-3.5 py-2.5 resize-none outline-none transition-colors max-h-28 overflow-y-auto"

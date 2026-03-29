@@ -35,7 +35,7 @@ const App = () => (
        <Route path="/profile" element={<ProfilePage />} />
 
       {/* JavaScript tutorial */}
-      <Route path="/javascriptIntroduction" element={<JavaScriptIntroPage />} />
+      <Route path="/JavaScript" element={<JavaScriptIntroPage />} />
 
       {/* All compilers */}
       <Route path="/all-compilers" element={<AllCompilers />} />

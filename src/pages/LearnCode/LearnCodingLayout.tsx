@@ -1,6 +1,4 @@
 
-import { useState } from "react";
-
 import { skillsForSidebar } from "../../data/portfolio";
 import JavaScriptIntroPage from "./Programming/javascript/jsIntro";
 
@@ -8,7 +6,7 @@ const SelectToLearn = () => {
   const urlSkill = "React";
   
 
-  const [isOpenNav, setIsOpenNav] = useState(true);
+  // const [isOpenNav, setIsOpenNav] = useState(true);
 
   const selectedSkillTopics =
     skillsForSidebar.find((skill) => skill.name === urlSkill)?.Topics || [];
@@ -25,7 +23,7 @@ const selectedTopic = skillsForSidebar.find((skill) => skill.name === urlSkill)?
       <div className="flex mt-20 min-h-screen text-black">
 
         {/* SIDEBAR */}
-        {isOpenNav && (
+        {/* {isOpenNav && ( */}
           <div className="lg:w-72 sm:w-20 border-r border-gray-300">
             <div>{selectedTopic}</div>
             {selectedSkillTopics.map((topic, index) => (
@@ -37,7 +35,7 @@ const selectedTopic = skillsForSidebar.find((skill) => skill.name === urlSkill)?
               </div>
             ))}
           </div>
-        )}
+        {/* )} */}
 
         {/* CONTENT AREA */}
         <div className="flex-1 p-">

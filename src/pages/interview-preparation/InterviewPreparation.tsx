@@ -17,6 +17,7 @@ import {
   Filter,
   ArrowRight
 } from "lucide-react";
+import { Footer } from "../../components/layout/Footer";
 
 const InterviewTopicsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -391,6 +392,7 @@ const InterviewTopicsPage = () => {
           </div>
         </div>
       </section>
+      <Footer/>
 
     </div>
   );

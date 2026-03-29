@@ -2,6 +2,7 @@ import { Button } from "../../components/ui/button";
 import { Code, Play, BookOpen, Trophy, Users, Clock, ArrowRight, Star, CheckCircle, TrendingUp, Award, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState, useRef } from "react";
+import { Footer } from "../../components/layout/Footer";
 
 
 const LearnToCodePage = () => {
@@ -635,6 +636,7 @@ const LearnToCodePage = () => {
           animation-name: slide-in-from-bottom-12;
         }
       `}</style>
+      <Footer/>
     </div>
   );
 };
