@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
+import { BASE_URL } from "../../APIs/APIs";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Message {
@@ -124,7 +125,7 @@ const askClaude = async (
   history: { role: "user" | "assistant"; content: string }[],
   userMessage: string
 ): Promise<string> => {
-  const res = await fetch("https://portfoliobackend-production-e15e.up.railway.app/api/claude/chat", {
+  const res = await fetch(`${BASE_URL}/claude/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
