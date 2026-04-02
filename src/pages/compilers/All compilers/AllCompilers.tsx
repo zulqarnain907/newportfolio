@@ -406,7 +406,7 @@ const CompilerPage = () => {
 
   // ─── Render ───────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen mt-16 bg-[#0a0e1a] text-white pt-20 p-4 md:p-6 font-mono">
+    <div className="min-h-screen mt-24 bg-[#0a0e1a]  text-white pt-20 p-4 md:p-6 font-mono">
 
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-5">

@@ -1,6 +1,7 @@
-import { ArrowDown, Github, Linkedin } from "lucide-react";
+import { ArrowDown, Github,  Linkedin } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { bio } from "../../data/portfolio";
+import { Link } from "react-router-dom";
 
 
 export function Hero() {
@@ -64,11 +65,16 @@ export function Hero() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 animate-fade-in"
             style={{ animationDelay: "0.4s" }}
           >
-            <a href="#projects">
-              <Button size="lg" className="glow-primary font-mono min-w-[180px]">
-                View My Work
+    
+              <Link to="/startToLearn">
+               <Button  size="lg" className="glow-primary font-mono min-w-[180px]">
+              Start Learning with coding Tutorials
+              
               </Button>
-            </a>
+              </Link>
+             
+            
+     
             <div className="flex items-center gap-3">
              <button onClick={()=>window.open("https://github.com/zulqarnainthedev", "_blank")}><Github /></button>
               
@@ -86,7 +92,7 @@ export function Hero() {
             className="inline-flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors animate-fade-in"
             style={{ animationDelay: "0.5s" }}
           >
-            <span className="text-sm font-mono">Download Resume</span>
+            <span className="text-sm font-mono">About Me</span>
             <ArrowDown className="w-5 h-5 animate-bounce" />
           </a>
         </div>

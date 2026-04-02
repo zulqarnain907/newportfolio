@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, X, Terminal, Camera, LogOut, User, Settings, ChevronDown } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { cn } from "../../lib/utils";
+import { storage } from "../../utils/getLocalstorageData";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface NavUser {
@@ -60,14 +61,17 @@ const getUserFromStorage = (): NavUser | null => {
 // ─── Skills ticker ─────────────────────────────────────────────────────────────
 const skills = [
   "HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Angular",
-  "Tailwind CSS", "Bootstrap", "SASS", "Node.js", "Express.js", "NestJS", "Java",
-  "Spring Boot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby on Rails",
+  "TailwindCSS",  "Node.js",  "NestJS", "Java",
+  "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby on Rails",
   "SQL Basics", "MySQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", "SQLite",
   "React Native", "Flutter", "Android (Java)", "Android (Kotlin)", "iOS (Swift)",
   "Git", "GitHub", "Docker", "Kubernetes", "AWS", "Azure", "Google Cloud",
   "CI/CD", "Linux Basics", "Nginx", "Data Structures", "Algorithms", "OOP Concepts",
   "Design Patterns", "Operating Systems", "Computer Networks", "Database Design",
 ];
+
+
+
 
 const navLinks = [
   { href: "/startToLearn",                          label: "Coding Tutorials" },
@@ -273,20 +277,24 @@ function MobileUserCard({
 
 // ─── Main Navbar ──────────────────────────────────────────────────────────────
 export function Navbar() {
+  const isSideBarOpen = storage.getItem("isSidebarOpen") === "true" || false;
   const navigate  = useNavigate();
   const location  = useLocation();
   const [isOpen,      setIsOpen]      = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [user,        setUser]        = useState<NavUser | null>(getUserFromStorage);
   const profileRef = useRef<HTMLDivElement>(null);
+const setSideBar = () => {
 
-  // Re-read user from storage whenever the route changes
-  // (covers: signup → profile redirect, login, etc.)
+  storage.getItem("isSidebarOpen") === "true" ? storage.setItem("isSidebarOpen", "false") : storage.setItem("isSidebarOpen", "true");
+  window.dispatchEvent(new Event("storage")); // Notify other tabs/components
+}
+
   useEffect(() => {
     setUser(getUserFromStorage());
   }, [location.pathname]);
 
-  // Close profile dropdown on outside click
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
@@ -450,18 +458,28 @@ export function Navbar() {
         )}
       </nav>
 
-      {/* Skills ticker */}
-      <div className="flex p-2 text-gray-700 cursor-pointer gap-7 text-sm border-t overflow-x-auto whitespace-nowrap scrollbar-hide bg-white">
-        {skills.map((skill, index) => (
-          <span
-            key={index}
-            onClick={() => navigate(`/${skill}`)}
-            className="inline-block hover:text-green-600 transition-colors"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
+  
+  
+
+<div className="flex items-center border-t bg-white overflow-hidden">
+  <button onClick={setSideBar}  className="md:hidden flex-shrink-0 flex items-center justify-center w-11 h-11 border-r border-gray-200 hover:bg-gray-100 transition-colors">
+    {isSideBarOpen ? <X className="size-5 text-gray-700" /> : <Menu className="size-5 text-gray-700" />}
+  </button>
+
+  <div className="flex gap-1.5 px-2.5 py-1.5 overflow-x-auto scrollbar-hide items-center">
+    {skills.map((skill, index) => (
+      <span
+        key={index}
+        onClick={() => navigate(`/${skill}`)}
+        className={`flex-shrink-0 px-3 py-1 rounded text-[12.5px] font-medium cursor-pointer whitespace-nowrap hover:opacity-80 transition-opacity ${
+           "bg-gray-200 text-gray-800"
+        }`}
+      >
+        {skill}
+      </span>
+    ))}
+  </div>
+</div>
     </header>
   );
 }

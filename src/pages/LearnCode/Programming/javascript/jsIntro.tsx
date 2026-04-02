@@ -5,7 +5,7 @@ import {
   ChevronRight, 
   ChevronLeft,
   Menu,
-  X,
+  
   Home,
   Book,
   Code,
@@ -14,14 +14,18 @@ import {
   ArrowRight,
   ExternalLink,
   Copy,
-  Check
+  Check,
+  X
 } from "lucide-react";
+import Sidebar from "../../../../components/section/SideBarSection";
 
 
 
 const JavaScriptIntroPage = () => {
+  const [activeItem, setActiveItem] = useState("JS Introduction");
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("JS Introduction");
+
   const [copied, setCopied] = useState(false);
 
   const sidebarSections = [
@@ -222,12 +226,10 @@ const JavaScriptIntroPage = () => {
 
   const codeExample3 = `document.getElementById("demo").style.fontSize = "35px";`;
 
-  // const codeExample4 = `document.getElementById("demo").style.display = "none";`;
 
   return (
-    <div className=" ">
-     {/* <div className="mb-28 f
-     "> <Navbar/></div> */}
+    <div className=" mt-24 ">
+   
 
     
       
@@ -240,61 +242,25 @@ const JavaScriptIntroPage = () => {
           />
         )}
 
-        {/* Sidebar */}
-        <aside className={`fixed left-0 top-1 h-[calc(100vh-4rem)] w-72 bg-[#E7E9EB] border-r border-gray-300 overflow-y-auto transform transition-transform duration-300 z-40  ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0 lg:sticky  lg:h-[calc(100vh-4rem)]`}>
-          <div className="p-4">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold flex items-center text-gray-800">
-                <Code className="w-5 h-5 mr-2 text-[#04AA6D]" />
-                JavaScript Tutorial
-              </h2>
-              <button 
-                onClick={() => setSidebarOpen(false)}
-                className="lg:hidden p-1 text-gray-600 hover:text-gray-900 transition-colors"
-                aria-label="Close sidebar"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {sidebarSections.map((section, index) => (
-              <div key={index} className="mb-6">
-                <h3 className="text-xs font-bold text-gray-800 mb-2 px-3 py-2 bg-gray-200 rounded">
-                  {section.title}
-                </h3>
-                <ul className="space-y-1">
-                  {section.items.map((item, itemIndex) => (
-                    <li key={itemIndex}>
-                      <button
-                        onClick={() => {
-                          setActiveSection(item);
-                          setSidebarOpen(false);
-                        }}
-                        className={`w-full text-left px-3 py-2 rounded text-sm transition-all ${
-                          activeSection === item 
-                            ? 'bg-[#04AA6D] text-white font-medium' 
-                            : 'text-gray-700 hover:bg-gray-200'
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </aside>
-
+  
+ <Sidebar
+        sections={sidebarSections}
+        loading={false}
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        activeItem={activeItem}
+        onItemClick={(item) => setActiveItem(item)}
+        title="JavaScript Tutorial"
+        icon={<Code className="w-5 h-5 text-[#04AA6D]" />}
+        accentBgClass="bg-[#04AA6D]"   // optional – swap colour per use-site
+      />
         {/* Mobile Sidebar Toggle */}
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed bottom-6 right-6 lg:hidden z-50 p-3 bg-[#04AA6D] text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
+          className="fixed bottom- right- lg:hidden z-50 p-3 bg-[#04AA6D] text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
           aria-label="Toggle sidebar"
         >
-          <Menu className="w-6 h-6" />
+          {sidebarOpen ? <X className="size-4" /> : <Menu className="size-4" />}
         </button>
 
         {/* Main Content */}
@@ -316,7 +282,7 @@ const JavaScriptIntroPage = () => {
                 JS HOME
               </Button>
               <Button variant="outline" size="sm" className="font-mono bg-[#04AA6D] text-white border-[#04AA6D] hover:bg-[#059862] hover:text-white">
-                JS Where To
+               Next Topic
                 <ChevronRight className="w-4 h-4 ml-1" />
               </Button>
             </div>
@@ -442,24 +408,7 @@ const JavaScriptIntroPage = () => {
               </section>
 
               {/* JavaScript Can Change HTML Attribute Values */}
-              <section className="mb-8">
-                <h2 className="text-2xl font-bold mb-4 flex items-center text-gray-900">
-                  <span className="w-2 h-8 bg-[#04AA6D] mr-3 rounded"></span>
-                  JavaScript Can Change HTML Attribute Values
-                </h2>
-                <p className="text-gray-700 leading-relaxed mb-4">
-                  In this example JavaScript changes the value of the <code className="bg-gray-200 px-2 py-1 rounded text-sm text-gray-900">src</code> (source) attribute of an <code className="bg-gray-200 px-2 py-1 rounded text-sm text-gray-900">&lt;img&gt;</code> tag:
-                </p>
-                
-                <div className="my-6 bg-[#E7E9EB] p-6 rounded-lg">
-                  <div className="flex items-center justify-center mb-4">
-                    <div className="text-6xl">💡</div>
-                  </div>
-                  <p className="text-center text-sm text-gray-700 m-0">
-                    The Light Bulb example demonstrates how JavaScript can change HTML attributes
-                  </p>
-                </div>
-              </section>
+        
 
               {/* JavaScript Can Change HTML Styles */}
               <section className="mb-8">
@@ -596,7 +545,7 @@ const JavaScriptIntroPage = () => {
                   JS HOME
                 </Button>
                 <Button className="font-mono bg-[#04AA6D] hover:bg-[#059862] text-white border-0">
-                  JS Where To
+                 Next Topic
                   <ChevronRight className="w-4 h-4 ml-2" />
                 </Button>
               </div>
@@ -608,13 +557,13 @@ const JavaScriptIntroPage = () => {
                     <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-4">
                       <Play className="w-6 h-6 text-[#04AA6D]" />
                     </div>
-                    <h3 className="font-bold text-lg text-gray-900">Test Yourself With Exercises</h3>
+                    <h3 className="font-bold text-lg text-gray-900">Test Yourself With JS Compiler</h3>
                   </div>
                   <p className="text-sm text-gray-700 mb-4">
-                    Practice what you've learned with interactive exercises
+                    Practice what you've learned with interactive  exercises and real-time Copiler execution
                   </p>
                   <Button className="w-full font-mono bg-[#04AA6D] hover:bg-[#059862] text-white border-0">
-                    Start Exercise
+                    Start Practice with JS compiler
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
@@ -624,14 +573,13 @@ const JavaScriptIntroPage = () => {
                     <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-4">
                       <Book className="w-6 h-6 text-[#04AA6D]" />
                     </div>
-                    <h3 className="font-bold text-lg text-gray-900">JavaScript Reference</h3>
+                    <h3 className="font-bold text-lg text-gray-900">JavaScript Interveiw Preparation</h3>
                   </div>
                   <p className="text-sm text-gray-700 mb-4">
-                    Get certified by completing a course and gain credentials
+                    Prepare for your next JavaScript interview with curated questions and detailed explanations.
                   </p>
                   <Button className="w-full font-mono bg-[#04AA6D] hover:bg-[#059862] text-white border-0">
-                    View Reference
-                    <ExternalLink className="w-4 h-4 ml-2" />
+                    Start interview preparation                    <ExternalLink className="w-4 h-4 ml-2" />
                   </Button>
                 </div>
               </div>
