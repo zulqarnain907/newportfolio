@@ -33,6 +33,42 @@ import NestJsIntro from "./pages/LearnCode/Programming/nestJS/NestJSIntro";
 import SpringBootIntroPage from "./pages/LearnCode/Programming/springBoot/SpringBoot";
 import PythonIntroPage from "./pages/LearnCode/Programming/python/PythonIntroPage";
 import TailwindIntropage from "./pages/LearnCode/Programming/tailwindcss/TailwindIntroPage";
+import DjangoIntroPage from "./pages/LearnCode/Programming/django/DjangoIntroPage";
+import FlaskIntroPage from "./pages/LearnCode/Programming/flask/FlaskIntroPage";
+import PHPIntroPage from "./pages/LearnCode/Programming/Php/PHPIntroPage";
+import LaravelIntroPage from "./pages/LearnCode/Programming/laravel/LaravelIntroPage";
+import RubyIntroPage from "./pages/LearnCode/Programming/ruby/RubyIntroPage";
+import SQLIntroPage from "./pages/LearnCode/Programming/SQL/SQLIntroPage";
+import PostgreSQLIntroPage from "./pages/LearnCode/Programming/postgresql/PostgreSQLIntroPage";
+import RedisIntroPage from "./pages/LearnCode/Programming/redis/RedisIntroPage";
+import MongoDBIntroPage from "./pages/LearnCode/Programming/mongodb/MongodbIntroPage";
+import ReactNativeIntroPage from "./pages/LearnCode/Programming/reactnative/ReactNativeIntroPage";
+import FlutterIntroPage from "./pages/LearnCode/Programming/flutter/FlutterIntroPage";
+import FirebaseIntroPage from "./pages/LearnCode/Programming/FireBase/FireBaseIntroPae";
+import CLanguageIntroPage from "./pages/LearnCode/Programming/Clanguage/Clanguage";
+import CSharpIntroPage from "./pages/LearnCode/Programming/Csharp/CsharpIntroPage";
+import CppIntroPage from "./pages/LearnCode/Programming/C++/CppIntroPage";
+
+import RustIntroPage from "./pages/LearnCode/Programming/rust/RustIntroPage";
+import KotlinIntroPage from "./pages/LearnCode/Programming/kotlin/KotlinIntroPage";
+import LoopBackIntroPage from "./pages/LearnCode/Programming/loopback/LoopBack";
+import GitIntroPage from "./pages/LearnCode/Programming/git/GitIntroPage";
+import { AndroidJava } from "./pages/LearnCode/Programming/AndroidJava/AndroidJavaIntroPage";
+import { AndroidKotlin } from "./pages/LearnCode/Programming/Androidkotlin/AndroidKotlinIntroPage";
+import DockerIntroPage from "./pages/LearnCode/Programming/docker/DockerIntroPage";
+import KubernetesIntroPage from "./pages/LearnCode/Programming/kubernetes/KubernetesIntroPage";
+import AWSIntroPage from "./pages/LearnCode/Programming/AWS/AWSIntroPage";
+import CICDIntroPage from "./pages/LearnCode/Programming/cicd/CICDIntroPage";
+import LinuxIntroPage from "./pages/LearnCode/Programming/linuxOS/LinuxIntroPage";
+import NginxIntroPage from "./pages/LearnCode/Programming/NginxIntroPage/NginxIntroPage";
+import DSAWithJavaIntroPage from "./pages/LearnCode/Programming/dsawithjava/DSAWithJavaIntroPage";
+import OperatingSystemIntroPage from "./pages/LearnCode/Programming/OperatingSystem/OperatingSystemIntroPage";
+import DBMSIntroPage from "./pages/LearnCode/Programming/dbms/DBMSIntroPage";
+import GoogleCloudIntroPage from "./pages/LearnCode/Programming/googlecloud/GoogleCloud";
+import IOSSwiftIntroPage from "./pages/LearnCode/Programming/IOSSwiftIntroPage/IOSSwiftIntroPage";
+import GoLangIntroPage from "./pages/LearnCode/Programming/Golang/GoLangIntroPage";
+import GithubIntroPage from "./pages/LearnCode/Programming/github/GithubIntroPage";
+import NetworkSecurityIntroPage from "./pages/LearnCode/Programming/networksecurity/NetworSecurity";
 
 const App = () => (
   <BrowserRouter>
@@ -91,6 +127,11 @@ const App = () => (
   <Route index element={<NextJsIntroPage/>} />
 </Route>
 
+{/* go lang */}
+<Route path="/Go-lang" >
+  <Route index element={<GoLangIntroPage/>} />
+</Route>
+
 {/* Vue.js */}
 <Route path="/vue.js" >
   <Route index element={<VueJsIntroduction />} />
@@ -106,15 +147,8 @@ const App = () => (
   <Route index element={<TailwindIntropage />} />
 </Route>
 
-{/* Bootstrap */}
-<Route path="/bootstrap" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-bootstrap" element={<JavaScriptIntroPage />} />
-</Route>
 
-{/* SASS */}
-<Route path="/sass" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-sass" element={<JavaScriptIntroPage />} />
-</Route>
+
 
 {/* Node.js */}
 <Route path="/node.js" >
@@ -122,9 +156,9 @@ const App = () => (
 </Route>
 
 {/* Express.js */}
-<Route path="/expressjs" >
+{/* <Route path="/expressjs" >
   <Route path="introduction-to-expressjs" element={<JavaScriptIntroPage />} />
-</Route>
+</Route> */}
 
 {/* NestJS */}
 <Route path="/nestjs" >
@@ -147,173 +181,192 @@ const App = () => (
 </Route>
 
 {/* Django */}
-<Route path="/django" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-django" element={<JavaScriptIntroPage />} />
+<Route path="/django" >
+  <Route index element={<DjangoIntroPage/>} />
 </Route>
 
 {/* Flask */}
-<Route path="/flask" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-flask" element={<JavaScriptIntroPage />} />
+<Route path="/flask" >
+  <Route index element={<FlaskIntroPage />} />
 </Route>
 
 {/* PHP */}
-<Route path="/php" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-php" element={<JavaScriptIntroPage />} />
+<Route path="/php" >
+  <Route index element={<PHPIntroPage />} />
 </Route>
 
 {/* Laravel */}
-<Route path="/laravel" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-laravel" element={<JavaScriptIntroPage />} />
+<Route path="/laravel" >
+  <Route index element={<LaravelIntroPage />} />
 </Route>
 
 {/* Ruby on Rails */}
-<Route path="/ruby-on-rails" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-ruby-on-rails" element={<JavaScriptIntroPage />} />
+<Route path="/ruby">
+  <Route index element={<RubyIntroPage />} />
 </Route>
 
 {/* SQL Basics */}
-<Route path="/sql-basics" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-sql-basics" element={<JavaScriptIntroPage />} />
+<Route path="/sql" >
+  <Route index element={<SQLIntroPage />} />
 </Route>
 
 {/* MySQL */}
-<Route path="/mysql" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-mysql" element={<JavaScriptIntroPage />} />
-</Route>
+{/* <Route path="/mysql" >
+  <Route path="introduction-to-mysql" element={</>} />
+</Route> */}
 
 {/* PostgreSQL */}
-<Route path="/postgresql" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-postgresql" element={<JavaScriptIntroPage />} />
+<Route path="/postgresql" >
+  <Route index element={<PostgreSQLIntroPage/>} />
 </Route>
 
 {/* MongoDB */}
-<Route path="/mongodb" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-mongodb" element={<JavaScriptIntroPage />} />
+<Route path="/mongodb" >
+  <Route index element={<MongoDBIntroPage />} />
 </Route>
 
 {/* Redis */}
-<Route path="/redis" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-redis" element={<JavaScriptIntroPage />} />
+<Route path="/redis" >
+  <Route index element={<RedisIntroPage />} />
 </Route>
 
 {/* Firebase */}
-<Route path="/firebase" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-firebase" element={<JavaScriptIntroPage />} />
+<Route path="/firebase" >
+  <Route index element={<FirebaseIntroPage />} />
 </Route>
 
-{/* SQLite */}
-<Route path="/sqlite" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-sqlite" element={<JavaScriptIntroPage />} />
-</Route>
 
 {/* React Native */}
-<Route path="/react-native" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-react-native" element={<JavaScriptIntroPage />} />
+<Route path="/react-native" >
+  <Route index element={<ReactNativeIntroPage />} />
 </Route>
 
 {/* Flutter */}
-<Route path="/flutter" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-flutter" element={<JavaScriptIntroPage />} />
+<Route path="/flutter" >
+  <Route index element={<FlutterIntroPage/>} />
+</Route>
+ {/* C language  */}
+<Route path="/C" >
+  <Route index element={<CLanguageIntroPage/>} />
 </Route>
 
+ {/* c sharp language  */}
+<Route path="/C-sharp" >
+  <Route index element={<CSharpIntroPage/>} />
+</Route>
+{/* c++  */}
+<Route path="/C++" >
+  <Route index element={<CppIntroPage/>} />
+</Route>
 {/* Android (Java) */}
-<Route path="/android-java" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-android-java" element={<JavaScriptIntroPage />} />
+<Route path="/android-(java)" >
+  <Route index element={<AndroidJava />} />
 </Route>
 
-{/* Android (Kotlin) */}
-<Route path="/android-kotlin" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-android-kotlin" element={<JavaScriptIntroPage />} />
+{/* flutter  */}
+<Route path="/flutter" >
+  <Route index element={<FlutterIntroPage/>} />
+</Route>
+
+{/* Kotlin */}
+<Route path="/kotlin" >
+  <Route index element={<KotlinIntroPage/>} />
+</Route>
+
+{/* Android Kotlin */}
+<Route path="/Android-(kotlin)" >
+  <Route index element={<AndroidKotlin/>} />
+</Route>
+{/* rust language */}
+<Route path="/rust" >
+  <Route index element={<RustIntroPage/>} />
 </Route>
 
 {/* iOS (Swift) */}
-<Route path="/ios-swift" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-ios-swift" element={<JavaScriptIntroPage />} />
+<Route path="/ios-(swift)" >
+  <Route index element={<IOSSwiftIntroPage />} />
 </Route>
+
 
 {/* Git */}
-<Route path="/git" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-git" element={<JavaScriptIntroPage />} />
+<Route path="/git" >
+  <Route index element={<GitIntroPage />} />
+</Route>
+{/* Git hub */}
+<Route path="/github" >
+  <Route index element={<GithubIntroPage/>} />
 </Route>
 
-{/* GitHub */}
-<Route path="/github" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-github" element={<JavaScriptIntroPage />} />
+{/* loopback node js frame work */}
+<Route path="/loopback" >
+  <Route index element={<LoopBackIntroPage />} />
 </Route>
 
 {/* Docker */}
-<Route path="/docker" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-docker" element={<JavaScriptIntroPage />} />
+<Route path="/docker" >
+  <Route index element={<DockerIntroPage/>} />
 </Route>
 
 {/* Kubernetes */}
-<Route path="/kubernetes" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-kubernetes" element={<JavaScriptIntroPage />} />
+<Route path="/kubernetes" >
+  <Route index element={<KubernetesIntroPage />} />
 </Route>
 
 {/* AWS */}
-<Route path="/aws" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-aws" element={<JavaScriptIntroPage />} />
+<Route path="/aws" >
+  <Route index element={<AWSIntroPage />} />
 </Route>
 
 {/* Azure */}
-<Route path="/azure" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-azure" element={<JavaScriptIntroPage />} />
-</Route>
+{/* <Route path="/azure" >
+  <Route path="introduction-to-azure" element={</>} />
+</Route> */}
 
 {/* Google Cloud */}
-<Route path="/google-cloud" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-google-cloud" element={<JavaScriptIntroPage />} />
+<Route path="/google-cloud" >
+  <Route index element={<GoogleCloudIntroPage />} />
 </Route>
 
 {/* CI/CD */}
-<Route path="/cicd" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-cicd" element={<JavaScriptIntroPage />} />
+<Route path="/ci/cd" >
+  <Route index element={<CICDIntroPage/>} />
 </Route>
 
 {/* Linux Basics */}
-<Route path="/linux-basics" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-linux-basics" element={<JavaScriptIntroPage />} />
+<Route path="/linux" >
+  <Route index element={<LinuxIntroPage />} />
 </Route>
 
 {/* Nginx */}
-<Route path="/nginx" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-nginx" element={<JavaScriptIntroPage />} />
+<Route path="/nginx" >
+  <Route index element={<NginxIntroPage/>} />
 </Route>
 
 {/* Data Structures */}
-<Route path="/data-structures" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-data-structures" element={<JavaScriptIntroPage />} />
+<Route path="/DSA-with-java" >
+  <Route index element={<DSAWithJavaIntroPage />} />
 </Route>
 
-{/* Algorithms */}
-<Route path="/algorithms" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-algorithms" element={<JavaScriptIntroPage />} />
-</Route>
 
-{/* OOP Concepts */}
-<Route path="/oop-concepts" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-oop-concepts" element={<JavaScriptIntroPage />} />
-</Route>
 
 {/* Design Patterns */}
-<Route path="/design-patterns" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-design-patterns" element={<JavaScriptIntroPage />} />
-</Route>
+{/* <Route path="/design-patterns" >
+  <Route path="introduction-to-design-patterns" element={</>} />
+</Route> */}
 
 {/* Operating Systems */}
-<Route path="/operating-systems" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-operating-systems" element={<JavaScriptIntroPage />} />
+<Route path="/operating-systems" >
+  <Route index element={<OperatingSystemIntroPage />} />
 </Route>
 
 {/* Computer Networks */}
-<Route path="/computer-networks" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-computer-networks" element={<JavaScriptIntroPage />} />
+<Route path="/network-security" >
+  <Route index element={<NetworkSecurityIntroPage/>} />
 </Route>
 
 {/* Database Design */}
-<Route path="/database-design" element={<JavaScriptIntroPage />}>
-  <Route path="introduction-to-database-design" element={<JavaScriptIntroPage />} />
+<Route path="/DBMS" >
+  <Route index element={<DBMSIntroPage/>} />
 </Route>
          {/* Fallback */}
         <Route path="*" element={<NotFound />} />

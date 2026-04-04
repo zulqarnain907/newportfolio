@@ -189,16 +189,7 @@ const JavaScriptIntroPage = () => {
         "JS JSON JSONP"
       ]
     },
-    {
-      title: "JS vs jQuery",
-      items: [
-        "JS vs jQuery",
-        "jQuery Selectors",
-        "jQuery HTML",
-        "jQuery CSS",
-        "jQuery DOM"
-      ]
-    }
+    
   ];
 
   const copyCode = (code:any) => {

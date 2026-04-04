@@ -78,8 +78,6 @@ const InterviewTopicsPage = () => {
         { name: "HTML Interview Questions", level: "Beginner", questions: 100, popular: true },
         { name: "CSS Interview Questions", level: "Beginner", questions: 95, popular: true },
         { name: "JavaScript Interview Questions", level: "All Levels", questions: 170, popular: true },
-        { name: "jQuery Interview Questions", level: "Intermediate", questions: 80, popular: false },
-        { name: "AJAX Interview Questions", level: "Intermediate", questions: 65, popular: false },
         { name: "React Interview Questions", level: "Advanced", questions: 145, popular: true },
         { name: "Angular Interview Questions", level: "Advanced", questions: 135, popular: true },
         { name: "Node.js Interview Questions", level: "Advanced", questions: 120, popular: true },

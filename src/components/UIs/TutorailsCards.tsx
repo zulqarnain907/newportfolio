@@ -13,10 +13,9 @@ const programmingLanguages = [
   { name: "C++", icon: "🔧", accent: "#3b82f6", glow: "rgba(59,130,246,0.15)", tutorials: 73, difficulty: "Advanced", description: "High Performance" },
   { name: "C#", icon: "🎮", accent: "#7c3aed", glow: "rgba(124,58,237,0.15)", tutorials: 65, difficulty: "Intermediate", description: "Game & App Dev" },
   { name: "React", icon: "⚛️", accent: "#0ea5e9", glow: "rgba(14,165,233,0.15)", tutorials: 92, difficulty: "Intermediate", description: "UI Library" },
-  { name: "Bootstrap", icon: "🅱️", accent: "#6f42c1", glow: "rgba(111,66,193,0.15)", tutorials: 34, difficulty: "Beginner", description: "CSS Framework" },
-  { name: "MySQL", icon: "🐬", accent: "#0891b2", glow: "rgba(8,145,178,0.15)", tutorials: 41, difficulty: "Intermediate", description: "Relational Database" },
-  { name: "jQuery", icon: "📜", accent: "#0369a1", glow: "rgba(3,105,161,0.15)", tutorials: 29, difficulty: "Beginner", description: "JavaScript Library" },
-];
+  
+  // { name: "MySQL", icon: "🐬", accent: "#0891b2", glow: "rgba(8,145,178,0.15)", tutorials: 41, difficulty: "Intermediate", description: "Relational Database" },
+ ];
 
 type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 type FilterType = "All" | Difficulty;
@@ -171,7 +170,7 @@ export default function LanguageSection() {
           <p className="text-xs text-muted-foreground">
             Can't decide?{" "}
             <button
-              onClick={() => navigate("/quiz")}
+              // onClick={() => navigate("/quiz")}
               className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity font-medium"
             >
               Take the quiz

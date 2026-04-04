@@ -1,4 +1,4 @@
-import { ArrowDown, Github,  Linkedin } from "lucide-react";
+import { ArrowDown, ArrowRight, Github,  Linkedin } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { bio } from "../../data/portfolio";
 import { Link } from "react-router-dom";
@@ -67,9 +67,9 @@ export function Hero() {
           >
     
               <Link to="/startToLearn">
-               <Button  size="lg" className="glow-primary font-mono min-w-[180px]">
+               <Button className="glow-primary font-mono min-w-[180px]">
               Start Learning with coding Tutorials
-              
+              <ArrowRight className="ml-2"/>
               </Button>
               </Link>
              

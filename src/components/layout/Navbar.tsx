@@ -60,15 +60,21 @@ const getUserFromStorage = (): NavUser | null => {
 
 // ─── Skills ticker ─────────────────────────────────────────────────────────────
 const skills = [
-  "HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Vue.js", "Angular",
-  "TailwindCSS",  "Node.js",  "NestJS", "Java",
-  "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby on Rails",
-  "SQL Basics", "MySQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", "SQLite",
-  "React Native", "Flutter", "Android (Java)", "Android (Kotlin)", "iOS (Swift)",
-  "Git", "GitHub", "Docker", "Kubernetes", "AWS", "Azure", "Google Cloud",
-  "CI/CD", "Linux Basics", "Nginx", "Data Structures", "Algorithms", "OOP Concepts",
-  "Design Patterns", "Operating Systems", "Computer Networks", "Database Design",
+  "HTML", "CSS", "JavaScript","C", "C++","Go-Lang",  "C-sharp", "Kotlin", "Rust", "TypeScript", "React", "Next.js", "Vue.js", "Angular",
+  "TailwindCSS",  "Node.js",  "NestJS", "Java", "LoopBack",
+  "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby",
+  "SQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", 
+  "React-Native", "Flutter", "Android-(Java)", "Android-(Kotlin)", "iOS-(Swift)",
+  "Git", "GitHub", "Docker", "Kubernetes", "AWS",  "Google-Cloud",
+  "CI/CD", "Linux", "Nginx", "DSA-with-java", "Operating-Systems", "Network-Security", "DBMS",
 ];
+
+// const skillsdone = [  "HTML", "CSS", "JavaScript","C", "C++","GoLang",  "C#", "Kotlin", "Rust", "TypeScript", "React", "Next.js", "Vue.js", "Angular",
+  // "TailwindCSS",  "Node.js",  "NestJS", "Java",
+  // "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby",
+  // "SQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", 
+  // "React Native", "Flutter",
+// ]
 
 
 
