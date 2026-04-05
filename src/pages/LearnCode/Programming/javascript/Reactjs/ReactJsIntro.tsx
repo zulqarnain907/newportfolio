@@ -301,7 +301,7 @@ root.render(<App />);`;
               display: "flex", alignItems: "center", justifyContent: "center",
               cursor: "pointer", boxShadow: "0 4px 16px #05966966",
             }}
-            className="lg:hidden"
+            className="lg:hidden top-14 left-0"
           >
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>

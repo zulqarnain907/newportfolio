@@ -361,7 +361,7 @@ const MongoDBIntroPage = () => {
         {/* Mobile FAB */}
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed bottom-6 right-6 lg:hidden z-50 p-3 text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
+          className="fixed top-14 lg:hidden z-50 p-3 text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
           style={{ backgroundColor: ACCENT }}
           aria-label="Toggle sidebar"
         >

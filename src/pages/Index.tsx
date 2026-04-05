@@ -1,5 +1,5 @@
 import { Navbar } from "../components/layout/Navbar";
-
+import CollegeProjectMade from "../pages/CollegeProjectMade"
 import { Hero } from "../components/section/Hero";
 import { About } from "../components/section/About";
 import { Code, Heart, Lightbulb, Users } from "lucide-react";
@@ -143,6 +143,7 @@ const Index = () => {
        
       </main>
       {/* <Footer /> */}
+      <CollegeProjectMade/>
     </div>
   );
 };

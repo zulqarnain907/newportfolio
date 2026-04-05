@@ -319,11 +319,11 @@ const RubyIntroPage = () => {
       {/* Mobile FAB */}
       <button
         onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 lg:hidden z-50 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-[#cc342d] text-white rounded-2xl shadow-xl hover:bg-[#a8271f] active:scale-95 transition-all"
+        className="fixed top-14 sm:bottom-6 sm:right-6 lg:hidden z-50 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 bg-[#cc342d] text-white rounded-2xl shadow-xl hover:bg-[#a8271f] active:scale-95 transition-all"
         aria-label="Toggle sidebar"
       >
         {sidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-        <span className="text-xs font-bold">Menu</span>
+       
       </button>
 
       {/* ── Main content ── */}

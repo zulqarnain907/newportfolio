@@ -930,7 +930,7 @@ public function store(Request $request)
           />
 
           {/* ── Mobile FAB ──────────────────────────────────────────────── */}
-          <button className="lv-fab" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
+          <button className="lv-fab top-14 left-0" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 

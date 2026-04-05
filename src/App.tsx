@@ -9,7 +9,7 @@ import NotFound from "./pages/NotFound";
 import LearnSkill from "./pages/LearnCode/LearnCodingLayout";
 import LoginPage from "./pages/Auth/LoginPage";
 import Signup from "./pages/Auth/SignUpPage";
-import CollegeProjectMade from "./pages/CollegeProjectMade";
+// import CollegeProjectMade from "./pages/CollegeProjectMade";
 import SelectSkills from "./pages/LearnCode/SelecttoLearn";
 import ProfilePage from "./pages/Auth/ProfilePage";
 import { TalkToAI } from "./pages/talktoai/TalkToAI";
@@ -69,24 +69,28 @@ import IOSSwiftIntroPage from "./pages/LearnCode/Programming/IOSSwiftIntroPage/I
 import GoLangIntroPage from "./pages/LearnCode/Programming/Golang/GoLangIntroPage";
 import GithubIntroPage from "./pages/LearnCode/Programming/github/GithubIntroPage";
 import NetworkSecurityIntroPage from "./pages/LearnCode/Programming/networksecurity/NetworSecurity";
+import ProjectsPage from "./pages/projects/ProjectsPage";
 
 const App = () => (
   <BrowserRouter>
-    <Navbar  />
+   
 
     <main className="">
+      <div className="mb-24"> <Navbar   /></div>
       <Routes>
         {/* Core */}
         <Route path="/" element={<Index />} />
         <Route path="/teaching" element={<TeachingPage />} />
-        <Route path="/get-your-college-projects-made" element={<CollegeProjectMade />} />
+        {/* <Route path="/get-your-college-projects-made" element={<CollegeProjectMade />} /> */}
         <Route path="/talk-to-ai" element={<TalkToAI />} />
 
         {/* Learning */}
         <Route path="/startToLearn" element={<SelectSkills />} />
         <Route path="/coding/:Skill/:Topic" element={<LearnSkill />} />
 
-       
+       {/* Projects */}
+<Route path="/projects" element={<ProjectsPage />} />
+
 
         {/* Tools */}
         <Route path="/all-compilers" element={<AllCompilers />} />

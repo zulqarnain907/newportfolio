@@ -987,7 +987,7 @@ exit`;
           />
 
           {/* ── Mobile FAB ──────────────────────────────────────────────── */}
-          <button className="lx-fab" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
+          <button className="lx-fab top-14 left-0" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 

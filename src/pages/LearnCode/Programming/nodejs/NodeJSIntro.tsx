@@ -834,7 +834,7 @@ emitter.emit('data', { id: 1, message: 'Hello Events!' });`;
 
           {/* ── Mobile FAB ────────────────────────────────────────────────── */}
           <button
-            className="nd-fab"
+            className="nd-fab left-0 top-14"
             onClick={() => setSidebarOpen(!sidebarOpen)}
             aria-label="Toggle sidebar"
           >
