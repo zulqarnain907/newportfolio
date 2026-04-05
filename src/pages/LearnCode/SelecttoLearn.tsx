@@ -104,7 +104,7 @@ const LearnToCodePage = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center gap-3 mb-16 animate-hero-cta">
-            <Button size="lg" className="glow-primary font-mono text-base group h-12 px-6" onClick={() => navigate("/javascriptIntroduction")}>
+            <Button size="lg" className="glow-primary font-mono text-base group h-12 px-6" onClick={() => navigate("/javascript")}>
               <Code className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
               Start Learning Free
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />

@@ -396,7 +396,7 @@ const FlaskIntroPage = () => {
         {/* Mobile FAB */}
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed bottom-6 right-6 lg:hidden z-50 p-3 text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
+          className="fixed top-14 lg:hidden z-50 p-3 text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
           style={{ backgroundColor: ACCENT }}
           aria-label="Toggle sidebar"
         >
@@ -404,8 +404,7 @@ const FlaskIntroPage = () => {
         </button>
 
         {/* ── Main Content ──────────────────────────────────────────────────── */}
-        <main className="flex-1 w-full lg:w-auto lg:ml-0 bg-white min-h-[calc(100vh-4rem)]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <main className="flex-1 w-full max-w-full lg:w-auto lg:ml-0 bg-white min-h-[calc(100vh-4rem)] overflow-x-hidden">  <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
 
             {/* Breadcrumb */}
             <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-6">

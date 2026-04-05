@@ -12,11 +12,11 @@ export function Footer() {
         <div>
           <h4 className="font-bold mb-4 text-white">Learn</h4>
           <ul className="space-y-2">
-            <li><Link to="/learn/html" className="hover:underline">HTML</Link></li>
-            <li><Link to="/learn/css" className="hover:underline">CSS</Link></li>
-            <li><Link to="/learn/javascript" className="hover:underline">JavaScript</Link></li>
-            <li><Link to="/learn/react" className="hover:underline">React</Link></li>
-            <li><Link to="/learn/python" className="hover:underline">Python</Link></li>
+            <li><Link to="/html" className="hover:underline">HTML</Link></li>
+            <li><Link to="/css" className="hover:underline">CSS</Link></li>
+            <li><Link to="/javascript" className="hover:underline">JavaScript</Link></li>
+            <li><Link to="/react" className="hover:underline">React</Link></li>
+            <li><Link to="/python" className="hover:underline">Python</Link></li>
           </ul>
         </div>
 
@@ -24,11 +24,11 @@ export function Footer() {
         <div>
           <h4 className="font-bold mb-4 text-white">Tutorials</h4>
           <ul className="space-y-2">
-            <li><Link to="/tutorials/java" className="hover:underline">Java</Link></li>
-            <li><Link to="/tutorials/node" className="hover:underline">Node.js</Link></li>
-            <li><Link to="/tutorials/sql" className="hover:underline">SQL</Link></li>
-            <li><Link to="/tutorials/git" className="hover:underline">Git</Link></li>
-            <li><Link to="/tutorials/docker" className="hover:underline">Docker</Link></li>
+            <li><Link to="/java" className="hover:underline">Java</Link></li>
+            <li><Link to="/node" className="hover:underline">Node.js</Link></li>
+            <li><Link to="/sql" className="hover:underline">SQL</Link></li>
+            <li><Link to="/git" className="hover:underline">Git</Link></li>
+            <li><Link to="/docker" className="hover:underline">Docker</Link></li>
           </ul>
         </div>
 
@@ -48,14 +48,17 @@ export function Footer() {
         <div>
           <h4 className="font-bold mb-4 text-white">Tools</h4>
           <ul className="space-y-2">
-            <li><Link to="/compiler/html" className="hover:underline">HTML Compiler</Link></li>
-            <li><Link to="/compiler/js" className="hover:underline">JS Compiler</Link></li>
-            <li><Link to="/compiler/python" className="hover:underline">Python Compiler</Link></li>
-            <li><Link to="/compiler/java" className="hover:underline">Java Compiler</Link></li>
-            <li><Link to="/compiler/sql" className="hover:underline">SQL Editor</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">Kotlin Compiler</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">JS Compiler</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">Python Compiler</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">Java Compiler</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">C Editor</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">C++ Editor</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">C# Editor</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">Rust Editor</Link></li>
+            <li><Link to="/all-compilers" className="hover:underline">Go Lang Editor</Link></li>
           </ul>
         </div>
-
       </div>
 
       {/* Bottom Bar */}

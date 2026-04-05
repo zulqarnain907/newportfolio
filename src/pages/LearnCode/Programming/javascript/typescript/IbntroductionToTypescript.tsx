@@ -204,7 +204,7 @@ const IntroductionToTypescript = () => {
       {/* Mobile toggle */}
       <button
         onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="fixed bottom-6 right-6 lg:hidden z-50 p-3.5 bg-[#04AA6D] text-white rounded-full shadow-xl hover:scale-105 active:scale-95 transition-transform"
+        className="fixed top-14 lg:hidden z-50 p-3.5 bg-[#04AA6D] text-white rounded-full shadow-xl hover:scale-105 active:scale-95 transition-transform"
         aria-label="Toggle sidebar"
       >
         {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

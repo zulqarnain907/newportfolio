@@ -68,7 +68,7 @@ export function Hero() {
     
               <Link to="/startToLearn">
                <Button className="glow-primary font-mono min-w-[180px]">
-              Start Learning with coding Tutorials
+              Start with coding Tutorials
               <ArrowRight className="ml-2"/>
               </Button>
               </Link>

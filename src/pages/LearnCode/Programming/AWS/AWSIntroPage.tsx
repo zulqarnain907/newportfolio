@@ -544,8 +544,8 @@ const AWSIntroPage = () => {
         {/* Mobile FAB */}
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed bottom-6 right-6 lg:hidden z-50 p-3 text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
-          style={{ backgroundColor: ACCENT }}
+         style={{ backgroundColor: ACCENT }}
+          className="fixed bottom- top-14 right- lg:hidden z-50 p-3 text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
           aria-label="Toggle sidebar"
         >
           {sidebarOpen ? <X className="size-4" /> : <Menu className="size-4" />}

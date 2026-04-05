@@ -321,7 +321,7 @@ const PHPIntroPage = () => {
       {/* Mobile FAB */}
       <button
         onClick={() => setSidebarOpen(!sidebarOpen)}
-        className="fixed bottom-6 right-6 lg:hidden z-50 flex items-center gap-2 px-4 py-3 bg-[#8892be] text-white rounded-2xl shadow-xl hover:bg-[#6b75a8] active:scale-95 transition-all"
+        className="fixed top-14 lg:hidden z-50 flex items-center gap-2 px-4 py-3 bg-[#8892be] text-white rounded-2xl shadow-xl hover:bg-[#6b75a8] active:scale-95 transition-all"
         aria-label="Toggle sidebar"
       >
         {sidebarOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}

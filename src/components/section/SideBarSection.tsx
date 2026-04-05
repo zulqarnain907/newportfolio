@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
-import { useNavigate } from "react-router";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -60,8 +59,7 @@ export default function Sidebar({
   accentBgClass = "bg-[#04AA6D]",
   loading = false,
 }: SidebarProps) {
-  // Close on Escape key
-  const navigate = useNavigate();
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -83,15 +81,15 @@ export default function Sidebar({
 
       {/* Sidebar panel */}
       <aside
-        className={[
-          "fixed left-0 top-0 h-full w-72 bg-[#E7E9EB] border-r border-gray-300",
+        className={[ 
+          "fixed  left-0 top-0 h-full w-72 bg-[#E7E9EB] border-r border-gray-300",
           "overflow-y-auto transform transition-transform duration-300 z-40",
           "lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen",
           isOpen ? "translate-x-0" : "-translate-x-full",
         ].join(" ")}
         aria-label="Sidebar navigation"
       >
-        <div className="p-4">
+        <div className="p-4 ">
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-bold flex items-center text-gray-800">
@@ -124,9 +122,9 @@ export default function Sidebar({
                         <button
                           onClick={() => {
                             onItemClick?.(item);
-                            navigate(`/${item.toLowerCase().replace(/\s+/g, "-")}`);
+                            // navigate(`/${item.toLowerCase().replace(/\s+/g, "-")}`);
                             
-                            onClose();          // auto-close on mobile after selection
+                            onClose();          
                           }}
                           className={[
                             "w-full text-left px-3 py-2 rounded text-sm transition-all",

@@ -248,7 +248,7 @@ const JavaScriptIntroPage = () => {
         {/* Mobile Sidebar Toggle */}
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed bottom- right- lg:hidden z-50 p-3 bg-[#04AA6D] text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
+          className="fixed top-14 lg:hidden z-50 p-3 bg-[#04AA6D] text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
           aria-label="Toggle sidebar"
         >
           {sidebarOpen ? <X className="size-4" /> : <Menu className="size-4" />}

@@ -185,7 +185,7 @@ export default function BlogPost({
     label?: string;
     showTryIt?: boolean;
   }) => (
-    <div className="my-6 rounded-lg overflow-hidden border border-gray-300">
+    <div className="my- rounded-lg overflow-hidden border border-gray-300">
       <div className="bg-[#E7E9EB] px-4 py-3 flex items-center justify-between border-b border-gray-300">
         <span className="text-sm font-bold text-gray-900">{label}</span>
         <Button
@@ -254,7 +254,7 @@ export default function BlogPost({
         {/* Mobile Sidebar Toggle */}
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed bottom-6 right-6 lg:hidden z-50 p-3 bg-black text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
+          className="fixed top-14 lg:hidden z-50 p-3 bg-black text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
           aria-label="Toggle sidebar"
         >
           {sidebarOpen ? (
@@ -265,8 +265,7 @@ export default function BlogPost({
         </button>
 
         {/* ── Main Content ────────────────────────────────────────────────────── */}
-        <main className="flex-1 w-full lg:w-auto lg:ml-0 bg-white min-h-[calc(100vh-4rem)]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <main className="flex-1 w-full max-w-full lg:w-auto lg:ml-0 bg-white min-h-[calc(100vh-4rem)] overflow-x-hidden">  <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-sm text-gray-600 mb-6">
               <Home className="w-4 h-4" />

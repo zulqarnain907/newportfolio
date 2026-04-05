@@ -780,7 +780,7 @@ admin.site.register(Article)`;
           />
 
           {/* ── Mobile FAB ──────────────────────────────────────────────── */}
-          <button className="dj-fab" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
+          <button className="dj-fab top-14 left-0" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
