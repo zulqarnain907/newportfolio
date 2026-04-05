@@ -3,7 +3,6 @@ import { Play, Trash2, Copy, Check, Terminal, ChevronDown, Loader2 } from "lucid
 import Editor from "@monaco-editor/react";
 import type { OnMount } from "@monaco-editor/react";
 import type * as monacoType from "monaco-editor";
-import { Footer } from "../../../components/layout/Footer";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -619,7 +618,7 @@ const CompilerPage = () => {
         </a>{" "}
         · Monaco Editor (VS Code engine)
       </p>
-      <Footer/>
+      
     </div>
   );
 };

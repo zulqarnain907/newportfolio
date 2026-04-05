@@ -728,7 +728,7 @@ export class DataService {
 
           {/* ── Mobile FAB ────────────────────────────────────────────────── */}
           <button
-            className="ang-fab"
+            className="ang-fab left-0 top-14"
             onClick={() => setSidebarOpen(!sidebarOpen)}
             aria-label="Toggle sidebar"
           >

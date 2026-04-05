@@ -1,9 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Terminal, Camera, LogOut, User, Settings, ChevronDown } from "lucide-react";
+import {Terminal, Camera, LogOut, User, Settings, ChevronDown, X, Menu } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { cn } from "../../lib/utils";
-import { storage } from "../../utils/getLocalstorageData";
+
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface NavUser {
@@ -69,21 +69,12 @@ const skills = [
   "CI/CD", "Linux", "Nginx", "DSA-with-java", "Operating-Systems", "Network-Security", "DBMS",
 ];
 
-// const skillsdone = [  "HTML", "CSS", "JavaScript","C", "C++","GoLang",  "C#", "Kotlin", "Rust", "TypeScript", "React", "Next.js", "Vue.js", "Angular",
-  // "TailwindCSS",  "Node.js",  "NestJS", "Java",
-  // "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby",
-  // "SQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", 
-  // "React Native", "Flutter",
-// ]
-
-
-
 
 const navLinks = [
   { href: "/startToLearn",                          label: "Coding Tutorials" },
   { href: "/all-compilers",                         label: "Compilers" },
   { href: "/interview-preparation",                 label: "Interview Preparation" },
-  { href: "/get-your-college-projects-made",        label: "Get Your Portfolio or College Project Made" },
+  { href: "/projects",        label: "Projects" },
   { href: "/talk-to-ai",                            label: "Talk To AI" },
 ];
 
@@ -283,18 +274,13 @@ function MobileUserCard({
 
 // ─── Main Navbar ──────────────────────────────────────────────────────────────
 export function Navbar() {
-  const isSideBarOpen = storage.getItem("isSidebarOpen") === "true" || false;
   const navigate  = useNavigate();
   const location  = useLocation();
   const [isOpen,      setIsOpen]      = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [user,        setUser]        = useState<NavUser | null>(getUserFromStorage);
   const profileRef = useRef<HTMLDivElement>(null);
-const setSideBar = () => {
 
-  storage.getItem("isSidebarOpen") === "true" ? storage.setItem("isSidebarOpen", "false") : storage.setItem("isSidebarOpen", "true");
-  window.dispatchEvent(new Event("storage")); // Notify other tabs/components
-}
 
   useEffect(() => {
     setUser(getUserFromStorage());
@@ -406,13 +392,13 @@ const setSideBar = () => {
           </div>
 
           {/* Mobile hamburger */}
-          <button
+        <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-white"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          </button> 
         </div>
 
         {/* Mobile Nav */}
@@ -468,9 +454,9 @@ const setSideBar = () => {
   
 
 <div className="flex items-center border-t bg-white overflow-hidden">
-  <button onClick={setSideBar}  className="md:hidden flex-shrink-0 flex items-center justify-center w-11 h-11 border-r border-gray-200 hover:bg-gray-100 transition-colors">
+  {/* <button onClick={setSideBar}  className="md:hidden flex-shrink-0 flex items-center justify-center w-11 h-11 border-r border-gray-200 hover:bg-gray-100 transition-colors">
     {isSideBarOpen ? <X className="size-5 text-gray-700" /> : <Menu className="size-5 text-gray-700" />}
-  </button>
+  </button> */}
 
   <div className="flex gap-1.5 px-2.5 py-1.5 overflow-x-auto scrollbar-hide items-center">
     {skills.map((skill, index) => (

@@ -954,7 +954,7 @@ spec:
           />
 
           {/* ── Mobile FAB ──────────────────────────────────────────────── */}
-          <button className="k8-fab" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
+          <button className="k8-fab left-0 top-14" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Toggle sidebar">
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
