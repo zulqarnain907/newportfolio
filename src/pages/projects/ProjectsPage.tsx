@@ -595,7 +595,7 @@ const ProjectsPage = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-gray-500 text-sm">Total Students</p>
-                    <p className="text-2xl font-bold text-gray-900">98.5k+</p>
+                    <p className="text-2xl font-bold text-gray-900">8.5k+</p>
                   </div>
                   <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
                     <Users className="w-5 h-5 text-green-600" />

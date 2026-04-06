@@ -14,20 +14,6 @@ interface NavUser {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
-
-/**
- * Reads the logged-in user from localStorage.
- *
- * Signup stores:
- *   localStorage.setItem("userId",      response.data.user.id)
- *   localStorage.setItem("accessToken", response.data.accessToken)
- *
- * getUserById() returns: { data: { id, name, email, role, createdAt, updatedAt } }
- *
- * We cache name + email in "userData" after first fetch so the Navbar
- * doesn't need an API call on every render.
- */
-
 const getUserFromStorage = (): NavUser | null => {
   const userId = localStorage.getItem("userId");
   const token = localStorage.getItem("accessToken");
@@ -74,7 +60,7 @@ const navLinks = [
   { href: "/startToLearn",                          label: "Coding Tutorials" },
   { href: "/all-compilers",                         label: "Compilers" },
   { href: "/interview-preparation",                 label: "Interview Preparation" },
-  { href: "/projects",        label: "Projects" },
+  { href: "/projects",                              label: "Make Projects" },
   { href: "/talk-to-ai",                            label: "Talk To AI" },
 ];
 
