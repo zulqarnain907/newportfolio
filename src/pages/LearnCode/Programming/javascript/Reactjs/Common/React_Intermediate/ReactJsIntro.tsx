@@ -17,6 +17,7 @@ import {
   Globe,
   Layers,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 // ─── Inline Sidebar (no external import) ────────────────────────────────────
 const sidebarSections = [
@@ -48,6 +49,7 @@ const sidebarSections = [
     ],
   },
 ];
+
 
 // ─── Syntax Highlighter (CSS-class based, no external lib) ──────────────────
 function CodeBlock({ code, language = "jsx" }: { code: string; language?: string }) {
@@ -167,6 +169,10 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 const ReactIntroPage = () => {
+  const formatPath = (item: string) =>
+  item.toLowerCase().replace(/\s+/g, "-");
+
+  const navigate = useNavigate()
   const [activeItem, setActiveItem] = useState("React Introduction");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -282,7 +288,13 @@ root.render(<App />);`;
                   <span
                     key={item}
                     className={`sidebar-link${activeItem === item ? " active" : ""}`}
-                    onClick={() => { setActiveItem(item); setSidebarOpen(false); }}
+                    onClick={() => {
+  setActiveItem(item);
+  setSidebarOpen(false);
+
+  const path = formatPath(item);
+  navigate( `/react/${path}`);
+}}
                   >
                     {item}
                   </span>
@@ -294,14 +306,8 @@ root.render(<App />);`;
           {/* ── Mobile toggle ───────────────────────────────────── */}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            style={{
-              position: "fixed", right: 20, bottom: 20,
-              zIndex: 60, width: 48, height: 48, borderRadius: "50%",
-              background: "#059669", color: "#fff", border: "none",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              cursor: "pointer", boxShadow: "0 4px 16px #05966966",
-            }}
-            className="lg:hidden top-14 left-0"
+            
+            className="fixed top-14 z-50 w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg lg:hidden"
           >
             {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
