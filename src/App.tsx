@@ -23,7 +23,7 @@ import AIAskButton from "./components/AIAskButton";
 import HTMLIntroPage from "./pages/LearnCode/Programming/javascript/html/HTMLIntroduction";
 import CSSIntroduction from "./pages/LearnCode/Programming/javascript/css/CSSIntroduction";
 import IntroductionToTypescript from "./pages/LearnCode/Programming/javascript/typescript/IbntroductionToTypescript";
-import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/ReactJsIntro";
+import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/Common/React_Intermediate/ReactJsIntro";
 import NextJsIntroPage from "./pages/LearnCode/Programming/javascript/Nextjs/NextjsIntroPage";
 import VueJsIntroduction from "./pages/LearnCode/Programming/vuejs/VuejsIntro";
 import AngularIntroPage from "./pages/LearnCode/Programming/javascript/angular/AngularIntroPage";
@@ -70,6 +70,7 @@ import GoLangIntroPage from "./pages/LearnCode/Programming/Golang/GoLangIntroPag
 import GithubIntroPage from "./pages/LearnCode/Programming/github/GithubIntroPage";
 import NetworkSecurityIntroPage from "./pages/LearnCode/Programming/networksecurity/NetworSecurity";
 import ProjectsPage from "./pages/projects/ProjectsPage";
+import ReactTopicPage from "./pages/LearnCode/Programming/javascript/Reactjs/Common/React_Intermediate/ReactTopicPage";
 
 const App = () => (
   <BrowserRouter>
@@ -124,6 +125,8 @@ const App = () => (
 {/* React */}
 <Route path="/react" >
   <Route index element={<ReactIntroPage/> } />
+  <Route path="/react/react-introduction" element={<ReactIntroPage/>} />
+  <Route path=":topic" element={<ReactTopicPage />} />
 </Route>
 
 {/* Next.js */}
