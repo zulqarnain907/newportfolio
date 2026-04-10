@@ -17,38 +17,7 @@ import {
   Globe,
   Layers,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
-// ─── Inline Sidebar (no external import) ────────────────────────────────────
-const sidebarSections = [
-  {
-    title: "React Tutorial",
-    items: [
-      "React HOME","React Introduction","React Getting Started","React ES6",
-      "React Render HTML","React JSX","React Components","React Class Components",
-      "React Function Components","React Props","React State","React Lifecycle",
-      "React Events","React Forms","React Router","React Hooks","React useState",
-      "React useEffect","React useContext","React useRef","React useMemo",
-      "React useCallback","React Conditional Rendering","React Lists","React Keys",
-      "React Styling","React CSS","React Sass","React Bootstrap","React Tailwind",
-    ],
-  },
-  {
-    title: "Advanced React",
-    items: [
-      "React Performance","React Code Splitting","React Lazy Loading","React Suspense",
-      "React Error Boundaries","React Context API","React Portals","React Refs",
-      "React ForwardRef","React Custom Hooks",
-    ],
-  },
-  {
-    title: "React Ecosystem",
-    items: [
-      "React Redux","React Toolkit","React Query","React Axios","React Testing",
-      "React Jest","React Deployment",
-    ],
-  },
-];
 
 
 // ─── Syntax Highlighter (CSS-class based, no external lib) ──────────────────
@@ -169,11 +138,7 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 const ReactIntroPage = () => {
-  const formatPath = (item: string) =>
-  item.toLowerCase().replace(/\s+/g, "-");
 
-  const navigate = useNavigate()
-  const [activeItem, setActiveItem] = useState("React Introduction");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const codeExample1 = `function App() {
@@ -250,16 +215,7 @@ root.render(<App />);`;
           )}
 
           {/* ── Sidebar ─────────────────────────────────────────── */}
-          <aside
-            className={`sidebar-panel${sidebarOpen ? " open" : ""}`}
-            style={{
-              width: 256, flexShrink: 0, height: "calc(100vh - 96px)",
-              position: "sticky", top: 96, overflowY: "auto",
-              background: "#fff", borderRight: "1px solid #e2e8f0",
-              padding: "20px 10px",
-              zIndex: 50,
-            }}
-          >
+         
             {/* Sidebar title */}
             <div style={{
               display: "flex", alignItems: "center", gap: 8,
@@ -275,33 +231,7 @@ root.render(<App />);`;
               <span style={{ fontWeight: 800, fontSize: 14, color: "#0f172a" }}>React Tutorial</span>
             </div>
 
-            {sidebarSections.map((sec) => (
-              <div key={sec.title} style={{ marginBottom: 18 }}>
-                <div style={{
-                  fontSize: 10.5, fontWeight: 800, letterSpacing: "0.1em",
-                  color: "#94a3b8", textTransform: "uppercase",
-                  padding: "0 14px", marginBottom: 4,
-                }}>
-                  {sec.title}
-                </div>
-                {sec.items.map((item) => (
-                  <span
-                    key={item}
-                    className={`sidebar-link${activeItem === item ? " active" : ""}`}
-                    onClick={() => {
-  setActiveItem(item);
-  setSidebarOpen(false);
-
-  const path = formatPath(item);
-  navigate( `/react/${path}`);
-}}
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </aside>
+        
 
           {/* ── Mobile toggle ───────────────────────────────────── */}
           <button

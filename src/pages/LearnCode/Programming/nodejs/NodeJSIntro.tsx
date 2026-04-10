@@ -99,7 +99,7 @@ function highlight(src: string): string {
     )
     .replace(
       /\b(require|module|exports|import|export|default|from|return|const|let|var|function|class|extends|new|if|else|for|while|of|in|async|await|true|false|null|undefined|throw|try|catch|finally)\b/g,
-      '<span style="color:#569CD6;font-weight:600">$1</span>'
+      '<span "">$1</span>'
     )
     .replace(
       /\b(console|process|Buffer|__dirname|__filename|setTimeout|setInterval|Promise|JSON|Math|Object|Array)\b/g,

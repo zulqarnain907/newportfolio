@@ -135,7 +135,7 @@ function highlightBash(src: string): string {
     )
     .replace(
       /\b(kubectl|minikube|helm|docker|apply|get|describe|delete|logs|exec|port-forward|create|run|expose|scale|rollout|set|config|cluster-info|top|label|annotate|edit|patch|replace|wait|proxy|version|namespace|namespaces|pods|pod|deployments|deployment|services|service|nodes|node|ingress|configmap|secret|pv|pvc|hpa|daemonset|statefulset|replicaset|job|cronjob)\b/g,
-      '<span style="color:#569CD6;font-weight:600">$1</span>'
+      '<span "">$1</span>'
     )
     .replace(
       /(-n|-f|--namespace|--all-namespaces|-o|--output|--replicas|--image|-l|--selector|--port|--type|--dry-run|-it|--tail|--follow|-w|--watch)\b/g,

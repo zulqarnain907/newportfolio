@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import { Play, Trash2, Copy, Check, Terminal, ChevronDown, Loader2 } from "lucide-react";
+import { Play, Trash2, Copy, Check, Terminal, ChevronDown, Loader2, Sun, Moon } from "lucide-react";
 import Editor from "@monaco-editor/react";
 import type { OnMount } from "@monaco-editor/react";
 import type * as monacoType from "monaco-editor";
+import { useLocation } from "react-router-dom";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -14,6 +15,7 @@ type Language = {
   template: string;
   color: string;
   group: string;
+  isWebPreview?: boolean;
 };
 
 type ExecutionStatus = "idle" | "running" | "success" | "error";
@@ -25,6 +27,8 @@ interface Judge0Result {
   time?: string;
   memory?: number;
 }
+
+type Theme = "dark" | "light";
 
 // ─── Language Config ──────────────────────────────────────────────────────────
 
@@ -45,38 +49,102 @@ console.log(greet("World"));
 `,
   },
   {
-    // Judge0 id 38 = HTML (rendered as text, no execution — use JS for logic)
-    // We use id 63 (JS) as fallback because Judge0 doesn't run HTML directly.
-    // The code is shown in Monaco with html syntax highlighting only.
+    id: 63,
+    name: "React JS",
+    value: "react",
+    monacoLang: "javascript",
+    color: "#61dafb",
+    group: "Web",
+    isWebPreview: true,
+    template: `// React Component Example
+function App() {
+  const [count, setCount] = React.useState(0);
+  
+  return (
+    <div style={{ padding: '20px', fontFamily: 'sans-serif' , bg:'white' }}>
+      <h1>React Counter</h1>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>
+        Increment
+      </button>
+    </div>
+  );
+}
+
+// Render the app
+ReactDOM.render(<App />, document.getElementById('root'));
+`,
+  },
+  {
     id: 63,
     name: "HTML + CSS + JS",
     value: "html",
     monacoLang: "html",
     color: "#e34f26",
     group: "Web",
+    isWebPreview: true,
     template: `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Hello World</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Demo</title>
   <style>
     body {
-      font-family: sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
-      margin: 0;
-      background: #0a0e1a;
-      color: #fff;
     }
-    h1 { color: #6366f1; }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .counter {
+      font-size: 2rem;
+      margin: 1rem 0;
+      color: #667eea;
+    }
   </style>
 </head>
 <body>
-  <h1>Hello, World!</h1>
+  <div class="card">
+    <h1>Welcome to Interactive Demo</h1>
+    <div class="counter" id="counter">0</div>
+    <button onclick="increment()">Click Me!</button>
+  </div>
+  
   <script>
-    console.log("Hello from JavaScript!");
+    let count = 0;
+    function increment() {
+      count++;
+      document.getElementById('counter').textContent = count;
+      console.log(\`Count: \${count}\`);
+    }
   </script>
 </body>
 </html>
@@ -231,18 +299,16 @@ const languageGroups = languages.reduce<Record<string, Language[]>>((acc, lang) 
   return acc;
 }, {});
 
-// ─── Note: HTML+CSS+JS note ──────────────────────────────────────────────────
-// Judge0 does not execute HTML directly. When "HTML + CSS + JS" is selected,
-// the <script> block's console.log output will appear in the output panel
-// because Judge0 runs it through the JS engine. Visual rendering is not shown.
-
 const JUDGE0_BASE = "https://ce.judge0.com";
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 const CompilerPage = () => {
-  const [selectedLang, setSelectedLang] = useState<Language>(languages[0]);
-  const [code, setCode] = useState<string>(languages[0].template);
+  const location = useLocation()
+  const { code: initialCode, language: initialLanguage } = location.state as { code: string, language: string } || {};
+  const initialLangObj = languages.find(lang => lang.name === initialLanguage);
+  const [selectedLang, setSelectedLang] = useState<Language>(initialLangObj || languages[0]);
+  const [code, setCode] = useState<string>(initialCode || languages[0].template);
   const [input, setInput] = useState<string>("");
   const [output, setOutput] = useState<string>("");
   const [execStatus, setExecStatus] = useState<ExecutionStatus>("idle");
@@ -250,8 +316,10 @@ const CompilerPage = () => {
   const [execMemory, setExecMemory] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<Theme>("light");
+  const [webPreview, setWebPreview] = useState<string>("");
+  const [showPreview, setShowPreview] = useState<boolean>(false);
 
-  // Ref so inline completions provider always reads latest lang without re-registering
   const selectedLangRef = useRef<Language>(languages[0]);
   useEffect(() => {
     selectedLangRef.current = selectedLang;
@@ -267,12 +335,53 @@ const CompilerPage = () => {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  // Execute web preview for HTML/CSS/JS and React
+  const executeWebPreview = (codeToExecute: string, lang: Language) => {
+    if (lang.value === "html") {
+      // For HTML/CSS/JS - create an iframe with the code
+      setWebPreview(codeToExecute);
+      setShowPreview(true);
+      setOutput("✅ Web preview generated. Check the preview panel!");
+      setExecStatus("success");
+    } else if (lang.value === "react") {
+      // For React - create a full HTML document with React and Babel
+      const reactHTML = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>React Preview</title>
+          <script src="https://unpkg.com/react@18.2.0/umd/react.development.js"></script>
+          <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js"></script>
+          <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+          <style>
+            body { margin: 0; padding: 20px; background: ${theme === "dark" ? "#1a1a1a" : "#f0f0f0"}; }
+            #root { width: 100%; height: 100%; }
+          </style>
+        </head>
+        <body>
+          <div id="root"></div>
+          <script type="text/babel">
+            const { useState, useEffect } = React;
+            
+            ${codeToExecute}
+          </script>
+        </body>
+        </html>
+      `;
+      setWebPreview(reactHTML);
+      setShowPreview(true);
+      setOutput("✅ React preview generated. Check the preview panel!");
+      setExecStatus("success");
+    }
+  };
+
   // ─── Monaco Mount ──────────────────────────────────────────────────────────
   const handleEditorMount: OnMount = (editor, monacoInstance) => {
     monacoInstance.languages.registerInlineCompletionsProvider(
       { pattern: "**" },
       {
-        // ✅ _model typed explicitly to fix "implicitly has any type" error
         provideInlineCompletions: (
           _model: monacoType.editor.ITextModel,
           position: monacoType.Position
@@ -318,15 +427,24 @@ const CompilerPage = () => {
     setExecStatus("idle");
     setExecTime(null);
     setExecMemory(null);
+    setShowPreview(false);
+    setWebPreview("");
     setLangDropdownOpen(false);
   };
 
-  // ─── Run Code via Judge0 ──────────────────────────────────────────────────
+  // ─── Run Code ──────────────────────────────────────────────────────────────
   const handleRun = async () => {
+    // Handle web preview languages
+    if (selectedLang.isWebPreview) {
+      executeWebPreview(code, selectedLang);
+      return;
+    }
+
     setExecStatus("running");
     setOutput("");
     setExecTime(null);
     setExecMemory(null);
+    setShowPreview(false);
 
     try {
       const submitRes = await fetch(
@@ -386,6 +504,8 @@ const CompilerPage = () => {
     setExecStatus("idle");
     setExecTime(null);
     setExecMemory(null);
+    setShowPreview(false);
+    setWebPreview("");
   };
 
   const handleCopy = async () => {
@@ -396,36 +516,60 @@ const CompilerPage = () => {
     } catch { /* fail silently */ }
   };
 
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
   const outputColor =
     execStatus === "error"
       ? "text-red-400"
       : execStatus === "success"
       ? "text-emerald-400"
-      : "text-gray-400";
+      : theme === "dark"
+      ? "text-gray-400"
+      : "text-gray-600";
 
-  // ─── Render ───────────────────────────────────────────────────────────────
+  const bgColor = theme === "dark" ? "bg-[#0a0e1a]" : "bg-gray-50";
+  const cardBg = theme === "dark" ? "bg-[#0d1117]" : "bg-white";
+  const borderColor = theme === "dark" ? "border-[#1e2a45]" : "border-gray-200";
+  const headerBg = theme === "dark" ? "bg-[#0f1623]" : "bg-gray-100";
+  const textColor = theme === "dark" ? "text-white" : "text-gray-900";
+  const textSecondary = theme === "dark" ? "text-gray-400" : "text-gray-600";
+  const buttonBg = theme === "dark" ? "bg-[#151c2e]" : "bg-gray-200";
+
+  // Available languages list for footer
+  const availableLanguages = languages.map(lang => lang.name).join(" · ");
+
   return (
-    <div className="min-h-screen mt-24 bg-[#0a0e1a]  text-white pt-20 p-4 md:p-6 font-mono">
-
+    <div className={`min-h-screen ${bgColor} ${textColor} transition-colors duration-300 pt-20 p-4 md:p-6 font-mono`}>
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-5">
-        <div className="flex items-center gap-3 mb-1">
-          <Terminal size={22} className="text-indigo-400" />
-          <h1 className="text-2xl font-bold tracking-tight">Online Compiler</h1>
-        </div>
-        <p className="text-gray-500 text-xs ml-9">
-          Write &amp; execute code — powered by Judge0
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3 mb-1">
+            <Terminal size={20} className="text-indigo-400" />
+            <h1 className="text-xl font-bold tracking-tight">Online Compiler</h1>
+          </div>
+            <p className={`${textSecondary} text-xs ml-2`}>
+          Write &amp; execute code — powered by Judge0 + Live Preview
         </p>
+          <button
+            onClick={toggleTheme}
+            className={`p-2 rounded-lg ${buttonBg} border ${borderColor} hover:border-indigo-500 transition-colors`}
+          >
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+        
+        </div>
+        
       </div>
 
       {/* Toolbar */}
       <div className="max-w-7xl mx-auto flex flex-wrap gap-3 items-center mb-4">
-
         {/* Language Dropdown — grouped */}
         <div className="relative" id="lang-dropdown">
           <button
             onClick={() => setLangDropdownOpen((v) => !v)}
-            className="flex items-center gap-2 bg-[#151c2e] border border-[#2a3555] hover:border-indigo-500 px-3 py-2 rounded-lg text-sm transition-colors min-w-[160px]"
+            className={`flex items-center gap-2 ${buttonBg} border ${borderColor} hover:border-indigo-500 px-3 py-2 rounded-lg text-sm transition-colors min-w-[160px]`}
           >
             <span
               className="w-2 h-2 rounded-full flex-shrink-0"
@@ -436,21 +580,20 @@ const CompilerPage = () => {
           </button>
 
           {langDropdownOpen && (
-            <div className="absolute top-full mt-1 left-0 bg-[#151c2e] border border-[#2a3555] rounded-lg overflow-hidden z-50 min-w-[200px] shadow-xl max-h-80 overflow-y-auto">
+            <div className={`absolute top-full mt-1 left-0 ${cardBg} border ${borderColor} rounded-lg overflow-hidden z-50 min-w-[200px] shadow-xl max-h-80 overflow-y-auto`}>
               {Object.entries(languageGroups).map(([group, langs]) => (
                 <div key={group}>
-                  {/* Group label */}
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-gray-500 bg-[#0f1623] border-b border-[#2a3555]">
+                  <div className={`px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-gray-500 ${headerBg} border-b ${borderColor}`}>
                     {group}
                   </div>
                   {langs.map((lang) => (
                     <button
                       key={lang.value}
                       onClick={() => handleLanguageChange(lang)}
-                      className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-[#1e2a45] transition-colors ${
+                      className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-indigo-500/10 transition-colors ${
                         selectedLang.value === lang.value
                           ? "text-indigo-400"
-                          : "text-gray-300"
+                          : textColor
                       }`}
                     >
                       <span
@@ -458,6 +601,11 @@ const CompilerPage = () => {
                         style={{ background: lang.color }}
                       />
                       {lang.name}
+                      {lang.isWebPreview && (
+                        <span className="ml-auto text-[9px] px-1 py-0.5 rounded bg-indigo-500/20 text-indigo-400">
+                          preview
+                        </span>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -470,7 +618,7 @@ const CompilerPage = () => {
         <button
           onClick={handleRun}
           disabled={execStatus === "running"}
-          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+          className="text-white flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed px-4 py-2 rounded-lg text-sm font-medium transition-colors"
         >
           {execStatus === "running" ? (
             <Loader2 size={15} className="animate-spin" />
@@ -483,7 +631,7 @@ const CompilerPage = () => {
         {/* Copy */}
         <button
           onClick={handleCopy}
-          className="flex items-center gap-2 bg-[#151c2e] border border-[#2a3555] hover:border-gray-500 px-3 py-2 rounded-lg text-sm transition-colors"
+          className={`flex items-center gap-2 ${buttonBg} border ${borderColor} hover:border-gray-500 px-3 py-2 rounded-lg text-sm transition-colors`}
         >
           {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
           {copied ? "Copied" : "Copy"}
@@ -492,7 +640,7 @@ const CompilerPage = () => {
         {/* Reset */}
         <button
           onClick={handleClear}
-          className="flex items-center gap-2 bg-[#151c2e] border border-[#2a3555] hover:border-red-500 hover:text-red-400 px-3 py-2 rounded-lg text-sm transition-colors ml-auto"
+          className={`flex items-center gap-2 ${buttonBg} border ${borderColor} hover:border-red-500 hover:text-red-400 px-3 py-2 rounded-lg text-sm transition-colors ml-auto`}
         >
           <Trash2 size={14} />
           Reset
@@ -500,12 +648,11 @@ const CompilerPage = () => {
       </div>
 
       {/* Editor + stdin */}
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-4">
-
+      <div className="max-w-full  grid lg:grid-cols-3 gap-4">
         {/* Monaco Editor */}
-        <div className="lg:col-span-2 bg-[#0d1117] border border-[#1e2a45] rounded-xl overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-2 border-b border-[#1e2a45] bg-[#0f1623]">
-            <span className="text-xs text-gray-400 flex items-center gap-2">
+        <div className={`lg:col-span-2 ${cardBg} border ${borderColor} rounded-xl overflow-hidden`}>
+          <div className={`flex items-center justify-between px-4 py-2 border-b ${borderColor} ${headerBg}`}>
+            <span className={`text-xs ${textSecondary} flex items-center gap-2`}>
               <span
                 className="w-2 h-2 rounded-full"
                 style={{ background: selectedLang.color }}
@@ -518,7 +665,7 @@ const CompilerPage = () => {
             height="420px"
             language={selectedLang.monacoLang}
             value={code}
-            theme="vs-dark"
+            theme={theme === "dark" ? "vs-dark" : "light"}
             onChange={(val) => setCode(val ?? "")}
             onMount={handleEditorMount}
             options={{
@@ -540,14 +687,11 @@ const CompilerPage = () => {
           />
         </div>
 
-        {/* stdin — restored */}
-        <div className="bg-[#0d1117] border border-[#1e2a45] rounded-xl overflow-hidden flex flex-col">
-          <div className="px-4 py-2 border-b border-[#1e2a45] bg-[#0f1623] text-xs text-gray-400">
-          your program's output will appear here. If your code requires input
-          </div>
-              <div className="max-w-7xl mx-auto mt-4 bg-[#0d1117] border border-[#1e2a45] rounded-xl overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-2 border-b border-[#1e2a45] bg-[#0f1623]">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
+        {/* output */}
+       
+         <div className={`w-full mt-4 ${cardBg} border ${borderColor} rounded-xl overflow-hidde`}>
+        <div className={`flex items-center justify-between px-4 py-2 border-b ${borderColor} ${headerBg}`}>
+          <div className={`flex items-center gap-2 text-xs ${textSecondary}`}>
             <Terminal size={12} />
             Output
             {execStatus === "success" && (
@@ -572,53 +716,57 @@ const CompilerPage = () => {
             : output || "// Run your code to see output here"}
         </pre>
       </div>
-          {/* <textarea
+      </div>
+
+      {/* inputt */}
+      <div className={`${cardBg} border ${borderColor} rounded-xl overflow-hidden flex flex-col`}>
+          <div className={`px-4 py-2 border-b ${borderColor} ${headerBg} text-xs ${textSecondary}`}>
+            Standard Input (stdin)
+          </div>
+          <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Provide input for your program..."
-            className="flex-1 bg-transparent p-4 text-sm font-mono outline-none resize-none text-gray-300 placeholder-gray-700 min-h-[180px]"
-          /> */}
+            className={`flex-1 bg-transparent p-4 text-sm font-mono outline-none resize-none ${textColor} placeholder-gray-700 min-h-[180px]`}
+          />
         </div>
-      </div>
 
-      {/* Output */}
-      <div className="max-w-7xl mx-auto mt-4 bg-[#0d1117] border border-[#1e2a45] rounded-xl overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-2 border-b border-[#1e2a45] bg-[#0f1623]">
-          <div className="flex items-center gap-2 text-xs text-gray-400">
-            <Terminal size={12} />
-            Output
-            {execStatus === "success" && (
-              <span className="px-2 py-0.5 rounded bg-emerald-900/40 text-emerald-400 text-[10px]">
-                Success
-              </span>
-            )}
-            {execStatus === "error" && (
-              <span className="px-2 py-0.5 rounded bg-red-900/40 text-red-400 text-[10px]">
-                Error
-              </span>
-            )}
+      {/* Web Preview for HTML/CSS/JS and React */}
+      {showPreview && webPreview && (
+        <div className={`max-w-7xl mx-auto mt-4 ${cardBg} border ${borderColor} rounded-xl overflow-hidden`}>
+          <div className={`flex items-center justify-between px-4 py-2 border-b ${borderColor} ${headerBg}`}>
+            <div className={`flex items-center gap-2 text-xs ${textSecondary}`}>
+              <Terminal size={12} />
+              Live Preview
+            </div>
+            <button
+              onClick={() => setShowPreview(false)}
+              className="text-xs text-gray-500 hover:text-red-400"
+            >
+              Close
+            </button>
           </div>
-          <div className="flex items-center gap-3 text-[10px] text-gray-600">
-            {execTime && <span>⏱ {execTime}</span>}
-            {execMemory && <span>💾 {execMemory}</span>}
-          </div>
+          <iframe
+            srcDoc={webPreview}
+            title="web-preview"
+            className="w-full h-[500px] border-0"
+            sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+          />
         </div>
-        <pre className={`p-4 text-sm font-mono min-h-[120px] whitespace-pre-wrap ${outputColor}`}>
-          {execStatus === "running"
-            ? "⏳  Executing..."
-            : output || "// Run your code to see output here"}
-        </pre>
-      </div>
+      )}
 
-      {/* Footer */}
-      <p className="max-w-7xl mx-auto mt-3 text-[11px] text-gray-700 text-center">
-        Powered by{" "}
-        <a href="https://judge0.com" target="_blank" rel="noreferrer" className="text-indigo-500 hover:underline">
-          Judge0
-        </a>{" "}
-        · Monaco Editor (VS Code engine)
-      </p>
-      
+      {/* Available Languages */}
+      <div className={`max-w-7xl mx-auto mt-6 p-4 ${cardBg} border ${borderColor} rounded-xl`}>
+        <h3 className={`text-xs font-semibold mb-2 ${textSecondary} uppercase tracking-wider`}>
+          Available Languages for Compilation
+        </h3>
+        <p className={`text-xs ${textColor} leading-relaxed`}>
+          {availableLanguages}
+        </p>
+        <p className={`text-xs mt-2 ${textSecondary}`}>
+          ⚡ Languages with "preview" badge (React, HTML/CSS/JS) run directly in your browser
+        </p>
+      </div>
     </div>
   );
 };
@@ -636,6 +784,8 @@ function getSnippets(lang: string, line: string): string[] {
       ["arr.map(", "(item) => item)"],
       ["arr.filter(", "(item) => item)"],
       ["async ", "function fetchData() {\n  const res = await fetch('');\n  return res.json();\n}"],
+      ["React.useState(", ")"],
+      ["React.useEffect(", "() => {\n  \n}, [])"],
     ],
     typescript: [
       ["const ", ": string = ''"],
