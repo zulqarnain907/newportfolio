@@ -2,55 +2,27 @@ import { useState } from "react";
 import {
   ChevronRight,
   ChevronLeft,
-  Menu,
   Home,
-  Code,
   Play,
   ArrowRight,
   ExternalLink,
   Copy,
   Check,
-  X,
   Box,
   FunctionSquare,
   List,
   Hash,
   Sparkles,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-// ─── Inline Sidebar (no external import) ────────────────────────────────────
-const sidebarSections = [
-  {
-    title: "React Tutorial",
-    items: [
-      "React HOME","React Introduction","React Getting Started","React ES6",
-      "React Render HTML","React JSX","React Components","React Class Components",
-      "React Function Components","React Props","React State","React Lifecycle",
-      "React Events","React Forms","React Router","React Hooks","React useState",
-      "React useEffect","React useContext","React useRef","React useMemo",
-      "React useCallback","React Conditional Rendering","React Lists","React Keys",
-      "React Styling","React CSS","React Sass","React Bootstrap","React Tailwind",
-    ],
-  },
-  {
-    title: "Advanced React",
-    items: [
-      "React Performance","React Code Splitting","React Lazy Loading","React Suspense",
-      "React Error Boundaries","React Context API","React Portals","React Refs",
-      "React ForwardRef","React Custom Hooks",
-    ],
-  },
-  {
-    title: "React Ecosystem",
-    items: [
-      "React Redux","React Toolkit","React Query","React Axios","React Testing",
-      "React Jest","React Deployment",
-    ],
-  },
-];
 
 // ─── Syntax Highlighter (CSS-class based, no external lib) ──────────────────
 function CodeBlock({ code, language = "jsx" }: { code: string; language?: string }) {
+  const navigate = useNavigate();
+  const handletryItYourself = () => {
+    navigate("/all-compilers", { state: { code, language:"javascript" } });
+  }
   const [copied, setCopied] = useState(false);
 
   const copy = () => {
@@ -69,13 +41,13 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
 
     return src
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(comments,   '<span style="color:#6A9955">$1</span>')
-      .replace(strings,    '<span style="color:#CE9178">$&</span>')
-      .replace(templateLiteral, '<span style="color:#DCDCAA">$&</span>')
-      .replace(keywords,   '<span style="color:#569CD6;font-weight:600">$1</span>')
-      .replace(arrowFunc,  '<span style="color:#C586C0">$&</span>')
-      .replace(/(&lt;\/?[A-Za-z][A-Za-z0-9.]*)/g, '<span style="color:#4EC9B0">$1</span>')
-      .replace(jsxAttr,    '<span style="color:#9CDCFE">$1</span>');
+      .replace(comments,   '<span >$1</span>')
+      .replace(strings,    '<span >$&</span>')
+      .replace(templateLiteral, '<span >$&</span>')
+      .replace(keywords,   '<span >$1</span>')
+      .replace(arrowFunc,  '<span >$&</span>')
+      .replace(/(&lt;\/?[A-Za-z][A-Za-z0-9.]*)/g, '<span >$1</span>')
+      .replace(jsxAttr,    '<span >$1</span>');
   };
 
   return (
@@ -142,7 +114,9 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
         alignItems: "center",
         justifyContent: "flex-end",
       }}>
-        <button style={{
+        <button 
+        onClick={handletryItYourself}
+        style={{
           background: "linear-gradient(135deg, #059669, #10b981)",
           color: "#fff",
           border: "none",
@@ -166,7 +140,6 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
 
 // ─── Main Page ───────────────────────────────────────────────────────────────
 const ReactES6Page = () => {
-  const [activeItem, setActiveItem] = useState("React ES6");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const arrowFunctionExample = `// ES5 function
@@ -362,75 +335,6 @@ const adultNames = users
             />
           )}
 
-          <aside
-            className={`sidebar-panel${sidebarOpen ? " open" : ""}`}
-            style={{
-              width: 256, flexShrink: 0, height: "calc(100vh - 96px)",
-              position: "sticky", top: 96, overflowY: "auto",
-              background: "#fff", borderRight: "1px solid #e2e8f0",
-              padding: "20px 10px",
-              zIndex: 50,
-            }}
-          >
-            <div style={{
-              display: "flex", alignItems: "center", gap: 8,
-              padding: "6px 12px 16px",
-              borderBottom: "1px solid #f1f5f9", marginBottom: 10,
-            }}>
-              <span style={{
-                background: "#059669", borderRadius: 8,
-                width: 28, height: 28, display: "flex", alignItems: "center", justifyContent: "center",
-              }}>
-                <Code size={15} color="#fff" />
-              </span>
-              <span style={{ fontWeight: 800, fontSize: 14, color: "#0f172a" }}>React Tutorial</span>
-            </div>
-
-            {sidebarSections.map((sec) => (
-              <div key={sec.title} style={{ marginBottom: 18 }}>
-                <div style={{
-                  fontSize: 10.5, fontWeight: 800, letterSpacing: "0.1em",
-                  color: "#94a3b8", textTransform: "uppercase",
-                  padding: "0 14px", marginBottom: 4,
-                }}>
-                  {sec.title}
-                </div>
-                {sec.items.map((item) => (
-                  <span
-                    key={item}
-                    className={`sidebar-link${activeItem === item ? " active" : ""}`}
-                    onClick={() => { setActiveItem(item); setSidebarOpen(false); }}
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </aside>
-
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            style={{
-              position: "fixed",
-              bottom: 20,
-              right: 20,
-              zIndex: 50,
-              width: 48,
-              height: 48,
-              borderRadius: 999,
-              background: "#059669",
-              color: "#fff",
-              border: "none",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 4px 12px #05966960",
-              cursor: "pointer",
-            }}
-            className="lg:hidden"
-          >
-            {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
 
           <main style={{ flex: 1, minWidth: 0, padding: "32px 0 64px" }}>
             <div style={{ maxWidth: 820, margin: "0 auto", padding: "0 28px" }}>
@@ -695,6 +599,9 @@ const adultNames = users
 
             </div>
           </main>
+          
+          
+       
         </div>
       </div>
     </>

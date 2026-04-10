@@ -111,7 +111,7 @@ function highlightBash(src: string): string {
     // Core commands
     .replace(
       /\b(ls|cd|pwd|mkdir|rmdir|rm|cp|mv|touch|cat|echo|grep|find|chmod|chown|chgrp|sudo|apt|apt-get|yum|dnf|pacman|brew|nano|vim|vi|less|more|head|tail|sort|cut|awk|sed|wc|man|which|whereis|whoami|who|id|ps|top|htop|kill|killall|jobs|bg|fg|nohup|cron|crontab|tar|zip|unzip|gzip|gunzip|ssh|scp|sftp|curl|wget|ping|netstat|ifconfig|ip|hostname|uname|df|du|mount|umount|systemctl|service|journalctl|env|export|source|alias|history|clear|exit|logout|su|useradd|userdel|usermod|groupadd|passwd|chpasswd|ln|readlink|stat|file|diff|patch|xargs|tee|tr|basename|dirname|date|time|sleep|wait|read|printf|test|true|false|set|unset|shift|return|local|declare)\b/g,
-      '<span style="color:#569CD6;font-weight:600">$1</span>'
+      '<span "">$1</span>'
     )
     // Flags / options
     .replace(

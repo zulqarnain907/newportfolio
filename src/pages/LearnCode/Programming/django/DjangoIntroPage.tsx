@@ -93,7 +93,7 @@ function highlight(src: string): string {
     .replace(/(#.*)/g, '<span style="color:#6A9955">$1</span>')
     .replace(
       /("""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\')/g,
-      '<span style="color:#6A9955">$&</span>'
+      '<span >$&</span>'
     )
     .replace(
       /(["'])(?:(?!\1)[^\\]|\\.)*?\1/g,
@@ -101,7 +101,7 @@ function highlight(src: string): string {
     )
     .replace(
       /\b(import|from|return|def|class|if|else|elif|for|while|in|not|and|or|True|False|None|pass|break|continue|try|except|finally|with|as|raise|lambda|yield|async|await|self|super)\b/g,
-      '<span style="color:#569CD6;font-weight:600">$1</span>'
+      '<span >$1</span>'
     )
     .replace(
       /\b(models|views|urls|forms|admin|settings|CharField|IntegerField|TextField|BooleanField|DateField|ForeignKey|ManyToManyField|HttpResponse|render|redirect|get_object_or_404|path|include|CASCADE)\b/g,

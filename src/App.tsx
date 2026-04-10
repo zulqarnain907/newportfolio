@@ -23,7 +23,6 @@ import AIAskButton from "./components/AIAskButton";
 import HTMLIntroPage from "./pages/LearnCode/Programming/javascript/html/HTMLIntroduction";
 import CSSIntroduction from "./pages/LearnCode/Programming/javascript/css/CSSIntroduction";
 import IntroductionToTypescript from "./pages/LearnCode/Programming/javascript/typescript/IbntroductionToTypescript";
-import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/Common/React_Intermediate/ReactJsIntro";
 import NextJsIntroPage from "./pages/LearnCode/Programming/javascript/Nextjs/NextjsIntroPage";
 import VueJsIntroduction from "./pages/LearnCode/Programming/vuejs/VuejsIntro";
 import AngularIntroPage from "./pages/LearnCode/Programming/javascript/angular/AngularIntroPage";
@@ -70,7 +69,20 @@ import GoLangIntroPage from "./pages/LearnCode/Programming/Golang/GoLangIntroPag
 import GithubIntroPage from "./pages/LearnCode/Programming/github/GithubIntroPage";
 import NetworkSecurityIntroPage from "./pages/LearnCode/Programming/networksecurity/NetworSecurity";
 import ProjectsPage from "./pages/projects/ProjectsPage";
-import ReactTopicPage from "./pages/LearnCode/Programming/javascript/Reactjs/Common/React_Intermediate/ReactTopicPage";
+import ReactLayout from "./pages/LearnCode/Programming/javascript/Reactjs/ReactLayout";
+import ReactGettingStartedPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactGettingStarted";
+import ReactES6Page from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactES6";
+import ReactHomePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHomePage";
+import ReactRenderHtmlPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactRenderHtml";
+import ReactJSXPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactJSXPage";
+import ReactComponentsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactComponentsPage";
+import ClassComponentsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ClassComponentsPage";
+import FunctionalComponentsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/FunctionalComponents";
+import ReactPropsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactProps";
+import ReactStatePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactStatePage";
+import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactIntroPage";
+
+
 
 const App = () => (
   <BrowserRouter>
@@ -123,10 +135,24 @@ const App = () => (
 </Route>
 
 {/* React */}
-<Route path="/react" >
-  <Route index element={<ReactIntroPage/> } />
-  <Route path="/react/react-introduction" element={<ReactIntroPage/>} />
-  <Route path=":topic" element={<ReactTopicPage />} />
+<Route path="/React" element={<ReactLayout />}>
+
+  <Route index element={<ReactIntroPage />} />
+  <Route path="react-home" element={<ReactHomePage/>} />
+  <Route path="react-introduction" element={<ReactIntroPage />} />
+  <Route path="react-getting-started" element={<ReactGettingStartedPage />} />
+  <Route path="react-es6" element={<ReactES6Page />} />
+  <Route path="react-render-html" element={<ReactRenderHtmlPage />} />
+    <Route path="react-jsx" element={<ReactJSXPage />} />
+    <Route path="react-components" element={<ReactComponentsPage />} />
+     <Route path="react-class-components" element={<ClassComponentsPage />} />
+     <Route path="react-function-components" element={<FunctionalComponentsPage/>} />
+     <Route path="react-props" element={< ReactPropsPage/>} />
+        <Route path="react-state" element={<ReactStatePage />} />
+                {/* <Route path="" element={< />} /> */}
+                        {/* <Route path="" element={< />} /> */}
+                                {/* <Route path="" element={< />} /> */}
+                                        {/* <Route path="" element={< />} /> */}
 </Route>
 
 {/* Next.js */}

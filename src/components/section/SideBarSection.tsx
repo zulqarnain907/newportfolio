@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { X } from "lucide-react";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -59,7 +58,6 @@ export default function Sidebar({
   accentBgClass = "bg-[#04AA6D]",
   loading = false,
 }: SidebarProps) {
-
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -67,6 +65,7 @@ export default function Sidebar({
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
   }, [onClose]);
+
 
   return (
     <>
@@ -96,13 +95,7 @@ export default function Sidebar({
               {icon && <span className="mr-2">{icon}</span>}
               {title}
             </h2>
-            <button
-              onClick={onClose}
-              className="lg:hidden p-1 text-gray-600 hover:text-gray-900 transition-colors rounded"
-              aria-label="Close sidebar"
-            >
-              <X className="w-5 h-5" />
-            </button>
+          
           </div>
 
           {/* Content */}
@@ -144,6 +137,7 @@ export default function Sidebar({
             ))
           )}
         </div>
+
       </aside>
     </>
   );

@@ -101,7 +101,7 @@ function highlight(src: string): string {
     )
     .replace(
       /\b(import|export|default|from|return|const|let|var|function|class|extends|new|if|else|for|while|of|in|async|await|true|false|null|undefined|@|decorator)\b/g,
-      '<span style="color:#569CD6;font-weight:600">$1</span>'
+      '<span "">$1</span>'
     )
     .replace(
       /(@[A-Za-z]+)/g,

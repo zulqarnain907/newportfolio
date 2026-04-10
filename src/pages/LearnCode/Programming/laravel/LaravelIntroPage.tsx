@@ -105,7 +105,7 @@ function highlight(src: string): string {
     )
     .replace(
       /\b(echo|return|function|class|extends|new|if|else|elseif|foreach|for|while|use|namespace|public|private|protected|static|array|true|false|null|throw|try|catch|finally|abstract|interface|implements|yield|match)\b/g,
-      '<span style="color:#569CD6;font-weight:600">$1</span>'
+      '<span "">$1</span>'
     )
     .replace(
       /(\$[a-zA-Z_][a-zA-Z0-9_]*)/g,
