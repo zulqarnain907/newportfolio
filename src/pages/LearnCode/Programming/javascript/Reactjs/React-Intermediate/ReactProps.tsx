@@ -6,7 +6,7 @@ import {
   Home,
   Play,
   CheckCircle,
-  ArrowRight,
+ 
   Copy,
   Check,
   Code,
@@ -17,9 +17,9 @@ import {
   AlertCircle,
   Star,
   MessageSquare,
-  Mail,
+
   User,
-  ShoppingBag,
+
   Heart,
   Gift,
   Zap,
@@ -170,7 +170,7 @@ const ReactPropsPage = () => {
   // Interactive counter example
   const [parentCount, setParentCount] = useState(0);
   const [userName, setUserName] = useState("Alex");
-  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
+
 
   // ==========================================================================
   // CODE EXAMPLES
