@@ -81,6 +81,28 @@ import FunctionalComponentsPage from "./pages/LearnCode/Programming/javascript/R
 import ReactPropsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactProps";
 import ReactStatePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactStatePage";
 import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactIntroPage";
+import ReactLifeCyclePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactLifeCyclePage";
+import ReactUseStatePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseStatePage";
+import ReactEventsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactEventsPage";
+import ReactFormsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactFormsPAge";
+import ReactUseEffectPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseEffectPage";
+import ReactUseQueryPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseQueryPage";
+import ReactUseContextPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseContextPage";
+import ReactUseMemoPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseMemoPage";
+import ReactKeysPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactKeysPage";
+import ReactBootstrapPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactBootstrapPage";
+import ReactConditionalRenderingPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactConditionalRenderingPage";
+import ReactListsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactListsPage";
+import ReactRoutePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactRouterPage";
+import ReactStylingPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactStylingPage";
+import ReactTailwindCssPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactTailwindCssPage";
+import ReactUseCallbackPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseCallBackPage";
+import ReactUseRefPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseRefPage";
+import ReactHooksPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHooksPage";
+import ReactCSSPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactCSSPage";
+import ReactForwardRefPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactFordwardRefPage";
+import ReactHOCPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHOCPage";
+import ReactSassPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactSassPage";
 
 
 
@@ -149,10 +171,33 @@ const App = () => (
      <Route path="react-function-components" element={<FunctionalComponentsPage/>} />
      <Route path="react-props" element={< ReactPropsPage/>} />
         <Route path="react-state" element={<ReactStatePage />} />
-                {/* <Route path="" element={< />} /> */}
-                        {/* <Route path="" element={< />} /> */}
-                                {/* <Route path="" element={< />} /> */}
-                                        {/* <Route path="" element={< />} /> */}
+                <Route path="react-lifecycle" element={< ReactLifeCyclePage/>} />
+                        <Route path="react-usestate" element={< ReactUseStatePage/>} />
+                                <Route path="react-events" element={<ReactEventsPage />} />
+                                        <Route path="react-forms" element={<ReactFormsPage />} />
+                                         <Route path="react-useeffect" element={<ReactUseEffectPage />} />
+                                          <Route path="react-usequery" element={< ReactUseQueryPage/>} />
+                                           <Route path="react-usecontext" element={< ReactUseContextPage/>} />
+                                            <Route path="react-useMemo" element={< ReactUseMemoPage/>} />
+                                             <Route path="react-hooks" element={< ReactHooksPage/>} />
+                            <Route path="react-keys" element={< ReactKeysPage/>} />     
+                            <Route path="react-bootstrap" element={<ReactBootstrapPage />} /> 
+                            <Route path="react-conditional-rendering" element={< ReactConditionalRenderingPage/>} /> 
+                            <Route path="react-events" element={< ReactEventsPage/>} /> 
+                            <Route path="react-forms" element={< ReactFormsPage/>} /> 
+                            <Route path="react-lifecycle" element={< ReactLifeCyclePage/>} /> 
+                            <Route path="react-lists" element={< ReactListsPage/>} /> 
+                            <Route path="react-router" element={< ReactRoutePage/>} />    
+                              <Route path="react-styling" element={<ReactStylingPage />} />    
+                                <Route path="react-tailwind" element={<ReactTailwindCssPage />} />    
+                                  <Route path="react-usecallback" element={< ReactUseCallbackPage/>} />    
+                                    <Route path="react-useref" element={< ReactUseRefPage/>} />    
+                                      <Route path="react-css" element={< ReactCSSPage/>} />    
+                                       
+                                        <Route path="react-forwardref" element={< ReactForwardRefPage/>} />  
+                                         <Route path="react-hooks" element={<ReactHooksPage />} />  
+                                          <Route path="react-HOC" element={<ReactHOCPage/>} />  
+                                           <Route path="react-Sass" element={< ReactSassPage/>} />               
 </Route>
 
 {/* Next.js */}

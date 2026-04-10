@@ -14,7 +14,7 @@ const sidebarSections = [
       "React Function Components", "React Props", "React State", "React Lifecycle",
       "React Events", "React Forms", "React Router", "React Hooks", "React useState",
       "React useEffect", "React useContext", "React useRef", "React useMemo",
-      "React useCallback", "React Conditional Rendering", "React Lists", "React Keys",
+      "React useCallback", "React useQuery","React ForwardRef","React HOC","React Conditional Rendering", "React Lists", "React Keys",
       "React Styling", "React CSS", "React Sass", "React Bootstrap", "React Tailwind",
     ],
   },
