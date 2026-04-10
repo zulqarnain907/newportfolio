@@ -3,7 +3,7 @@ name: Deploy Portfolio to Vercel
 on:
   push:
     branches:
-      - main
+      - develop
 
 jobs:
   deploy:
