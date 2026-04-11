@@ -1,21 +1,16 @@
-import { useState, useCallback, memo, useEffect } from "react";
+import { useState, useCallback, memo, useEffect, useRef } from "react";
 import {
   Copy,
   Check,
   Zap,
-
   AlertCircle,
   CheckCircle,
-
   GitBranch,
   RefreshCw,
   Box,
-  
   Plus,
   X,
-
   BookOpen,
-
   Code2,
   ExternalLink,
   Trash2,
@@ -25,7 +20,7 @@ import {
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="text-2xl font-bold mb-4 flex items-center text-gray-900">
+    <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center text-gray-900">
       <span className="w-2 h-8 mr-3 rounded shrink-0 bg-blue-500" />
       {children}
     </h2>
@@ -47,28 +42,29 @@ function CodeBlock({
 }) {
   return (
     <div className="my-6 rounded-lg overflow-hidden border border-gray-300">
-      <div className="bg-gray-100 px-4 py-3 flex items-center justify-between border-b border-gray-300">
-        <span className="text-sm font-bold text-gray-900">{label}</span>
+      <div className="bg-gray-100 px-3 sm:px-4 py-3 flex items-center justify-between border-b border-gray-300">
+        <span className="text-xs sm:text-sm font-bold text-gray-900">{label}</span>
         <button
           onClick={() => onCopy(code, id)}
-          className="h-8 px-2 rounded text-gray-700 hover:text-gray-900 hover:bg-gray-200 transition-colors flex items-center gap-1 text-sm"
+          className="h-8 px-2 rounded text-gray-700 hover:text-gray-900 hover:bg-gray-200 transition-colors flex items-center gap-1 text-xs sm:text-sm"
         >
           {copiedId === id ? (
             <>
-              <Check className="w-4 h-4 text-green-500" />
-              <span className="text-green-500">Copied!</span>
+              <Check className="w-3 h-3 sm:w-4 sm:h-4 text-green-500" />
+              <span className="text-green-500 hidden sm:inline">Copied!</span>
+              <span className="text-green-500 sm:hidden">Done!</span>
             </>
           ) : (
             <>
-              <Copy className="w-4 h-4" />
-              <span>Copy</span>
+              <Copy className="w-3 h-3 sm:w-4 sm:h-4" />
+              <span className="hidden sm:inline">Copy</span>
             </>
           )}
         </button>
       </div>
-      <div className="bg-white p-4 sm:p-6 overflow-x-auto border-l-4 border-l-blue-500">
-        <pre className="text-xs sm:text-sm m-0">
-          <code className="text-gray-900 font-mono whitespace-pre">{code}</code>
+      <div className="bg-white p-3 sm:p-4 overflow-x-auto border-l-4 border-l-blue-500">
+        <pre className="text-[11px] sm:text-xs md:text-sm m-0">
+          <code className="text-gray-900 font-mono whitespace-pre-wrap break-words">{code}</code>
         </pre>
       </div>
     </div>
@@ -95,8 +91,8 @@ function TipBox({
   };
   
   return (
-    <div className={`${colorMap[bgColor]} border-l-4 p-4 rounded my-6`}>
-      <p className="text-sm text-gray-800">
+    <div className={`${colorMap[bgColor]} border-l-4 p-3 sm:p-4 rounded my-6`}>
+      <p className="text-xs sm:text-sm text-gray-800">
         <strong className="font-semibold">
           {emoji} {title}:
         </strong>{" "}
@@ -109,24 +105,24 @@ function TipBox({
 function ComparisonTable({ data }: { data: { aspect: string; withCallback: string; withoutCallback: string }[] }) {
   return (
     <div className="my-6 rounded-lg border border-gray-200 overflow-hidden">
-      <div className="bg-gray-800 text-white px-4 py-3 text-sm font-bold">
+      <div className="bg-gray-800 text-white px-3 sm:px-4 py-3 text-xs sm:text-sm font-bold">
         📊 With useCallback vs Without useCallback
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-xs sm:text-sm">
           <thead className="bg-gray-100">
             <tr>
-              <th className="text-left px-4 py-3 font-bold text-gray-900">Aspect</th>
-              <th className="text-left px-4 py-3 font-bold text-gray-900">With useCallback ✅</th>
-              <th className="text-left px-4 py-3 font-bold text-gray-900">Without useCallback ❌</th>
+              <th className="text-left px-3 sm:px-4 py-2 sm:py-3 font-bold text-gray-900">Aspect</th>
+              <th className="text-left px-3 sm:px-4 py-2 sm:py-3 font-bold text-gray-900">With useCallback ✅</th>
+              <th className="text-left px-3 sm:px-4 py-2 sm:py-3 font-bold text-gray-900">Without useCallback ❌</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
             {data.map((row, idx) => (
               <tr key={idx} className="bg-white hover:bg-gray-50">
-                <td className="px-4 py-3 text-gray-700 font-medium">{row.aspect}</td>
-                <td className="px-4 py-3 text-gray-600">{row.withCallback}</td>
-                <td className="px-4 py-3 text-gray-600">{row.withoutCallback}</td>
+                <td className="px-3 sm:px-4 py-2 sm:py-3 text-gray-700 font-medium">{row.aspect}</td>
+                <td className="px-3 sm:px-4 py-2 sm:py-3 text-gray-600">{row.withCallback}</td>
+                <td className="px-3 sm:px-4 py-2 sm:py-3 text-gray-600">{row.withoutCallback}</td>
               </tr>
             ))}
           </tbody>
@@ -140,29 +136,27 @@ function ComparisonTable({ data }: { data: { aspect: string; withCallback: strin
 
 // Child component that shows when it re-renders
 const ChildComponent = memo(({ onClick, label, bgColor }: { onClick: () => void; label: string; bgColor: string }) => {
-  const [renderCount, setRenderCount] = useState(0);
-  
+  const renderCount = useRef(0);
+
   useEffect(() => {
-    setRenderCount(prev => prev + 1);
+    renderCount.current += 1;
   });
-  
+
   return (
-    <div className={`${bgColor} rounded-lg p-4 border-2 border-gray-300`}>
+    <div className={`${bgColor} rounded-lg p-3 sm:p-4 border-2 border-gray-300`}>
       <div className="flex justify-between items-start mb-2">
-        <p className="font-bold text-gray-900">{label}</p>
-        <span className="text-xs bg-white px-2 py-1 rounded-full text-gray-600">
-          Renders: {renderCount}
+        <p className="font-bold text-gray-900 text-sm sm:text-base">{label}</p>
+        <span className="text-[10px] sm:text-xs bg-white px-2 py-1 rounded-full text-gray-600">
+          Renders: {renderCount.current}
         </span>
       </div>
+
       <button
         onClick={onClick}
-        className="w-full px-3 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors text-sm"
+        className="w-full px-3 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors text-xs sm:text-sm"
       >
         Click Me!
       </button>
-      <p className="text-xs text-gray-500 mt-2">
-        This component re-renders when its props change
-      </p>
     </div>
   );
 });
@@ -176,9 +170,10 @@ const ReactUseCallbackPage = () => {
   
   // Demo states for interactive examples
   const [count, setCount] = useState(0);
+  const [text, setText] = useState("Initial Text");
 
   const [items, setItems] = useState<string[]>([]);
-  const [newItem, setNewItem] = useState("");
+  const [newItem, setNewItem] = useState(""); 
   
   // WITHOUT useCallback - this function is recreated every render
   const handleClickWithoutCallback = () => {
@@ -192,10 +187,18 @@ const ReactUseCallbackPage = () => {
     alert("Button clicked! This function is memoized.");
   }, []);
   
-  // Example: Function that depends on count
+  // WITH count dependency
+  const handleClickWithCount = useCallback(() => {
+    console.log(`Button clicked with count! Count: ${count}`);
+    alert(`Button clicked! Count: ${count}`);
+  }, [count]);
 
-  
   // Example: Function that depends on text
+  const handleClickWithText = useCallback(() => {
+    console.log(`Button clicked with text! Text: ${text}`);
+    alert(`Button clicked! Text: ${text}`);
+  }, [text]);
+
   const handleAddItem = useCallback(() => {
     if (newItem.trim()) {
       setItems(prev => [...prev, newItem]);
@@ -214,64 +217,66 @@ const ReactUseCallbackPage = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white py-16 px-4">
+      <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white py-8 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-2 mb-6">
-            <Zap className="w-5 h-5" />
-            <span className="text-sm font-medium">React Performance Hook</span>
+          <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 mb-4 sm:mb-6">
+            <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="text-xs sm:text-sm font-medium">React Performance Hook</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-bold leading-tight">
             useCallback Hook
           </h1>
-          <p className="text-xl opacity-95 max-w-2xl mx-auto">
+          <p className="text-base sm:text-xl opacity-95 max-w-2xl mx-auto mt-3 sm:mt-4">
             Memoize your functions to prevent unnecessary re-renders and boost performance!
           </p>
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 py-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         
         {/* ── What is useCallback ───────────────────────────────────────────── */}
         <section className="mb-12">
           <SectionHeading>What is useCallback? 🤔</SectionHeading>
           
           <div className="prose prose-gray max-w-none">
-            <p className="text-gray-700 leading-relaxed mb-4">
+            <p className="text-gray-700 leading-relaxed mb-4 text-sm sm:text-base">
               <strong className="text-gray-900">useCallback</strong> is a React Hook that 
               returns a <strong className="text-gray-900">memoized version of your function</strong>. 
               It only changes when one of its dependencies changes.
             </p>
             
-            <div className="bg-blue-50 rounded-lg p-6 my-6 border border-blue-200">
-              <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
-                <Zap className="w-5 h-5" />
+            <div className="bg-blue-50 rounded-lg p-4 sm:p-6 my-6 border border-blue-200">
+              <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2 text-sm sm:text-base">
+                <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
                 Why do we need it?
               </h3>
-              <p className="text-blue-800 text-sm mb-3">
+              <p className="text-blue-800 text-xs sm:text-sm mb-3">
                 In JavaScript, functions are objects. Every time a component re-renders, 
                 functions inside it are recreated. This can cause problems when passing 
                 functions to memoized child components — they'll re-render even if nothing changed!
               </p>
-              <div className="bg-white rounded p-3 text-sm font-mono text-gray-800">
-                // Without useCallback: New function EVERY render<br />
-                const handleClick = () =&gt; { `console.log("clicked");` };<br /><br />
-                // With useCallback: Same function UNTIL dependencies change<br />
-                const handleClick = useCallback(() =&gt; {`<br />
-                &nbsp;&nbsp;console.log("clicked");<br />
-                `}, []);
+              <div className="bg-white rounded p-3 text-xs sm:text-sm font-mono text-gray-800 overflow-x-auto">
+                <code className="whitespace-pre-wrap break-words">
+                  // Without useCallback: New function EVERY render<br />
+                  const handleClick = () =&gt; { `console.log("clicked");` };<br /><br />
+                  // With useCallback: Same function UNTIL dependencies change<br />
+                  const handleClick = useCallback(() =&gt; {`<br />
+                  &nbsp;&nbsp;console.log("clicked");<br />
+                  `}, []);
+                </code>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 my-6">
               {[
                 { emoji: "🎯", title: "Prevents Re-renders", desc: "Stops child components from re-rendering unnecessarily" },
                 { emoji: "⚡", title: "Improves Performance", desc: "Reduces wasted render cycles in large apps" },
                 { emoji: "🔗", title: "Stable References", desc: "Same function reference across renders" },
               ].map((item) => (
-                <div key={item.title} className="bg-gray-100 rounded-lg p-4 text-center hover:shadow-md transition-shadow">
-                  <div className="text-3xl mb-2">{item.emoji}</div>
-                  <h3 className="font-bold text-gray-900 text-sm mb-1">{item.title}</h3>
-                  <p className="text-xs text-gray-600">{item.desc}</p>
+                <div key={item.title} className="bg-gray-100 rounded-lg p-3 sm:p-4 text-center hover:shadow-md transition-shadow">
+                  <div className="text-2xl sm:text-3xl mb-1 sm:mb-2">{item.emoji}</div>
+                  <h3 className="font-bold text-gray-900 text-xs sm:text-sm mb-1">{item.title}</h3>
+                  <p className="text-[11px] sm:text-xs text-gray-600">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -282,8 +287,8 @@ const ReactUseCallbackPage = () => {
         <section className="mb-12">
           <SectionHeading>Syntax 📝</SectionHeading>
           
-          <p className="text-gray-700 mb-4">
-            The syntax is simple — wrap your function with <code className="bg-gray-200 px-2 py-1 rounded text-sm">useCallback</code> 
+          <p className="text-gray-700 mb-4 text-sm sm:text-base">
+            The syntax is simple — wrap your function with <code className="bg-gray-200 px-2 py-1 rounded text-xs sm:text-sm">useCallback</code> 
             and provide a dependency array:
           </p>
 
@@ -332,18 +337,18 @@ function MyComponent() {
         <section className="mb-12">
           <SectionHeading>Interactive Demo — See the Difference 🎮</SectionHeading>
           
-          <p className="text-gray-700 mb-6">
-            Click the buttons below to see how <code className="bg-gray-200 px-2 py-1 rounded text-sm">useCallback</code> 
+          <p className="text-gray-700 mb-6 text-sm sm:text-base">
+            Click the buttons below to see how <code className="bg-gray-200 px-2 py-1 rounded text-xs sm:text-sm">useCallback</code> 
             affects child component re-renders. Watch the render counters!
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Without useCallback Demo */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+            <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6 shadow-sm">
               <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
-                <X className="w-5 h-5 text-red-500" />
-                <h3 className="font-bold text-gray-900">❌ Without useCallback</h3>
-                <span className="text-xs bg-red-100 text-red-700 px-2 py-1 rounded ml-auto">Inefficient</span>
+                <X className="w-4 h-4 sm:w-5 sm:h-5 text-red-500" />
+                <h3 className="font-bold text-gray-900 text-sm sm:text-base">❌ Without useCallback</h3>
+                <span className="text-[10px] sm:text-xs bg-red-100 text-red-700 px-2 py-1 rounded ml-auto">Inefficient</span>
               </div>
               
               <ChildComponent 
@@ -352,51 +357,63 @@ function MyComponent() {
                 bgColor="bg-red-50"
               />
               
-              <div className="mt-4 p-3 bg-gray-100 rounded text-sm">
+              <ChildComponent 
+                onClick={handleClickWithCount}
+                label="With Count Dep (Changes)"
+                bgColor="bg-orange-50"
+              />
+              
+              <div className="mt-4 p-3 bg-gray-100 rounded text-xs sm:text-sm">
                 <p className="text-gray-700 mb-2 font-semibold">Parent State:</p>
                 <button
                   onClick={() => setCount(prev => prev + 1)}
-                  className="w-full px-3 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors text-sm"
+                  className="w-full px-3 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors text-xs sm:text-sm"
                 >
                   Update Parent State ({count})
                 </button>
-                <p className="text-xs text-gray-500 mt-2">
+                <p className="text-[10px] sm:text-xs text-gray-500 mt-2">
                   ⚠️ Child re-renders every time parent updates, even though the function doesn't change!
                 </p>
               </div>
             </div>
 
             {/* With useCallback Demo */}
-            <div className="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
+            <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6 shadow-sm">
               <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200">
-                <CheckCircle className="w-5 h-5 text-green-500" />
-                <h3 className="font-bold text-gray-900">✅ With useCallback</h3>
-                <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded ml-auto">Optimized</span>
+                <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" />
+                <h3 className="font-bold text-gray-900 text-sm sm:text-base">✅ With useCallback</h3>
+                <span className="text-[10px] sm:text-xs bg-green-100 text-green-700 px-2 py-1 rounded ml-auto">Optimized</span>
               </div>
-              
+        
               <ChildComponent 
                 onClick={handleClickWithCallback}
-                label="Child Component (Memoized)"
+                label="No Deps (Stable)"
                 bgColor="bg-green-50"
               />
               
-              <div className="mt-4 p-3 bg-gray-100 rounded text-sm">
+              <ChildComponent 
+                onClick={handleClickWithText}
+                label="With Text Dep (Changes)"
+                bgColor="bg-purple-50"
+              />
+              
+              <div className="mt-4 p-3 bg-gray-100 rounded text-xs sm:text-sm">
                 <p className="text-gray-700 mb-2 font-semibold">Parent State:</p>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <button
                     onClick={() => setCount(prev => prev + 1)}
-                    className="flex-1 px-3 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors text-sm"
+                    className="flex-1 px-3 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors text-xs sm:text-sm font-medium"
                   >
-                    Update State ({count})
+                    Update Count ({count})
                   </button>
                   <button
-                   
-                    className="flex-1 px-3 py-2 bg-purple-500 text-white rounded hover:bg-purple-600 transition-colors text-sm"
+                    onClick={() => setText(prev => prev === 'Initial Text' ? 'Updated Text' : 'Initial Text')}
+                    className="flex-1 px-3 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors text-xs sm:text-sm font-medium"
                   >
-                    Update Text
+                    Toggle Text ({text.length > 10 ? text.slice(0,7)+'...' : text})
                   </button>
                 </div>
-                <p className="text-xs text-green-600 mt-2">
+                <p className="text-[10px] sm:text-xs text-green-600 mt-2">
                   ✅ Child re-renders ONLY when dependencies change! (empty deps = never)
                 </p>
               </div>
@@ -414,8 +431,8 @@ function MyComponent() {
         <section className="mb-12">
           <SectionHeading>Real World Example — Todo List App 📝</SectionHeading>
           
-          <p className="text-gray-700 mb-4">
-            Here's a practical example of a todo list app where <code className="bg-gray-200 px-2 py-1 rounded text-sm">useCallback</code> 
+          <p className="text-gray-700 mb-4 text-sm sm:text-base">
+            Here's a practical example of a todo list app where <code className="bg-gray-200 px-2 py-1 rounded text-xs sm:text-sm">useCallback</code> 
             prevents unnecessary re-renders of todo items:
           </p>
 
@@ -520,9 +537,9 @@ function TodoApp() {
             {...cbp}
           />
 
-          <div className="bg-white rounded-lg border border-gray-200 p-6 my-6">
-            <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-green-500" />
+          <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6 my-6">
+            <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2 text-sm sm:text-base">
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-500" />
               Live Mini Demo
             </h3>
             
@@ -534,11 +551,11 @@ function TodoApp() {
                   onChange={(e) => setNewItem(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleAddItem()}
                   placeholder="Add a todo item..."
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                  className="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500 text-sm"
                 />
                 <button
                   onClick={handleAddItem}
-                  className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center gap-1"
+                  className="px-3 sm:px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors flex items-center gap-1 text-sm"
                 >
                   <Plus className="w-4 h-4" />
                   Add
@@ -548,23 +565,24 @@ function TodoApp() {
               <div className="space-y-2">
                 {items.map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
-                    <span className="flex-1 text-gray-700">{item}</span>
+                    <span className="flex-1 text-gray-700 text-sm">{item}</span>
                     <button
                       onClick={() => setItems(prev => prev.filter((_, i) => i !== idx))}
                       className="text-red-500 hover:text-red-700"
+                      aria-label="Delete item"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 ))}
                 {items.length === 0 && (
-                  <p className="text-gray-500 text-sm text-center py-4">
+                  <p className="text-gray-500 text-xs sm:text-sm text-center py-4">
                     No items yet. Add some above!
                   </p>
                 )}
               </div>
               
-              <p className="text-xs text-gray-500 text-center">
+              <p className="text-[10px] sm:text-xs text-gray-500 text-center">
                 This demo uses useCallback to memoize the add function. Type something and press Enter!
               </p>
             </div>
@@ -575,13 +593,13 @@ function TodoApp() {
         <section className="mb-12">
           <SectionHeading>When to Use useCallback? 🎯</SectionHeading>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
-            <div className="bg-green-50 border border-green-200 rounded-lg p-5">
-              <h3 className="font-bold text-green-900 mb-3 flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-green-600" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4 sm:p-5">
+              <h3 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-600" />
                 ✅ Use useCallback when:
               </h3>
-              <ul className="space-y-2 text-sm text-green-800">
+              <ul className="space-y-2 text-xs sm:text-sm text-green-800">
                 <li className="flex items-start gap-2">• Passing callbacks to <strong>memoized child components</strong></li>
                 <li className="flex items-start gap-2">• Functions are <strong>dependencies in useEffect</strong></li>
                 <li className="flex items-start gap-2">• You have <strong>expensive calculations</strong> in child components</li>
@@ -590,12 +608,12 @@ function TodoApp() {
               </ul>
             </div>
             
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-5">
-              <h3 className="font-bold text-yellow-900 mb-3 flex items-center gap-2">
-                <AlertCircle className="w-5 h-5 text-yellow-600" />
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 sm:p-5">
+              <h3 className="font-bold text-yellow-900 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-600" />
                 ❌ Don't use useCallback when:
               </h3>
-              <ul className="space-y-2 text-sm text-yellow-800">
+              <ul className="space-y-2 text-xs sm:text-sm text-yellow-800">
                 <li className="flex items-start gap-2">• Function is passed to <strong>regular HTML elements</strong> (button, div)</li>
                 <li className="flex items-start gap-2">• Component <strong>rarely re-renders</strong></li>
                 <li className="flex items-start gap-2">• Child component <strong>isn't memoized</strong></li>
@@ -617,9 +635,9 @@ function TodoApp() {
           <SectionHeading>Common Patterns & Best Practices 🏆</SectionHeading>
           
           <div className="space-y-6">
-            <div className="bg-white border border-gray-200 rounded-lg p-5">
-              <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <GitBranch className="w-5 h-5 text-blue-500" />
+            <div className="bg-white border border-gray-200 rounded-lg p-4 sm:p-5">
+              <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                <GitBranch className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500" />
                 Pattern 1: Functional Updates (No Dependencies)
               </h3>
               <CodeBlock
@@ -638,9 +656,9 @@ const handleIncrement = useCallback(() => {
               />
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-5">
-              <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <RefreshCw className="w-5 h-5 text-blue-500" />
+            <div className="bg-white border border-gray-200 rounded-lg p-4 sm:p-5">
+              <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500" />
                 Pattern 2: Event Handlers with Dependencies
               </h3>
               <CodeBlock
@@ -670,9 +688,9 @@ function UserProfile({ userId }) {
               />
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-5">
-              <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2">
-                <Box className="w-5 h-5 text-blue-500" />
+            <div className="bg-white border border-gray-200 rounded-lg p-4 sm:p-5">
+              <h3 className="font-bold text-gray-900 mb-3 flex items-center gap-2 text-sm sm:text-base">
+                <Box className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500" />
                 Pattern 3: Custom Hooks
               </h3>
               <CodeBlock
@@ -751,13 +769,13 @@ function MyComponent() {
                 icon: "💪"
               }
             ].map((item) => (
-              <div key={item.mistake} className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                <div className="flex items-start gap-3">
-                  <span className="text-xl">{item.icon}</span>
-                  <div className="flex-1">
-                    <p className="font-bold text-gray-900 text-sm mb-1">❌ {item.mistake}</p>
-                    <p className="text-green-700 text-sm mb-2">✅ {item.fix}</p>
-                    <pre className="bg-gray-100 p-2 rounded text-xs font-mono overflow-x-auto">
+              <div key={item.mistake} className="bg-white border border-gray-200 rounded-lg p-3 sm:p-4 hover:shadow-md transition-shadow">
+                <div className="flex items-start gap-2 sm:gap-3">
+                  <span className="text-lg sm:text-xl shrink-0">{item.icon}</span>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-bold text-gray-900 text-xs sm:text-sm mb-1">❌ {item.mistake}</p>
+                    <p className="text-green-700 text-[11px] sm:text-sm mb-2">✅ {item.fix}</p>
+                    <pre className="bg-gray-100 p-2 rounded text-[10px] sm:text-xs font-mono overflow-x-auto whitespace-pre-wrap break-words">
                       <code>{item.example}</code>
                     </pre>
                   </div>
@@ -811,7 +829,7 @@ function MyComponent() {
         <section className="mb-12">
           <SectionHeading>Performance Tips & Tricks 🚀</SectionHeading>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {[
               {
                 title: "Use React DevTools Profiler",
@@ -844,12 +862,12 @@ function MyComponent() {
                 icon: "📤"
               }
             ].map((tip) => (
-              <div key={tip.title} className="bg-gray-50 rounded-lg p-4 border border-gray-200">
-                <div className="flex items-start gap-3">
-                  <span className="text-2xl">{tip.icon}</span>
-                  <div>
-                    <h3 className="font-bold text-gray-900 text-sm mb-1">{tip.title}</h3>
-                    <p className="text-gray-600 text-xs">{tip.desc}</p>
+              <div key={tip.title} className="bg-gray-50 rounded-lg p-3 sm:p-4 border border-gray-200">
+                <div className="flex items-start gap-2 sm:gap-3">
+                  <span className="text-xl sm:text-2xl shrink-0">{tip.icon}</span>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-gray-900 text-xs sm:text-sm mb-1">{tip.title}</h3>
+                    <p className="text-gray-600 text-[11px] sm:text-xs">{tip.desc}</p>
                   </div>
                 </div>
               </div>
@@ -861,9 +879,9 @@ function MyComponent() {
         <section className="mb-12">
           <SectionHeading>Quick Reference Cheat Sheet 📌</SectionHeading>
           
-          <div className="bg-gray-900 rounded-lg p-6 text-white overflow-x-auto">
-            <pre className="text-sm font-mono">
-              <code className="text-gray-300">
+          <div className="bg-gray-900 rounded-lg p-4 sm:p-6 text-white overflow-x-auto">
+            <pre className="text-[10px] sm:text-xs md:text-sm font-mono">
+              <code className="text-gray-300 whitespace-pre-wrap break-words">
 {`// 1. Import
 import { useCallback } from 'react';
 
@@ -913,12 +931,12 @@ const result = useMemo(() => doSomething(), [deps]);`}
 
         {/* ── Did You Know ───────────────────────────────────────────────────── */}
         <section className="mb-12">
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-            <h3 className="text-lg font-bold mb-3 flex items-center text-gray-900">
-              <CheckCircle className="w-5 h-5 mr-2 text-blue-500" />
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6">
+            <h3 className="text-base sm:text-lg font-bold mb-3 flex items-center text-gray-900">
+              <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 mr-2 text-blue-500" />
               Did You Know?
             </h3>
-            <ul className="space-y-2 text-sm text-gray-700">
+            <ul className="space-y-2 text-xs sm:text-sm text-gray-700">
               {[
                 "useCallback is actually implemented using useMemo! useCallback(fn, deps) === useMemo(() => fn, deps)",
                 "React guarantees that useCallback returns the same function reference until dependencies change",
@@ -929,8 +947,8 @@ const result = useMemo(() => doSomething(), [deps]);`}
                 "useCallback is often used with React.memo to prevent unnecessary re-renders of large component trees"
               ].map((fact) => (
                 <li key={fact} className="flex items-start gap-2">
-                  <span className="text-blue-500 font-bold">✓</span>
-                  <span>{fact}</span>
+                  <span className="text-blue-500 font-bold shrink-0">✓</span>
+                  <span className="break-words">{fact}</span>
                 </li>
               ))}
             </ul>
@@ -941,7 +959,7 @@ const result = useMemo(() => doSomething(), [deps]);`}
         <section className="mb-12">
           <SectionHeading>Practice Exercises 🎯</SectionHeading>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {[
               {
                 title: "Exercise 1: Counter with Memo",
@@ -974,10 +992,10 @@ const result = useMemo(() => doSomething(), [deps]);`}
                 difficulty: "Hard"
               }
             ].map((exercise) => (
-              <div key={exercise.title} className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+              <div key={exercise.title} className="bg-white border border-gray-200 rounded-lg p-3 sm:p-4 hover:shadow-md transition-shadow">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-bold text-gray-900 text-sm">{exercise.title}</h3>
-                  <span className={`text-xs px-2 py-1 rounded ${
+                  <h3 className="font-bold text-gray-900 text-xs sm:text-sm">{exercise.title}</h3>
+                  <span className={`text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 sm:py-1 rounded shrink-0 ml-2 ${
                     exercise.difficulty === 'Easy' ? 'bg-green-100 text-green-700' :
                     exercise.difficulty === 'Medium' ? 'bg-yellow-100 text-yellow-700' :
                     'bg-red-100 text-red-700'
@@ -985,7 +1003,7 @@ const result = useMemo(() => doSomething(), [deps]);`}
                     {exercise.difficulty}
                   </span>
                 </div>
-                <p className="text-gray-600 text-sm">{exercise.task}</p>
+                <p className="text-gray-600 text-[11px] sm:text-sm">{exercise.task}</p>
               </div>
             ))}
           </div>
@@ -998,18 +1016,18 @@ const result = useMemo(() => doSomething(), [deps]);`}
 
         {/* ── Next Steps ─────────────────────────────────────────────────────── */}
         <section className="mb-8">
-          <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-8 text-white text-center">
-            <h2 className="text-2xl font-bold mb-3">Master React Performance! 🚀</h2>
-            <p className="mb-6 opacity-95">
+          <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 sm:p-8 text-white text-center">
+            <h2 className="text-xl sm:text-2xl font-bold mb-3">Master React Performance! 🚀</h2>
+            <p className="mb-6 opacity-95 text-sm sm:text-base">
               You now understand useCallback! Next, learn about useMemo for memoizing values,
               and React.memo for memoizing entire components.
             </p>
-            <div className="flex flex-wrap gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a 
                 href="https://react.dev/reference/react/useCallback" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-white text-blue-600 px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-sm sm:text-base"
               >
                 <BookOpen className="w-4 h-4" />
                 Official React Docs
@@ -1019,7 +1037,7 @@ const result = useMemo(() => doSomething(), [deps]);`}
                 href="https://react.dev/learn/reusing-logic-with-custom-hooks" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-blue-700 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors text-sm sm:text-base"
               >
                 <Code2 className="w-4 h-4" />
                 Custom Hooks Guide

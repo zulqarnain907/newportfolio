@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   ChevronRight,
   ChevronLeft,
-  Menu,
   Home,
   Play,
   CheckCircle,
@@ -10,7 +9,6 @@ import {
   ExternalLink,
   Copy,
   Check,
-  X,
   BookOpen,
   Zap,
   Globe,
@@ -138,7 +136,6 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
 // ─── Main Page ───────────────────────────────────────────────────────────────
 const ReactIntroPage = () => {
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const codeExample1 = `function App() {
   return <h1>Hello React!</h1>;
@@ -202,25 +199,6 @@ root.render(<App />);`;
       <div style={{ minHeight: "100vh", background: "#f8fafc", fontFamily: "'Plus Jakarta Sans', sans-serif", marginTop: 96 }}>
        <div className="flex flex-col lg:flex-row relative">
 
-          {/* ── Sidebar Overlay (mobile) ────────────────────────── */}
-          {sidebarOpen && (
-            <div
-              onClick={() => setSidebarOpen(false)}
-              style={{
-                position: "fixed", inset: 0, background: "#00000040",
-                zIndex: 40, display: "block",
-              }}
-            />
-          )}
-
-          {/* ── Mobile toggle ───────────────────────────────────── */}
-          <button
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-            
-            className="fixed top-14 z-50 w-12 h-12 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg lg:hidden"
-          >
-            {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
 
           {/* ── Main Content ─────────────────────────────────────── */}
           <main style={{ flex: 1, minWidth: 0, padding: "32px 0 64px" }}>

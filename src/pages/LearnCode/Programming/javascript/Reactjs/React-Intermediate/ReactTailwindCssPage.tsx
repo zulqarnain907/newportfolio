@@ -15,7 +15,7 @@ function CodeBlock({ code, language = "tsx" }: { code: string; language?: string
           {copied ? "✓ Copied" : "Copy"}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 text-sm leading-relaxed">
+    <pre className="overflow-x-auto max-w-full p-4 text-sm leading-relaxed">
         <code className="font-mono text-slate-100 whitespace-pre">{code}</code>
       </pre>
     </div>
@@ -91,7 +91,7 @@ function UtilityPlayground() {
       <p className="text-sm text-slate-500 mb-5">
         Mix utility classes live. Every class does exactly one thing — composing them builds your UI.
       </p>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
         {/* Controls */}
         <div className="space-y-3">
           {[
@@ -142,8 +142,11 @@ function UtilityPlayground() {
 // ─── Demo 2: Responsive layout ────────────────────────────────────────────
 function ResponsiveDemo() {
   const [viewport, setViewport] = useState<"mobile" | "tablet" | "desktop">("desktop");
-  const widths = { mobile: "w-80", tablet: "w-[600px]", desktop: "w-full" };
-  const cols = { mobile: "grid-cols-1", tablet: "grid-cols-2", desktop: "grid-cols-3" };
+  const widths = { 
+  mobile: "max-w-xs w-full", 
+  tablet: "max-w-md w-full", 
+  desktop: "w-full" 
+};  
 
   const cards = [
     { title: "Components", count: "42", icon: "🧩", color: "bg-cyan-50 border-cyan-200" },
@@ -170,7 +173,7 @@ function ResponsiveDemo() {
         ))}
       </div>
       <div className={`${widths[viewport]} mx-auto transition-all duration-300 overflow-hidden`}>
-        <div className={`grid ${cols[viewport]} gap-4`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4`}>
           {cards.map(({ title, count, icon, color }) => (
             <div key={title} className={`rounded-xl border p-4 ${color}`}>
               <p className="text-2xl mb-2">{icon}</p>
@@ -241,7 +244,7 @@ function StateVariantsDemo() {
       <p className="text-sm text-slate-500 mb-5">
         Tailwind handles pseudo-states with prefixes — no custom CSS needed.
       </p>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Buttons</p>
           <div className="space-y-3">
@@ -431,7 +434,7 @@ function CheatSheet() {
     },
   ];
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {categories.map(({ name, color, header, items }) => (
         <div key={name} className={`rounded-xl border p-4 ${color}`}>
           <p className={`font-bold text-sm mb-3 ${header}`}>{name}</p>
@@ -452,7 +455,7 @@ function CheatSheet() {
 // ─── Tailwind vs CSS-in-JS ────────────────────────────────────────────────
 function CompareApproaches() {
   return (
-    <div className="grid grid-cols-2 gap-4 mb-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
       {[
         {
           label: "Traditional CSS / CSS Modules",
@@ -486,7 +489,7 @@ function CompareApproaches() {
 // ─── Main Page ────────────────────────────────────────────────────────────
 export default function ReactTailwindCssPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-cyan-50/30 to-slate-50">
+    <div className="min-h-screen  bg-gradient-to-br from-slate-50 via-cyan-50/30 to-slate-50">
       {/* Hero */}
       <div className="bg-white border-b border-slate-200">
         <div className="max-w-3xl mx-auto px-6 py-14">
@@ -614,13 +617,13 @@ function ProductCard({ name, price, badge }: CardProps) {
             Tailwind is mobile-first. Classes without a prefix apply to all sizes.
             Prefixed classes apply <em>at that breakpoint and above</em>.
           </p>
-          <div className="rounded-xl border border-slate-200 bg-white overflow-hidden mb-5">
-            <table className="w-full text-sm">
+          <div className="rounded-xl border border-slate-200 bg-white overflow-x-auto mb-5">
+            <table className="w-full min-w-[340px] text-xs sm:text-sm">
               <thead className="bg-cyan-50 border-b border-slate-200">
                 <tr>
-                  <th className="text-left px-4 py-3 font-semibold text-cyan-800 text-xs">Prefix</th>
-                  <th className="text-left px-4 py-3 font-semibold text-cyan-800 text-xs">Min-width</th>
-                  <th className="text-left px-4 py-3 font-semibold text-cyan-800 text-xs">Device</th>
+                  <th className="text-left px-2 sm:px-4 py-2 sm:py-3 font-semibold text-cyan-800 text-xs whitespace-nowrap">Prefix</th>
+                  <th className="text-left px-2 sm:px-4 py-2 sm:py-3 font-semibold text-cyan-800 text-xs whitespace-nowrap">Min-width</th>
+                  <th className="text-left px-2 sm:px-4 py-2 sm:py-3 font-semibold text-cyan-800 text-xs whitespace-nowrap">Device</th>
                 </tr>
               </thead>
               <tbody>
@@ -633,9 +636,9 @@ function ProductCard({ name, price, badge }: CardProps) {
                   ["2xl:", "1536px", "Large screens"],
                 ].map(([prefix, min, device], i) => (
                   <tr key={prefix} className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}>
-                    <td className="px-4 py-2.5 font-mono text-xs text-cyan-700">{prefix}</td>
-                    <td className="px-4 py-2.5 text-xs text-slate-600">{min}</td>
-                    <td className="px-4 py-2.5 text-xs text-slate-500">{device}</td>
+                    <td className="px-2 sm:px-4 py-2.5 font-mono text-xs text-cyan-700 whitespace-nowrap">{prefix}</td>
+                    <td className="px-2 sm:px-4 py-2.5 text-xs text-slate-600 whitespace-nowrap">{min}</td>
+                    <td className="px-2 sm:px-4 py-2.5 text-xs text-slate-500 whitespace-nowrap">{device}</td>
                   </tr>
                 ))}
               </tbody>
