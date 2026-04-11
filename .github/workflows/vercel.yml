@@ -13,16 +13,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 'lts/*'   # ✅ auto latest LTS (future-proof)
-
       - name: Install dependencies
-        run: npm ci   # ✅ faster & safer than npm install
-
-      - name: Build Project
-        run: npm run build
+        run: npm ci
 
       - name: Deploy to Vercel
         run: npx vercel --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
