@@ -310,7 +310,7 @@ function Demo2GranularBoundaries() {
         <div>
           <ErrorBoundary
             key={sidebarKey}
-            fallback={(e, rst) => (
+            fallback={(_, rst) => (
               <WidgetFallback reset={() => { rst(); setSidebarCrash(false); setSidebarKey(k => k + 1); }} />
             )}
           >
@@ -321,7 +321,7 @@ function Demo2GranularBoundaries() {
         <div className="col-span-2">
           <ErrorBoundary
             key={contentKey}
-            fallback={(e, rst) => (
+            fallback={(_, rst) => (
               <WidgetFallback reset={() => { rst(); setContentCrash(false); setContentKey(k => k + 1); }} />
             )}
           >
@@ -418,14 +418,15 @@ function Demo3ErrorTypes() {
 
 function Demo4SuspenseCombo() {
   const [state, setState] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [key, setKey] = useState(0);
+
+  
 
   const simulate = (outcome: "success" | "error") => {
     setState("loading");
     setTimeout(() => setState(outcome), 1500);
   };
 
-  const reset = () => { setState("idle"); setKey(k => k + 1); };
+  const reset = () => { setState("idle"); };
 
   return (
     <DemoFrame title="Demo 4 — Suspense + ErrorBoundary: the complete async pattern">

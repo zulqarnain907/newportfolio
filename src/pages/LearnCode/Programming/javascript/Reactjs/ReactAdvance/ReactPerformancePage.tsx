@@ -11,6 +11,7 @@ import {
   XCircle,
   Zap,
   BarChart2,
+
   Eye,
   EyeOff,
 } from "lucide-react";
@@ -179,6 +180,8 @@ const ExpensiveChildWith: React.FC<{ onClick: () => void }> = React.memo(({ onCl
 const RerenderDemo: React.FC = () => {
   const [parentCount, setParentCount] = useState(0);
   const [childCount, setChildCount] = useState(0);
+  console.log(childCount);
+  
 
   // Without useCallback — new function reference every render
   const handleClickWithout = () => setChildCount((c) => c + 1);
