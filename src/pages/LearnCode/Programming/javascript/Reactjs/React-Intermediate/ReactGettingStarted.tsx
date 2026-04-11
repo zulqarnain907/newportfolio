@@ -78,8 +78,8 @@ const CodeBlock = memo(({ code, language = "bash" }: CodeBlockProps) => {
       </div>
 
       {/* Code content */}
-      <div className="bg-[#0d1117] p-5 overflow-x-auto">
-        <pre className="m-0 font-mono text-sm leading-relaxed">
+   <div className="bg-[#0d1117] p-3 sm:p-5 overflow-x-auto max-w-full">
+      <pre className="m-0 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">
           <code className="text-slate-300">{highlightedCode}</code>
         </pre>
       </div>
@@ -237,7 +237,7 @@ ReactDOM.render(<App />, document.getElementById('root'));`;
 
       {/* Main Content */}
       <main className="py-8 pb-16">
-        <div className="max-w-3xl mx-auto px-7">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6">
           {/* ===== BREADCRUMB ===== */}
           <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-6">
             <Home size={14} />

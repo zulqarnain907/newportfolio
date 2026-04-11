@@ -70,40 +70,8 @@ import GithubIntroPage from "./pages/LearnCode/Programming/github/GithubIntroPag
 import NetworkSecurityIntroPage from "./pages/LearnCode/Programming/networksecurity/NetworSecurity";
 import ProjectsPage from "./pages/projects/ProjectsPage";
 import ReactLayout from "./pages/LearnCode/Programming/javascript/Reactjs/ReactLayout";
-import ReactGettingStartedPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactGettingStarted";
-import ReactES6Page from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactES6";
-import ReactHomePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHomePage";
-import ReactRenderHtmlPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactRenderHtml";
-import ReactJSXPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactJSXPage";
-import ReactComponentsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactComponentsPage";
-import ClassComponentsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ClassComponentsPage";
-import FunctionalComponentsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/FunctionalComponents";
-import ReactPropsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactProps";
-import ReactStatePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactStatePage";
 import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactIntroPage";
-import ReactLifeCyclePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactLifeCyclePage";
-import ReactUseStatePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseStatePage";
-import ReactEventsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactEventsPage";
-import ReactFormsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactFormsPAge";
-import ReactUseEffectPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseEffectPage";
-import ReactUseQueryPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseQueryPage";
-import ReactUseContextPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseContextPage";
-import ReactUseMemoPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseMemoPage";
-import ReactKeysPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactKeysPage";
-import ReactBootstrapPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactBootstrapPage";
-import ReactConditionalRenderingPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactConditionalRenderingPage";
-import ReactListsPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactListsPage";
-import ReactRoutePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactRouterPage";
-import ReactStylingPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactStylingPage";
-import ReactTailwindCssPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactTailwindCssPage";
-import ReactUseCallbackPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseCallBackPage";
-import ReactUseRefPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactUseRefPage";
-import ReactHooksPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHooksPage";
-import ReactCSSPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactCSSPage";
-import ReactForwardRefPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactFordwardRefPage";
-import ReactHOCPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHOCPage";
-import ReactSassPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactSassPage";
-
+import { reactRoutes } from "./pages/LearnCode/Programming/javascript/Reactjs/ReactRoutes";
 
 
 const App = () => (
@@ -157,8 +125,8 @@ const App = () => (
 </Route>
 
 {/* React */}
-<Route path="/React" element={<ReactLayout />}>
-
+{/* <Route path="/React" element={<ReactLayout />}> */}
+{/* 
   <Route index element={<ReactIntroPage />} />
   <Route path="react-home" element={<ReactHomePage/>} />
   <Route path="react-introduction" element={<ReactIntroPage />} />
@@ -197,7 +165,30 @@ const App = () => (
                                         <Route path="react-forwardref" element={< ReactForwardRefPage/>} />  
                                          <Route path="react-hooks" element={<ReactHooksPage />} />  
                                           <Route path="react-HOC" element={<ReactHOCPage/>} />  
-                                           <Route path="react-Sass" element={< ReactSassPage/>} />               
+                                           <Route path="react-Sass" element={< ReactSassPage/>} />                */}
+{/* 
+<Route path="/React" element={<ReactLayout />}>
+  {reactRoutes.map((route, index) => (
+    <Route
+      key={index}
+      path={route.path}
+      element={route.element}
+      index={route.path === ""}
+    />
+  ))}
+</Route>
+
+
+</Route> */}
+
+<Route path="/React" element={<ReactLayout />}>
+  
+  <Route index element={<ReactIntroPage />} />
+
+  {reactRoutes.map((route, index) => (
+    <Route key={index} path={route.path} element={route.element} />
+  ))}
+
 </Route>
 
 {/* Next.js */}
