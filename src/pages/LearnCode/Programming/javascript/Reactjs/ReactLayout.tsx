@@ -14,7 +14,7 @@ const sidebarSections = [
       "React Function Components", "React Props", "React State", "React Lifecycle",
       "React Events", "React Forms", "React Router", "React Hooks", "React useState",
       "React useEffect", "React useContext", "React useRef", "React useMemo",
-      "React useCallback", "React useQuery","React ForwardRef","React HOC","React Conditional Rendering", "React Lists", "React Keys",
+      "React useCallback", "React useQuery","React HOC","React Conditional Rendering", "React Lists", "React Keys",
       "React Styling", "React CSS", "React Sass", "React Bootstrap", "React Tailwind",
     ],
   },
@@ -22,7 +22,7 @@ const sidebarSections = [
     title: "Advanced React",
     items: [
       "React Performance", "React Code Splitting", "React Lazy Loading", "React Suspense",
-      "React Error Boundaries", "React Context API", "React Portals", "React Refs",
+      "React Error Boundaries", "React Context API", 
       "React ForwardRef", "React Custom Hooks",
     ],
   },

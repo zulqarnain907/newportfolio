@@ -31,6 +31,13 @@ import ReactUseMemoPage from "./React-Intermediate/ReactUseMemoPage";
 import ReactUseQueryPage from "./React-Intermediate/ReactUseQueryPage";
 import ReactUseRefPage from "./React-Intermediate/ReactUseRefPage";
 import ReactUseStatePage from "./React-Intermediate/ReactUseStatePage";
+import ReactCodeSplittingPage from "./ReactAdvance/ReactCodeSplittingPage";
+import ReactContextAPIPage from "./ReactAdvance/ReactContextAPIPage";
+import ReactCustomHooksPage from "./ReactAdvance/ReactCustomHooksPage";
+import ReactErrorBoundariesPage from "./ReactAdvance/ReactErrorBoundariesPage";
+import ReactLazyLoadingPage from "./ReactAdvance/ReactLazyLoadingPage";
+import ReactPerformancePage from "./ReactAdvance/ReactPerformancePage";
+import ReactSuspensePage from "./ReactAdvance/ReactSuspansePage";
 
 export const reactRoutes = [
   { path: "", element: <ReactIntroPage/> }, 
@@ -67,4 +74,11 @@ export const reactRoutes = [
   { path: "react-forwardref", element: <ReactForwardRefPage /> },
   { path: "react-hoc", element: <ReactHOCPage /> },
   { path: "react-sass", element: <ReactSassPage/> },
+  {path : "react-performance", element: <ReactPerformancePage/>},
+   { path: "react-error-boundaries", element: <ReactErrorBoundariesPage/> },
+    { path: "react-suspense", element: <ReactSuspensePage/> },
+     { path: "react-lazy-loading", element: <ReactLazyLoadingPage/> },
+      { path: "react-code-splitting", element: <ReactCodeSplittingPage/> },
+       { path: "react-custom-hooks", element: <ReactCustomHooksPage/> },
+       {path: "react-context-api", element: <ReactContextAPIPage/> },
 ];
