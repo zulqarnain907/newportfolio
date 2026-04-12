@@ -26,87 +26,152 @@ const ACCENT2 = "#ffd43b";  // Python yellow
 // ─── Sidebar Data ─────────────────────────────────────────────────────────────
 const sidebarSections: SidebarSection[] = [
   {
-    title: "Python Tutorial",
+    title: "Python Basics",
     items: [
       "Python HOME",
       "Python Introduction",
-      "Python Get Started",
+      "Why Learn Python?",
+      "Install Python",
+      "VS Code Setup",
+      "Python First Program",
       "Python Syntax",
-      "Python Comments",
-      "Python Variables",
-      "Python Data Types",
-      "Python Numbers",
-      "Python Casting",
-      "Python Strings",
-      "Python Booleans",
-      "Python Operators",
-      "Python Lists",
-      "Python Tuples",
-      "Python Sets",
-      "Python Dictionaries",
-      "Python If...Else",
-      "Python While Loops",
-      "Python For Loops",
-      "Python Functions",
-      "Python Lambda",
-      "Python Arrays",
-      "Python Classes/Objects",
-      "Python Inheritance",
-      "Python Iterators",
-      "Python Polymorphism",
-      "Python Scope",
-      "Python Modules",
-      "Python Dates",
-      "Python Math",
-      "Python JSON",
-      "Python RegEx",
-      "Python PIP",
-      "Python Try...Except",
-      "Python User Input",
-      "Python String Formatting",
+      "Comments",
+      "Variables",
+      "Data Types",
+      "Type Casting",
+      "User Input",
+      "Operators"
     ],
   },
+
+  {
+    title: "Python Core Concepts",
+    items: [
+      "Strings",
+      "String Methods",
+      "Numbers",
+      "Booleans",
+      "If Else",
+      "While Loop",
+      "For Loop",
+      "Break Continue",
+      "Range Function"
+    ],
+  },
+
+  {
+    title: "Python Data Structures",
+    items: [
+      "Lists",
+      "List Methods",
+      "Tuples",
+      "Sets",
+      "Dictionaries",
+      "Dictionary Methods",
+      "List Comprehension"
+    ],
+  },
+
+  {
+    title: "Functions in Python",
+    items: [
+      "Functions Basics",
+      "Parameters",
+      "Return Statement",
+      "Default Arguments",
+      "Keyword Arguments",
+      "Lambda Functions",
+      "Recursion",
+      "Scope"
+    ],
+  },
+
+  {
+    title: "OOP in Python",
+    items: [
+      "Classes and Objects",
+      "Constructor (__init__)",
+      "Methods",
+      "Inheritance",
+      "Polymorphism",
+      "Encapsulation",
+      "Abstraction"
+    ],
+  },
+
   {
     title: "File Handling",
     items: [
-      "File Handling",
+      "Open Files",
       "Read Files",
-      "Write/Create Files",
+      "Write Files",
+      "Append Files",
       "Delete Files",
+      "with Statement"
     ],
   },
+
   {
-    title: "Python Modules",
+    title: "Modules & Libraries",
+    items: [
+      "Modules",
+      "PIP",
+      "Math Module",
+      "Datetime Module",
+      "Random Module",
+      "JSON",
+      "RegEx"
+    ],
+  },
+
+  {
+    title: "Advanced Python",
+    items: [
+      "Iterators",
+      "Generators",
+      "Decorators",
+      "Exception Handling",
+      "Try Except",
+      "Map Filter Reduce"
+    ],
+  },
+
+  {
+    title: "Popular Python Libraries",
     items: [
       "NumPy Tutorial",
       "Pandas Tutorial",
+      "Matplotlib Tutorial",
       "SciPy Tutorial",
+      "Requests Tutorial",
       "Django Tutorial",
+      "Flask Tutorial"
     ],
   },
+
   {
-    title: "Python Reference",
+    title: "Python Projects",
     items: [
-      "Python Overview",
-      "Python Built-in Functions",
-      "Python String Methods",
-      "Python List Methods",
-      "Python Dictionary Methods",
-      "Python Tuple Methods",
-      "Python Set Methods",
-      "Python File Methods",
-      "Python Keywords",
-      "Python Exceptions",
-      "Python Glossary",
+      "Calculator",
+      "Todo App",
+      "Password Generator",
+      "Weather App",
+      "Quiz App",
+      "Expense Tracker",
+      "Web Scraper"
     ],
   },
+
   {
-    title: "Python How To",
+    title: "Python Interview Preparation",
     items: [
-      "Remove List Duplicates",
-      "Reverse a String",
-      "Add Two Numbers",
-      "Python Examples",
+      "Python Interview Questions",
+      "OOP Questions",
+      "List vs Tuple",
+      "Dictionary Questions",
+      "Lambda Questions",
+      "Exception Handling Questions",
+      "Coding Challenges"
     ],
   },
 ];

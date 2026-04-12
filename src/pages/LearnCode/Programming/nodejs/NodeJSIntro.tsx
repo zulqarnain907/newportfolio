@@ -28,63 +28,143 @@ import Sidebar from "../../../../components/section/SideBarSection";
 
 const sidebarSections: SidebarSection[] = [
   {
-    title: "Node.js Tutorial",
+    title: "Node.js Basics",
     items: [
       "Node.js HOME",
-      "Node.js Introduction",
-      "Node.js Getting Started",
-      "Node.js Modules",
-      "Node.js HTTP Module",
-      "Node.js File System",
-      "Node.js Path Module",
-      "Node.js OS Module",
-      "Node.js Events",
-      "Node.js Event Emitter",
-      "Node.js Streams",
-      "Node.js Buffers",
-      "Node.js Timers",
-      "Node.js Process",
-      "Node.js Child Process",
-      "Node.js Clusters",
-      "Node.js Worker Threads",
-      "Node.js Crypto",
-      "Node.js Net Module",
-      "Node.js DNS Module",
+      "What is Node.js?",
+      "Why Learn Node.js?",
+      "Install Node.js",
+      "VS Code Setup",
+      "First Node.js Program",
+      "REPL",
+      "Modules",
+      "CommonJS vs ES Modules",
+      "Nodemon"
     ],
   },
+
   {
-    title: "Node.js & NPM",
+    title: "Node.js Core Modules",
     items: [
-      "NPM Introduction",
-      "NPM Getting Started",
-      "NPM Package.json",
-      "NPM Install Packages",
-      "NPM Publish Packages",
-      "Node.js Package Manager",
-      "Node.js Semantic Versioning",
+      "HTTP Module",
+      "File System (fs)",
+      "Path Module",
+      "OS Module",
+      "Events",
+      "Event Emitter",
+      "Streams",
+      "Buffers",
+      "Process",
+      "Timers",
+      "Crypto"
     ],
   },
+
   {
-    title: "Node.js Advanced",
+    title: "NPM & Packages",
     items: [
-      "Node.js Express",
-      "Node.js REST API",
-      "Node.js MongoDB",
-      "Node.js MySQL",
-      "Node.js PostgreSQL",
-      "Node.js Authentication",
-      "Node.js JWT",
-      "Node.js WebSockets",
-      "Node.js GraphQL",
-      "Node.js Microservices",
-      "Node.js Docker",
-      "Node.js Deployment",
-      "Node.js Testing",
-      "Node.js Debugging",
+      "What is NPM?",
+      "package.json",
+      "Install Packages",
+      "Dependencies",
+      "Dev Dependencies",
+      "Semantic Versioning"
+    ],
+  },
+
+  {
+    title: "Express.js",
+    items: [
+      "What is Express.js?",
+      "Install Express.js",
+      "Create Server",
+      "Routing",
+      "Middleware",
+      "Request Object",
+      "Response Object",
+      "Static Files",
+      "Error Handling",
+      "MVC Pattern"
+    ],
+  },
+
+  {
+    title: "REST API Development",
+    items: [
+      "REST API Intro",
+      "CRUD Operations",
+      "GET API",
+      "POST API",
+      "PUT API",
+      "DELETE API",
+      "Postman Testing",
+      "Validation"
+    ],
+  },
+
+  {
+    title: "Databases",
+    items: [
+      "MongoDB with Node.js",
+      "Mongoose",
+      "MySQL with Node.js",
+      "PostgreSQL with Node.js",
+      "Prisma ORM"
+    ],
+  },
+
+  {
+    title: "Authentication & Security",
+    items: [
+      "Register/Login API",
+      "JWT Authentication",
+      "bcrypt Password Hashing",
+      "Protected Routes",
+      "Role Based Access",
+      "CORS",
+      "Helmet"
+    ],
+  },
+
+  
+
+  {
+    title: "Advanced Backend",
+    items: [
+      "WebSockets",
+      "GraphQL",
+      "Redis Caching",
+      "Microservices",
+      "Queues",
+      "Docker",
+      "Testing",
+      "Debugging"
+    ],
+  },
+
+  {
+    title: "Projects",
+    items: [
+      "Todo API",
+      "Blog Backend",
+      "E-commerce Backend",
+      "Chat App Backend",
+      "URL Shortener",
+      "Auth System"
+    ],
+  },
+
+  {
+    title: "Interview Preparation",
+    items: [
+      "Node.js Interview Questions",
+      "Express.js Questions",
+      "JWT Questions",
+      "Event Loop Questions",
+      "Coding Challenges"
     ],
   },
 ];
-
 // ─── Syntax Highlighter ───────────────────────────────────────────────────────
 
 function highlight(src: string): string {
