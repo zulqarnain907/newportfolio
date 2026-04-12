@@ -26,74 +26,145 @@ const ACCENT = "#00599C"; // C Language blue
 // ─── Sidebar Sections ─────────────────────────────────────────────────────────
 const sidebarSections: SidebarSection[] = [
   {
-    title: "C Tutorial",
+    title: "C Basics",
     items: [
       "C HOME",
       "C Introduction",
-      "C Getting Started",
+      "Why Learn C?",
+      "Install Compiler",
+      "VS Code Setup",
+      "First C Program",
       "C Syntax",
-      "C Output",
-      "C Comments",
-      "C Variables",
-      "C Data Types",
-      "C Constants",
-      "C Operators",
-      "C Booleans",
-      "C If...Else",
-      "C Switch",
-      "C While Loop",
-      "C For Loop",
-      "C Break/Continue",
-      "C Arrays",
-      "C Strings",
-      "C User Input",
-      "C Memory Address",
-      "C Pointers",
-      "C Functions",
-      "C Function Parameters",
-      "C Scope",
-      "C Function Declaration",
-      "C Recursion",
+      "Output",
+      "Comments",
+      "Variables",
+      "Data Types",
+      "Constants",
+      "Operators"
     ],
   },
+
   {
-    title: "C Advanced",
+    title: "Control Flow in C",
     items: [
-      "C Arrays",
-      "C Multidimensional Arrays",
-      "C Strings",
-      "C String Functions",
-      "C Structures",
-      "C Enums",
-      "C Unions",
-      "C Pointers & Arrays",
-      "C Pointers & Functions",
-      "C Dynamic Memory",
-      "C File Handling",
-      "C Preprocessors",
-      "C Error Handling",
+      "If Else",
+      "Nested If Else",
+      "Switch",
+      "While Loop",
+      "Do While Loop",
+      "For Loop",
+      "Break",
+      "Continue",
+      "Goto Statement"
     ],
   },
+
   {
-    title: "C References",
+    title: "Functions in C",
     items: [
-      "C Keywords",
-      "C Operators Reference",
-      "C Data Types Reference",
-      "C Standard Library",
-      "C String Functions",
-      "C Math Functions",
-      "C Input/Output",
+      "Functions Basics",
+      "Function Parameters",
+      "Return Statement",
+      "Function Declaration",
+      "Call by Value",
+      "Call by Reference",
+      "Recursion",
+      "Scope"
     ],
   },
+
   {
-    title: "C Examples",
+    title: "Arrays & Strings",
     items: [
-      "C Examples",
-      "C Compiler",
-      "C Quiz",
-      "C Exercises",
-      "C Certificate",
+      "1D Arrays",
+      "2D Arrays",
+      "Multidimensional Arrays",
+      "Strings",
+      "String Functions",
+      "Array Programs"
+    ],
+  },
+
+  {
+    title: "Pointers",
+    items: [
+      "Memory Address",
+      "Pointers Introduction",
+      "Pointers and Arrays",
+      "Pointers and Functions",
+      "Double Pointer",
+      "Pointer Arithmetic"
+    ],
+  },
+
+  {
+    title: "Structures & Unions",
+    items: [
+      "Structures",
+      "Nested Structures",
+      "Array of Structures",
+      "Unions",
+      "Enums",
+      "typedef"
+    ],
+  },
+
+  {
+    title: "Memory Management",
+    items: [
+      "malloc()",
+      "calloc()",
+      "realloc()",
+      "free()",
+      "Dynamic Arrays"
+    ],
+  },
+
+  {
+    title: "File Handling",
+    items: [
+      "Open File",
+      "Read File",
+      "Write File",
+      "Append File",
+      "Close File",
+      "File Programs"
+    ],
+  },
+
+  {
+    title: "Advanced C",
+    items: [
+      "Preprocessors",
+      "Macros",
+      "Header Files",
+      "Command Line Arguments",
+      "Error Handling",
+      "Bitwise Operators"
+    ],
+  },
+
+  {
+    title: "C Projects",
+    items: [
+      "Calculator",
+      "Student Management System",
+      "Bank Management System",
+      "Library Management",
+      "Quiz Game",
+      "Tic Tac Toe"
+    ],
+  },
+
+  {
+    title: "C Interview Preparation",
+    items: [
+      "C Interview Questions",
+      "Pointers Questions",
+      "Structures Questions",
+      "Memory Questions",
+      "Output Based Questions",
+      "Coding Challenges"
     ],
   },
 ];

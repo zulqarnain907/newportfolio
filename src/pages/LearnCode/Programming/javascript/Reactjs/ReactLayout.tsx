@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { Code } from "lucide-react";
 import Sidebar from "../../../../../components/section/SideBarSection";
@@ -9,37 +9,126 @@ const sidebarSections = [
   {
     title: "React Tutorial",
     items: [
-      "React HOME", "React Introduction", "React Getting Started", "React ES6",
-      "React Render HTML", "React JSX", "React Components", "React Class Components",
-      "React Function Components", "React Props", "React State", "React Lifecycle",
-      "React Events", "React Forms", "React Router", "React Hooks", "React useState",
-      "React useEffect", "React useContext", "React useRef", "React useMemo",
-      "React useCallback", "React useQuery","React HOC","React Conditional Rendering", "React Lists", "React Keys",
-      "React Styling", "React CSS", "React Sass", "React Bootstrap", "React Tailwind",
+      "React HOME",
+      "React Introduction",
+      "React Getting Started",
+      "React ES6",
+      "React Render HTML",
+      "React JSX",
+
+      "React Components",
+      "React Function Components",
+      "React Class Components",
+
+      "React Props",
+      "React State",
+      "React Lifecycle",
+
+      "React Events",
+      "React Forms",
+
+      "React Conditional Rendering",
+      "React Lists",
+      "React Keys",
+
+      "React Styling",
+      "React CSS",
+      "React Sass",
+      "React Bootstrap",
+      "React Tailwind",
+
+      "React Router",
+
+      "React Hooks",
+      "React useState",
+      "React useEffect",
+      "React useContext",
+      "React useRef",
+      "React useMemo",
+      "React useCallback",
+
+      "React HOC"
     ],
   },
+
   {
     title: "Advanced React",
     items: [
-      "React Performance", "React Code Splitting", "React Lazy Loading", "React Suspense",
-      "React Error Boundaries", "React Context API", 
-      "React ForwardRef", "React Custom Hooks",
+      "React Context API",
+      "React ForwardRef",
+      "React Custom Hooks",
+
+      "React Performance",
+      "React Code Splitting",
+      "React Lazy Loading",
+      "React Suspense",
+      "React Error Boundaries"
     ],
   },
+
   {
     title: "React Ecosystem",
     items: [
-      "React Redux", "React Toolkit", "React Query", "React Axios", "React Testing",
-      "React Jest", "React Deployment",
+      "React Axios",
+      "React useQuery",
+      "React Redux",
+      "React Toolkit",
+      "React Jest",
+      "React Deployment"
+    ],
+  },
+
+  {
+    title: "React Interview Preparation",
+    items: [
+      "React Interview Questions",
+      "React Basic Questions",
+      "React Advanced Questions",
+
+      "React State vs Props",
+      "React Virtual DOM",
+      "React Controlled vs Uncontrolled Components",
+
+      "React Hooks Interview Questions",
+      "React useState Questions",
+      "React useEffect Questions",
+      "React useRef Questions",
+      "React useMemo vs useCallback",
+
+      "React Context API Questions",
+      "React Redux Interview Questions",
+      "React Lifecycle Questions",
+      "React Routing Questions",
+      "React Forms Questions",
+      "React Error Boundaries",
+      "React Performance Optimization",
+
+      "React Coding Challenges",
+      "React Scenario Based Questions",
+      "React MCQ Questions",
+      "React System Design Questions"
+    ]
+  },
+
+  {
+    title: "React Projects",
+    items: [
+      "React Todo App",
+      "React Weather App",
+      "React Calculator"
     ],
   },
 ];
 
 const ReactLayout = () => {
     const navigate = useNavigate()
-  const [activeItem, setActiveItem] = useState("React Introduction");
+  const [activeItem, setActiveItem] = useState(localStorage.getItem("activeItem") || "React Introduction");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
+  localStorage.setItem("activeItem", activeItem);
+useEffect(() => {
+ const saved = localStorage.getItem("activeItem");
+ if(saved) setActiveItem(saved);
+}, []);
   return (
     <div
       style={{

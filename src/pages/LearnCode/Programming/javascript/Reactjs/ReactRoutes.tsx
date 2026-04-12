@@ -38,6 +38,12 @@ import ReactErrorBoundariesPage from "./ReactAdvance/ReactErrorBoundariesPage";
 import ReactLazyLoadingPage from "./ReactAdvance/ReactLazyLoadingPage";
 import ReactPerformancePage from "./ReactAdvance/ReactPerformancePage";
 import ReactSuspensePage from "./ReactAdvance/ReactSuspansePage";
+import ReactAxiosPage from "./reactEcosystem/ReactAxiosPage";
+import ReactDeploymentTutorialPage from "./reactEcosystem/ReactDeployementPage";
+import ReactJestTutorialPage from "./reactEcosystem/ReactJestTutorialPage";
+import ReactReduxPage from "./reactEcosystem/ReactReduxPage";
+
+import ReactToolkitTutorilPage from "./reactEcosystem/ReactToolkitPage";
 
 export const reactRoutes = [
   { path: "", element: <ReactIntroPage/> }, 
@@ -81,4 +87,10 @@ export const reactRoutes = [
       { path: "react-code-splitting", element: <ReactCodeSplittingPage/> },
        { path: "react-custom-hooks", element: <ReactCustomHooksPage/> },
        {path: "react-context-api", element: <ReactContextAPIPage/> },
+         {path: "react-axios", element: <ReactAxiosPage/> },
+          {path: "react-redux", element: <ReactReduxPage/> },
+           {path: "react-toolkit", element: <ReactToolkitTutorilPage/> },
+          {path: "react-jest", element: <ReactJestTutorialPage/> },
+          {path: "react-deployment", element: <ReactDeploymentTutorialPage/> },
+          // {path: "react-testing", element: <ReactTestingPage/> },
 ];
