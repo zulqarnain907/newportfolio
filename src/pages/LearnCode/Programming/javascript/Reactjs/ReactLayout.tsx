@@ -78,37 +78,37 @@ const sidebarSections = [
     ],
   },
 
-  {
-    title: "React Interview Preparation",
-    items: [
-      "React Interview Questions",
-      "React Basic Questions",
-      "React Advanced Questions",
+  // {
+  //   title: "React Interview Preparation",
+  //   items: [
+  //     "React Interview Questions",
+  //     "React Basic Questions",
+  //     "React Advanced Questions",
 
-      "React State vs Props",
-      "React Virtual DOM",
-      "React Controlled vs Uncontrolled Components",
+  //     "React State vs Props",
+  //     "React Virtual DOM",
+  //     "React Controlled vs Uncontrolled Components",
 
-      "React Hooks Interview Questions",
-      "React useState Questions",
-      "React useEffect Questions",
-      "React useRef Questions",
-      "React useMemo vs useCallback",
+  //     "React Hooks Interview Questions",
+  //     "React useState Questions",
+  //     "React useEffect Questions",
+  //     "React useRef Questions",
+  //     "React useMemo vs useCallback",
 
-      "React Context API Questions",
-      "React Redux Interview Questions",
-      "React Lifecycle Questions",
-      "React Routing Questions",
-      "React Forms Questions",
-      "React Error Boundaries",
-      "React Performance Optimization",
+  //     "React Context API Questions",
+  //     "React Redux Interview Questions",
+  //     "React Lifecycle Questions",
+  //     "React Routing Questions",
+  //     "React Forms Questions",
+  //     "React Error Boundaries",
+  //     "React Performance Optimization",
 
-      "React Coding Challenges",
-      "React Scenario Based Questions",
-      "React MCQ Questions",
-      "React System Design Questions"
-    ]
-  },
+  //     "React Coding Challenges",
+  //     "React Scenario Based Questions",
+  //     "React MCQ Questions",
+  //     "React System Design Questions"
+  //   ]
+  // },
 
   {
     title: "React Projects",

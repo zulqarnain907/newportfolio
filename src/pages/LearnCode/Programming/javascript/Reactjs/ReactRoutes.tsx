@@ -44,6 +44,9 @@ import ReactJestTutorialPage from "./reactEcosystem/ReactJestTutorialPage";
 import ReactReduxPage from "./reactEcosystem/ReactReduxPage";
 
 import ReactToolkitTutorilPage from "./reactEcosystem/ReactToolkitPage";
+import ReactCalculatorAppProjectPage from "./reactprojects/ReactCalcultorAppProjectPage";
+import ReactToDoAppProjectTutorialPage from "./reactprojects/TodoAppProjectPage";
+import WeatherAppProjectPage from "./reactprojects/WeatherAppProjectPage";
 
 export const reactRoutes = [
   { path: "", element: <ReactIntroPage/> }, 
@@ -92,5 +95,8 @@ export const reactRoutes = [
            {path: "react-toolkit", element: <ReactToolkitTutorilPage/> },
           {path: "react-jest", element: <ReactJestTutorialPage/> },
           {path: "react-deployment", element: <ReactDeploymentTutorialPage/> },
+          {path: "react-todo-app", element: <ReactToDoAppProjectTutorialPage/> },
+          {path: "react-weather-app", element: <WeatherAppProjectPage/> },
+          {path: "react-calculator", element: <ReactCalculatorAppProjectPage/> },
           // {path: "react-testing", element: <ReactTestingPage/> },
 ];
