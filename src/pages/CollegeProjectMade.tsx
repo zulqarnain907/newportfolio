@@ -877,24 +877,29 @@ const PortfolioServicePage = () => {
             </div>
 
             {/* Submit */}
-            <motion.button
-              type="submit"
-              className="group relative mt-2 flex items-center justify-center gap-3 overflow-hidden rounded-xl py-4 text-sm font-bold uppercase tracking-widest text-black"
-              style={{ background: sent ? "linear-gradient(135deg,#6f6,#0f0)" : "linear-gradient(135deg,#0ff,#6f6)" }}
-              whileHover={{ scale: 1.03, boxShadow: "0 0 40px #0ff9" }}
-              whileTap={{ scale: 0.97 }}
-            >
-              <motion.span
-                className="pointer-events-none absolute inset-0"
-                style={{ background: "linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%)" }}
-                initial={{ x: "-150%" }}
-                whileHover={{ x: "150%" }}
-                transition={{ duration: 0.5 }}
-              />
-              <span className="relative z-10 flex items-center gap-2">
-                {sent ? "🎉 Sent! I'll reply soon." : <><Send size={15} /> Send on WhatsApp</>}
-              </span>
-            </motion.button>
+         <motion.button
+  type="submit"
+  className="group relative mt-2 flex items-center justify-center gap-3 overflow-hidden rounded-xl py-4 text-sm font-bold uppercase tracking-widest text-black"
+  style={{ background: sent ? "linear-gradient(135deg,#6f6,#0f0)" : "linear-gradient(135deg,#0ff,#6f6)" }}
+  whileHover={{ scale: 1.03, boxShadow: "0 0 40px #0ff9" }}
+  whileTap={{ scale: 0.97 }}
+  onClick={() => {
+    if (!sent) {
+      window.open("https://wa.me/917983757174", "_blank");
+    }
+  }}
+>
+  <motion.span
+    className="pointer-events-none absolute inset-0"
+    style={{ background: "linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%)" }}
+    initial={{ x: "-150%" }}
+    whileHover={{ x: "150%" }}
+    transition={{ duration: 0.5 }}
+  />
+  <span className="relative z-10 flex items-center gap-2">
+    {sent ? "🎉 Sent! I'll reply soon." : <><Send size={15} /> Send on WhatsApp</>}
+  </span>
+</motion.button>
 
             <p className="text-center text-[11px] text-slate-600">No spam. No commitment. Just a quick chat — I reply fast.</p>
           </motion.form>
@@ -929,6 +934,10 @@ const PortfolioServicePage = () => {
         <p style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", letterSpacing: "0.1em", fontSize: "1rem", color: "#666" }}>
           Built Different. For Students Who Want to{" "}
           <span style={{ color: "#0ff", textShadow: "0 0 12px #0ff" }}>Stand Out.</span>
+        </p>
+         <p style={{ fontFamily: "'Bebas Neue', Impact, sans-serif", letterSpacing: "0.1em", fontSize: "1rem", color: "#666" }}>
+           contact = 
+          <span style={{ color: "#0ff", textShadow: "0 0 12px #0ff" }}> 7983757174;</span>
         </p>
         <div className="mt-6 flex justify-center gap-1">
           {["#0ff","#f0f","#fa0","#6f6","#a78bfa","#f472b6","#34d399","#fb923c"].map((c, i) => (
