@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {Terminal, Camera, LogOut, User, Settings, ChevronDown, X, Menu } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { cn } from "../../lib/utils";
+import dp from "../../../public/dp.png";
 
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -417,9 +418,11 @@ export function Navbar() {
         <div className="flex items-center justify-between">
 
           {/* Logo */}
-          <div className="flex items-center gap-3 text-sm cursor-pointer font-bold font-mono">
+          <div  onClick={() => navigate("/")}
+          className="flex items-center gap-3 text-sm cursor-pointer font-bold font-mono">
+            <img src={dp} alt="Profile" className="size-10 rounded-full" />
             <Terminal className="w-6 h-6 text-green-400" />
-            <span onClick={() => navigate("/")} className="gradient-text">zulqarnain</span>
+            <span  className="gradient-text">zulqarnain</span>
             <span className="text-green-400 animate-pulse">_</span>
           </div>
 
