@@ -47,11 +47,13 @@ const getUserFromStorage = (): NavUser | null => {
 
 // ─── Skills ticker ─────────────────────────────────────────────────────────────
 const skills = [
-  "HTML", "CSS", "JavaScript","React","C", "C++","Go-Lang",  "C-sharp", "Kotlin", "Rust", "TypeScript","Ethical Hacking","Cyber Security","Data Science", "Next.js", "Vue.js", "Angular",
+  "HTML", "CSS", "JavaScript","React","C", "C++","Go-Lang",  "C-sharp", "Kotlin", "Rust", "TypeScript","Ethical-Hacking","Cyber-Security","Data-Science", "Next.js", "Vue.js", "Angular",
   "TailwindCSS",  "Node.js",  "NestJS", "Java", "LoopBack",
   "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby",
   "SQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", 
-  "React-Native", "Flutter", "Android-(Java)", "Android-(Kotlin)", "iOS-(Swift)",
+  "React-Native", "Flutter",
+  //  "Android-(Java)","Android-(Kotlin)", 
+   "iOS-(Swift)",
   "Git", "GitHub", "Docker", "Kubernetes", "AWS",  "Google-Cloud",
   "CI/CD", "Linux", "Nginx", "DSA-with-java", "Operating-Systems", "Network-Security", "DBMS",
 ];
