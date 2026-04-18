@@ -72,6 +72,9 @@ import ProjectsPage from "./pages/projects/ProjectsPage";
 import ReactLayout from "./pages/LearnCode/Programming/javascript/Reactjs/ReactLayout";
 import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactIntroPage";
 import { reactRoutes } from "./pages/LearnCode/Programming/javascript/Reactjs/ReactRoutes";
+import CyberSecurityIntroPage from "./pages/LearnCode/Programming/cybersecurity/CyberSecurityIntroPage";
+import EthicalHackingPage from "./pages/LearnCode/Programming/ethicalhacking/EthicalHackingPage";
+import DataScienceTutorialPage from "./pages/LearnCode/Programming/datascience/DataScinecPage";
 
 
 const App = () => (
@@ -433,10 +436,25 @@ const App = () => (
   <Route index element={<NetworkSecurityIntroPage/>} />
 </Route>
 
+{/* cyber security  */}
+<Route path="/cyber-security" >
+  <Route index element={<CyberSecurityIntroPage />} />
+</Route>
+
+{/* ethical hacking */}
+<Route path="/ethical-hacking" >
+  <Route index element={<EthicalHackingPage />} />
+</Route>
 {/* Database Design */}
 <Route path="/DBMS" >
   <Route index element={<DBMSIntroPage/>} />
 </Route>
+
+{/* data science  */}
+<Route path="/data-science" >
+  <Route index element={<DataScienceTutorialPage />} />
+</Route>
+
          {/* Fallback */}
         <Route path="*" element={<NotFound />} />
       </Routes>
