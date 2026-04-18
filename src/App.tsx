@@ -23,7 +23,6 @@ import AIAskButton from "./components/AIAskButton";
 import HTMLIntroPage from "./pages/LearnCode/Programming/javascript/html/HTMLIntroduction";
 import CSSIntroduction from "./pages/LearnCode/Programming/javascript/css/CSSIntroduction";
 import IntroductionToTypescript from "./pages/LearnCode/Programming/javascript/typescript/IbntroductionToTypescript";
-import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/Common/React_Intermediate/ReactJsIntro";
 import NextJsIntroPage from "./pages/LearnCode/Programming/javascript/Nextjs/NextjsIntroPage";
 import VueJsIntroduction from "./pages/LearnCode/Programming/vuejs/VuejsIntro";
 import AngularIntroPage from "./pages/LearnCode/Programming/javascript/angular/AngularIntroPage";
@@ -70,7 +69,10 @@ import GoLangIntroPage from "./pages/LearnCode/Programming/Golang/GoLangIntroPag
 import GithubIntroPage from "./pages/LearnCode/Programming/github/GithubIntroPage";
 import NetworkSecurityIntroPage from "./pages/LearnCode/Programming/networksecurity/NetworSecurity";
 import ProjectsPage from "./pages/projects/ProjectsPage";
-import ReactTopicPage from "./pages/LearnCode/Programming/javascript/Reactjs/Common/React_Intermediate/ReactTopicPage";
+import ReactLayout from "./pages/LearnCode/Programming/javascript/Reactjs/ReactLayout";
+import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactIntroPage";
+import { reactRoutes } from "./pages/LearnCode/Programming/javascript/Reactjs/ReactRoutes";
+
 
 const App = () => (
   <BrowserRouter>
@@ -123,10 +125,70 @@ const App = () => (
 </Route>
 
 {/* React */}
-<Route path="/react" >
-  <Route index element={<ReactIntroPage/> } />
-  <Route path="/react/react-introduction" element={<ReactIntroPage/>} />
-  <Route path=":topic" element={<ReactTopicPage />} />
+{/* <Route path="/React" element={<ReactLayout />}> */}
+{/* 
+  <Route index element={<ReactIntroPage />} />
+  <Route path="react-home" element={<ReactHomePage/>} />
+  <Route path="react-introduction" element={<ReactIntroPage />} />
+  <Route path="react-getting-started" element={<ReactGettingStartedPage />} />
+  <Route path="react-es6" element={<ReactES6Page />} />
+  <Route path="react-render-html" element={<ReactRenderHtmlPage />} />
+    <Route path="react-jsx" element={<ReactJSXPage />} />
+    <Route path="react-components" element={<ReactComponentsPage />} />
+     <Route path="react-class-components" element={<ClassComponentsPage />} />
+     <Route path="react-function-components" element={<FunctionalComponentsPage/>} />
+     <Route path="react-props" element={< ReactPropsPage/>} />
+        <Route path="react-state" element={<ReactStatePage />} />
+                <Route path="react-lifecycle" element={< ReactLifeCyclePage/>} />
+                        <Route path="react-usestate" element={< ReactUseStatePage/>} />
+                                <Route path="react-events" element={<ReactEventsPage />} />
+                                        <Route path="react-forms" element={<ReactFormsPage />} />
+                                         <Route path="react-useeffect" element={<ReactUseEffectPage />} />
+                                          <Route path="react-usequery" element={< ReactUseQueryPage/>} />
+                                           <Route path="react-usecontext" element={< ReactUseContextPage/>} />
+                                            <Route path="react-useMemo" element={< ReactUseMemoPage/>} />
+                                             <Route path="react-hooks" element={< ReactHooksPage/>} />
+                            <Route path="react-keys" element={< ReactKeysPage/>} />     
+                            <Route path="react-bootstrap" element={<ReactBootstrapPage />} /> 
+                            <Route path="react-conditional-rendering" element={< ReactConditionalRenderingPage/>} /> 
+                            <Route path="react-events" element={< ReactEventsPage/>} /> 
+                            <Route path="react-forms" element={< ReactFormsPage/>} /> 
+                            <Route path="react-lifecycle" element={< ReactLifeCyclePage/>} /> 
+                            <Route path="react-lists" element={< ReactListsPage/>} /> 
+                            <Route path="react-router" element={< ReactRoutePage/>} />    
+                              <Route path="react-styling" element={<ReactStylingPage />} />    
+                                <Route path="react-tailwind" element={<ReactTailwindCssPage />} />    
+                                  <Route path="react-usecallback" element={< ReactUseCallbackPage/>} />    
+                                    <Route path="react-useref" element={< ReactUseRefPage/>} />    
+                                      <Route path="react-css" element={< ReactCSSPage/>} />    
+                                       
+                                        <Route path="react-forwardref" element={< ReactForwardRefPage/>} />  
+                                         <Route path="react-hooks" element={<ReactHooksPage />} />  
+                                          <Route path="react-HOC" element={<ReactHOCPage/>} />  
+                                           <Route path="react-Sass" element={< ReactSassPage/>} />                */}
+{/* 
+<Route path="/React" element={<ReactLayout />}>
+  {reactRoutes.map((route, index) => (
+    <Route
+      key={index}
+      path={route.path}
+      element={route.element}
+      index={route.path === ""}
+    />
+  ))}
+</Route>
+
+
+</Route> */}
+
+<Route path="/React" element={<ReactLayout />}>
+  
+  <Route index element={<ReactIntroPage />} />
+
+  {reactRoutes.map((route, index) => (
+    <Route key={index} path={route.path} element={route.element} />
+  ))}
+
 </Route>
 
 {/* Next.js */}

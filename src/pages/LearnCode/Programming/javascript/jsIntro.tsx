@@ -28,169 +28,158 @@ const JavaScriptIntroPage = () => {
 
   const [copied, setCopied] = useState(false);
 
-  const sidebarSections = [
-    {
-      title: "JS Tutorial",
-      items: [
-        "JS HOME",
-        "JS Introduction",
-        "JS Where To",
-        "JS Output",
-        "JS Statements",
-        "JS Syntax",
-        "JS Comments",
-        "JS Variables",
-        "JS Let",
-        "JS Const",
-        "JS Operators",
-        "JS Arithmetic",
-        "JS Assignment",
-        "JS Data Types",
-        "JS Functions",
-        "JS Objects",
-        "JS Events",
-        "JS Strings",
-        "JS String Methods",
-        "JS String Search",
-        "JS String Templates",
-        "JS Numbers",
-        "JS BigInt",
-        "JS Number Methods",
-        "JS Number Properties",
-        "JS Arrays",
-        "JS Array Methods",
-        "JS Array Sort",
-        "JS Array Iteration",
-        "JS Array Const",
-        "JS Dates",
-        "JS Date Formats",
-        "JS Date Get Methods",
-        "JS Date Set Methods",
-        "JS Math",
-        "JS Random",
-        "JS Booleans",
-        "JS Comparisons",
-        "JS If Else",
-        "JS Switch",
-        "JS Loop For",
-        "JS Loop For In",
-        "JS Loop For Of",
-        "JS Loop While",
-        "JS Break",
-        "JS Iterables",
-        "JS Sets",
-        "JS Maps",
-        "JS Typeof"
-      ]
-    },
-    {
-      title: "JS Functions",
-      items: [
-        "JS Function Definitions",
-        "JS Function Parameters",
-        "JS Function Invocation",
-        "JS Function Call",
-        "JS Function Apply",
-        "JS Function Bind",
-        "JS Closures"
-      ]
-    },
-    {
-      title: "JS Classes",
-      items: [
-        "JS Class Intro",
-        "JS Class Inheritance",
-        "JS Class Static",
-        "JS Class Methods"
-      ]
-    },
-    {
-      title: "JS Async",
-      items: [
-        "JS Callbacks",
-        "JS Asynchronous",
-        "JS Promises",
-        "JS Async/Await"
-      ]
-    },
-    {
-      title: "JS HTML DOM",
-      items: [
-        "JS HTML DOM",
-        "JS DOM Methods",
-        "JS DOM Document",
-        "JS DOM Elements",
-        "JS DOM HTML",
-        "JS DOM Forms",
-        "JS DOM CSS",
-        "JS DOM Animations",
-        "JS DOM Events",
-        "JS DOM Event Listener",
-        "JS DOM Navigation",
-        "JS DOM Nodes",
-        "JS DOM Collections",
-        "JS DOM Node Lists"
-      ]
-    },
-    {
-      title: "JS Browser BOM",
-      items: [
-        "JS Window",
-        "JS Screen",
-        "JS Location",
-        "JS History",
-        "JS Navigator",
-        "JS Popup Alert",
-        "JS Timing",
-        "JS Cookies"
-      ]
-    },
-    {
-      title: "JS Web APIs",
-      items: [
-        "JS Web API Intro",
-        "JS Web Forms API",
-        "JS Web History API",
-        "JS Web Storage API",
-        "JS Web Worker API",
-        "JS Web Fetch API",
-        "JS Web Geolocation API"
-      ]
-    },
-    {
-      title: "JS AJAX",
-      items: [
-        "JS AJAX Intro",
-        "JS AJAX XMLHttp",
-        "JS AJAX Request",
-        "JS AJAX Response",
-        "JS AJAX XML File",
-        "JS AJAX PHP",
-        "JS AJAX ASP",
-        "JS AJAX Database",
-        "JS AJAX Applications",
-        "JS AJAX Examples"
-      ]
-    },
-    {
-      title: "JS JSON",
-      items: [
-        "JS JSON Intro",
-        "JS JSON Syntax",
-        "JS JSON vs XML",
-        "JS JSON Data Types",
-        "JS JSON Parse",
-        "JS JSON Stringify",
-        "JS JSON Objects",
-        "JS JSON Arrays",
-        "JS JSON Server",
-        "JS JSON PHP",
-        "JS JSON HTML",
-        "JS JSON JSONP"
-      ]
-    },
-    
-  ];
+ const sidebarSections = [
+  {
+    title: "JavaScript Basics",
+    items: [
+      "JS HOME",
+      "JS Introduction",
+      "Why Learn JavaScript?",
+      "JS Setup",
+      "JS Output",
+      "JS Statements",
+      "JS Syntax",
+      "JS Comments",
+      "JS Variables",
+      "JS Let",
+      "JS Const",
+      "JS Data Types",
+      "JS Operators",
+      "JS Typeof"
+    ]
+  },
+
+  {
+    title: "JavaScript Core Concepts",
+    items: [
+      "JS Strings",
+      "JS String Methods",
+      "JS Template Literals",
+      "JS Numbers",
+      "JS BigInt",
+      "JS Booleans",
+      "JS Math",
+      "JS Random",
+      "JS Dates",
+      "JS If Else",
+      "JS Switch",
+      "JS Loops",
+      "JS Break & Continue"
+    ]
+  },
+
+  {
+    title: "Functions in JavaScript",
+    items: [
+      "Function Basics",
+      "Function Parameters",
+      "Return Statement",
+      "Arrow Functions",
+      "Callback Functions",
+      "Function Call",
+      "Apply",
+      "Bind",
+      "Closures"
+    ]
+  },
+
+  {
+    title: "Arrays & Objects",
+    items: [
+      "JS Arrays",
+      "Array Methods",
+      "Array Iteration",
+      "Array Sort",
+      "Objects",
+      "Object Methods",
+      "Destructuring",
+      "Spread Operator",
+      "Rest Parameters"
+    ]
+  },
+
+  {
+    title: "DOM Manipulation",
+    items: [
+      "DOM Introduction",
+      "Selecting Elements",
+      "Changing HTML",
+      "Changing CSS",
+      "Events",
+      "Event Listener",
+      "Forms",
+      "DOM Navigation",
+      "Create Elements",
+      "Remove Elements",
+      "Animations"
+    ]
+  },
+
+  {
+    title: "Asynchronous JavaScript",
+    items: [
+      "Synchronous vs Async",
+      "Callbacks",
+      "Promises",
+      "Async/Await",
+      "setTimeout",
+      "setInterval",
+      "Event Loop"
+    ]
+  },
+
+  {
+    title: "Web APIs",
+    items: [
+      "Fetch API",
+      "Local Storage",
+      "Session Storage",
+      "History API",
+      "Geolocation API",
+      "Web Workers",
+      "Cookies"
+    ]
+  },
+
+  {
+    title: "OOP in JavaScript",
+    items: [
+      "Classes",
+      "Constructor",
+      "Methods",
+      "Inheritance",
+      "Static Methods",
+      "Prototype"
+    ]
+  },
+
+  {
+    title: "JavaScript Projects",
+    items: [
+      "Counter App",
+      "Calculator",
+      "Todo App",
+      "Weather App",
+      "Quiz App",
+      "Digital Clock",
+      "Notes App"
+    ]
+  },
+
+  {
+    title: "JavaScript Interview Preparation",
+    items: [
+      "JS Interview Questions",
+      "Hoisting",
+      "Closures Questions",
+      "this Keyword",
+      "Event Loop Questions",
+      "Promises Questions",
+      "DOM Questions",
+      "Coding Challenges"
+    ]
+  }
+];
 
   const copyCode = (code:any) => {
     navigator.clipboard.writeText(code);

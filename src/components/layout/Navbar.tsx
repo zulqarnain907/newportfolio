@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {Terminal, Camera, LogOut, User, Settings, ChevronDown, X, Menu } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { cn } from "../../lib/utils";
+import dp from "../../../public/dp.png";
 
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -46,7 +47,7 @@ const getUserFromStorage = (): NavUser | null => {
 
 // ─── Skills ticker ─────────────────────────────────────────────────────────────
 const skills = [
-  "HTML", "CSS", "JavaScript","C", "C++","Go-Lang",  "C-sharp", "Kotlin", "Rust", "TypeScript", "React", "Next.js", "Vue.js", "Angular",
+  "HTML", "CSS", "JavaScript","React","C", "C++","Go-Lang",  "C-sharp", "Kotlin", "Rust", "TypeScript","Ethical Hacking","Cyber Security","Data Science", "Next.js", "Vue.js", "Angular",
   "TailwindCSS",  "Node.js",  "NestJS", "Java", "LoopBack",
   "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby",
   "SQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", 
@@ -54,7 +55,120 @@ const skills = [
   "Git", "GitHub", "Docker", "Kubernetes", "AWS",  "Google-Cloud",
   "CI/CD", "Linux", "Nginx", "DSA-with-java", "Operating-Systems", "Network-Security", "DBMS",
 ];
+// const skills = [
+//   "HTML",
+//   "CSS",
+//   "JavaScript",
+//   "TypeScript",
+//   "React",
+//   "Next.js",
+//   "Vue.js",
+//   "Angular",
+//   "TailwindCSS",
+//   "Bootstrap",
+//   "Sass",
+//   "jQuery",
+//   "Material UI",
+//   "Chakra UI",
+//   "Redux",
+//   "React Query",
+//   "Vite",
+//   "Webpack",
 
+//   "Node.js",
+//   "Express.js",
+//   "NestJS",
+//   "LoopBack",
+//   "Spring Boot",
+//   "Django",
+//   "Flask",
+//   "Laravel",
+//   "Ruby on Rails",
+//   "Fastify",
+//   "GraphQL",
+//   "Prisma",
+//   "REST API",
+//   "Socket.IO",
+//   "Microservices",
+
+//   "C",
+//   "C++",
+//   "Java",
+//   "Python",
+//   "Go",
+//   "Rust",
+//   "Kotlin",
+//   "Swift",
+//   "C#",
+//   "PHP",
+//   "Ruby",
+//   "Dart",
+//   "Scala",
+//   "R",
+//   "Perl",
+
+//   "SQL",
+//   "PostgreSQL",
+//   "MongoDB",
+//   "Redis",
+//   "Firebase",
+//   "MySQL",
+//   "MariaDB",
+//   "SQLite",
+//   "Oracle",
+//   "Supabase",
+
+//   "React Native",
+//   "Flutter",
+//   "Android Development",
+//   "iOS Development",
+//   "Expo",
+//   "Ionic",
+//   "Xamarin",
+
+//   "Git",
+//   "GitHub",
+//   "Docker",
+//   "Kubernetes",
+//   "AWS",
+//   "Google Cloud",
+//   "CI/CD",
+//   "Linux",
+//   "Nginx",
+//   "Jenkins",
+//   "Terraform",
+//   "Ansible",
+//   "Azure",
+//   "DigitalOcean",
+//   "Prometheus",
+//   "Grafana",
+
+//   "Data Science",
+//   "Machine Learning",
+//   "Deep Learning",
+//   "Data Analytics",
+//   "NumPy",
+//   "Pandas",
+//   "TensorFlow",
+//   "PyTorch",
+
+//   "Ethical Hacking",
+//   "Cyber Security",
+//   "Penetration Testing",
+//   "Bug Bounty",
+//   "OWASP",
+//   "Kali Linux",
+
+//   "DSA",
+//   "Operating Systems",
+//   "DBMS",
+//   "Computer Networks",
+//   "OOP",
+//   "Design Patterns",
+//   "System Design",
+//   "Compiler Design",
+//   "Software Engineering"
+// ];
 
 const navLinks = [
   { href: "/startToLearn",                          label: "Coding Tutorials" },
@@ -304,9 +418,11 @@ export function Navbar() {
         <div className="flex items-center justify-between">
 
           {/* Logo */}
-          <div className="flex items-center gap-3 text-sm cursor-pointer font-bold font-mono">
+          <div  onClick={() => navigate("/")}
+          className="flex items-center gap-3 text-sm cursor-pointer font-bold font-mono">
+            <img src={dp} alt="Profile" className="size-10 rounded-full" />
             <Terminal className="w-6 h-6 text-green-400" />
-            <span onClick={() => navigate("/")} className="gradient-text">zulqarnain</span>
+            <span  className="gradient-text">zulqarnain</span>
             <span className="text-green-400 animate-pulse">_</span>
           </div>
 

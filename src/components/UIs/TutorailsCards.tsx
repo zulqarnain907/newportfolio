@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const programmingLanguages = [
+  // Original entries
   { name: "HTML", icon: "🌐", accent: "#f97316", glow: "rgba(249,115,22,0.15)", tutorials: 45, difficulty: "Beginner", description: "Structure & Markup" },
   { name: "CSS", icon: "🎨", accent: "#06b6d4", glow: "rgba(6,182,212,0.15)", tutorials: 52, difficulty: "Beginner", description: "Styling & Design" },
   { name: "JavaScript", icon: "⚡", accent: "#eab308", glow: "rgba(234,179,8,0.15)", tutorials: 128, difficulty: "Intermediate", description: "Interactive Web Apps" },
@@ -13,9 +14,51 @@ const programmingLanguages = [
   { name: "C++", icon: "🔧", accent: "#3b82f6", glow: "rgba(59,130,246,0.15)", tutorials: 73, difficulty: "Advanced", description: "High Performance" },
   { name: "C#", icon: "🎮", accent: "#7c3aed", glow: "rgba(124,58,237,0.15)", tutorials: 65, difficulty: "Intermediate", description: "Game & App Dev" },
   { name: "React", icon: "⚛️", accent: "#0ea5e9", glow: "rgba(14,165,233,0.15)", tutorials: 92, difficulty: "Intermediate", description: "UI Library" },
-  
-  // { name: "MySQL", icon: "🐬", accent: "#0891b2", glow: "rgba(8,145,178,0.15)", tutorials: 41, difficulty: "Intermediate", description: "Relational Database" },
- ];
+
+  // Newly added skills (from the list)
+  { name: "Go-Lang", icon: "🐹", accent: "#00add8", glow: "rgba(0,173,216,0.15)", tutorials: 34, difficulty: "Intermediate", description: "Concurrent Systems" },
+  { name: "Kotlin", icon: "📱", accent: "#7f52ff", glow: "rgba(127,82,255,0.15)", tutorials: 56, difficulty: "Intermediate", description: "Android & Modern" },
+  { name: "Rust", icon: "🦀", accent: "#de6b25", glow: "rgba(222,107,37,0.15)", tutorials: 28, difficulty: "Advanced", description: "Memory Safety" },
+  { name: "TypeScript", icon: "📘", accent: "#3178c6", glow: "rgba(49,120,198,0.15)", tutorials: 81, difficulty: "Intermediate", description: "Typed JavaScript" },
+  { name: "Ethical Hacking", icon: "🕵️", accent: "#2ecc71", glow: "rgba(46,204,113,0.15)", tutorials: 42, difficulty: "Advanced", description: "Penetration Testing" },
+  { name: "Cyber Security", icon: "🔒", accent: "#e74c3c", glow: "rgba(231,76,60,0.15)", tutorials: 39, difficulty: "Advanced", description: "Protect Systems" },
+  { name: "Data Science", icon: "📊", accent: "#9b59b6", glow: "rgba(155,89,182,0.15)", tutorials: 67, difficulty: "Intermediate", description: "Analysis & ML" },
+  { name: "Next.js", icon: "▲", accent: "#000000", glow: "rgba(0,0,0,0.15)", tutorials: 74, difficulty: "Intermediate", description: "React Framework" },
+  { name: "Vue.js", icon: "💚", accent: "#42b883", glow: "rgba(66,184,131,0.15)", tutorials: 63, difficulty: "Intermediate", description: "Progressive UI" },
+  { name: "Angular", icon: "🅰️", accent: "#dd0031", glow: "rgba(221,0,49,0.15)", tutorials: 59, difficulty: "Intermediate", description: "Enterprise Frontend" },
+  { name: "TailwindCSS", icon: "🌊", accent: "#06b6d4", glow: "rgba(6,182,212,0.15)", tutorials: 47, difficulty: "Beginner", description: "Utility CSS" },
+  { name: "Node.js", icon: "🟢", accent: "#339933", glow: "rgba(51,153,51,0.15)", tutorials: 112, difficulty: "Intermediate", description: "JS Backend" },
+  { name: "NestJS", icon: "🏠", accent: "#e0234e", glow: "rgba(224,35,78,0.15)", tutorials: 31, difficulty: "Intermediate", description: "Node Framework" },
+  { name: "LoopBack", icon: "🔄", accent: "#3f5e9c", glow: "rgba(63,94,156,0.15)", tutorials: 22, difficulty: "Intermediate", description: "REST APIs" },
+  { name: "SpringBoot", icon: "🍃", accent: "#6db33f", glow: "rgba(109,179,63,0.15)", tutorials: 68, difficulty: "Intermediate", description: "Java Microservices" },
+  { name: "Django", icon: "🎸", accent: "#092e20", glow: "rgba(9,46,32,0.15)", tutorials: 55, difficulty: "Intermediate", description: "Python Web" },
+  { name: "Flask", icon: "🧪", accent: "#000000", glow: "rgba(0,0,0,0.15)", tutorials: 44, difficulty: "Beginner", description: "Python Microframework" },
+  { name: "Laravel", icon: "🛠️", accent: "#ff2d20", glow: "rgba(255,45,32,0.15)", tutorials: 58, difficulty: "Intermediate", description: "PHP Framework" },
+  { name: "Ruby", icon: "💎", accent: "#cc342d", glow: "rgba(204,52,45,0.15)", tutorials: 36, difficulty: "Intermediate", description: "Developer Happiness" },
+  { name: "PostgreSQL", icon: "🐘", accent: "#336791", glow: "rgba(51,103,145,0.15)", tutorials: 49, difficulty: "Intermediate", description: "Advanced SQL" },
+  { name: "MongoDB", icon: "🍃", accent: "#47a248", glow: "rgba(71,162,72,0.15)", tutorials: 61, difficulty: "Beginner", description: "NoSQL DB" },
+  { name: "Redis", icon: "📦", accent: "#dc382d", glow: "rgba(220,56,45,0.15)", tutorials: 33, difficulty: "Intermediate", description: "In-Memory Cache" },
+  { name: "Firebase", icon: "🔥", accent: "#ffca28", glow: "rgba(255,202,40,0.15)", tutorials: 57, difficulty: "Beginner", description: "Backend-as-a-Service" },
+  { name: "React-Native", icon: "📱", accent: "#61dafb", glow: "rgba(97,218,251,0.15)", tutorials: 71, difficulty: "Intermediate", description: "Mobile Apps" },
+  { name: "Flutter", icon: "🦋", accent: "#02569b", glow: "rgba(2,86,155,0.15)", tutorials: 54, difficulty: "Intermediate", description: "Cross-Platform UI" },
+  { name: "Android-(Java)", icon: "📱", accent: "#3ddc84", glow: "rgba(61,220,132,0.15)", tutorials: 46, difficulty: "Intermediate", description: "Android (Java)" },
+  { name: "Android-(Kotlin)", icon: "📱", accent: "#7f52ff", glow: "rgba(127,82,255,0.15)", tutorials: 43, difficulty: "Intermediate", description: "Android (Kotlin)" },
+  { name: "iOS-(Swift)", icon: "🍎", accent: "#f05138", glow: "rgba(240,81,56,0.15)", tutorials: 41, difficulty: "Intermediate", description: "iOS Apps" },
+  { name: "Git", icon: "📌", accent: "#f34f29", glow: "rgba(243,79,41,0.15)", tutorials: 105, difficulty: "Beginner", description: "Version Control" },
+  { name: "GitHub", icon: "🐙", accent: "#181717", glow: "rgba(24,23,23,0.15)", tutorials: 88, difficulty: "Beginner", description: "Code Hosting" },
+  { name: "Docker", icon: "🐳", accent: "#2496ed", glow: "rgba(36,150,237,0.15)", tutorials: 64, difficulty: "Intermediate", description: "Containerization" },
+  { name: "Kubernetes", icon: "☸️", accent: "#326ce5", glow: "rgba(50,108,229,0.15)", tutorials: 53, difficulty: "Advanced", description: "Orchestration" },
+  { name: "AWS", icon: "☁️", accent: "#ff9900", glow: "rgba(255,153,0,0.15)", tutorials: 91, difficulty: "Intermediate", description: "Cloud Services" },
+  { name: "Google-Cloud", icon: "☁️", accent: "#4285f4", glow: "rgba(66,133,244,0.15)", tutorials: 48, difficulty: "Intermediate", description: "Google Cloud" },
+  { name: "CI/CD", icon: "🔄", accent: "#2088ff", glow: "rgba(32,136,255,0.15)", tutorials: 37, difficulty: "Intermediate", description: "Automated Pipelines" },
+  { name: "Linux", icon: "🐧", accent: "#fcc624", glow: "rgba(252,198,36,0.15)", tutorials: 76, difficulty: "Intermediate", description: "Operating System" },
+  { name: "Nginx", icon: "🌀", accent: "#009639", glow: "rgba(0,150,57,0.15)", tutorials: 35, difficulty: "Intermediate", description: "Web Server" },
+  { name: "DSA-with-java", icon: "📚", accent: "#f39c12", glow: "rgba(243,156,18,0.15)", tutorials: 29, difficulty: "Advanced", description: "Algorithms & Java" },
+  { name: "Operating-Systems", icon: "🖥️", accent: "#2c3e50", glow: "rgba(44,62,80,0.15)", tutorials: 40, difficulty: "Advanced", description: "Kernel & Processes" },
+  { name: "Network-Security", icon: "🔐", accent: "#e67e22", glow: "rgba(230,126,34,0.15)", tutorials: 32, difficulty: "Advanced", description: "Secure Networks" },
+  { name: "DBMS", icon: "🗃️", accent: "#3498db", glow: "rgba(52,152,219,0.15)", tutorials: 44, difficulty: "Intermediate", description: "Database Systems" },
+  { name: "MySQL", icon: "🐬", accent: "#0891b2", glow: "rgba(8,145,178,0.15)", tutorials: 41, difficulty: "Intermediate", description: "Relational Database" }
+];
 
 type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 type FilterType = "All" | Difficulty;
