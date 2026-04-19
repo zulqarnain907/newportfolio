@@ -75,6 +75,10 @@ import { reactRoutes } from "./pages/LearnCode/Programming/javascript/Reactjs/Re
 import CyberSecurityIntroPage from "./pages/LearnCode/Programming/cybersecurity/CyberSecurityIntroPage";
 import EthicalHackingPage from "./pages/LearnCode/Programming/ethicalhacking/EthicalHackingPage";
 import DataScienceTutorialPage from "./pages/LearnCode/Programming/datascience/DataScinecPage";
+import { javascriptRoutes } from "./pages/LearnCode/Programming/javascript/jsroutes";
+import JavascriptLayout from "./pages/LearnCode/Programming/javascript/jsLAyout";
+import LeetCodePanel from "./pages/LearnCode/Programming/LeetcodePanel";
+
 
 
 const App = () => (
@@ -118,8 +122,11 @@ const App = () => (
 </Route>
 
 {/* JavaScript */}
-<Route path="/javascript">
+<Route path="/javascript" element={<JavascriptLayout/>}>
   <Route index element={<JavaScriptIntroPage />} />
+  {javascriptRoutes.map((route, index) => (
+    <Route key={index} path={route.path} element={route.element} />
+  ))}
 </Route>
 
 {/* TypeScript */}
@@ -455,6 +462,7 @@ const App = () => (
   <Route index element={<DataScienceTutorialPage />} />
 </Route>
 
+<Route path="/leetcode" element={<LeetCodePanel/>}/>
          {/* Fallback */}
         <Route path="*" element={<NotFound />} />
       </Routes>
