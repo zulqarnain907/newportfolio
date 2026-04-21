@@ -3,183 +3,26 @@ import { useState } from "react";
 import { Button } from "../../../../components/ui/button";
 import { 
   ChevronRight, 
-  ChevronLeft,
-  Menu,
-  
+  ChevronLeft,  
   Home,
   Book,
-  Code,
   Play,
   CheckCircle,
   ArrowRight,
   ExternalLink,
   Copy,
   Check,
-  X
 } from "lucide-react";
-import Sidebar from "../../../../components/section/SideBarSection";
 
 
 
 const JavaScriptIntroPage = () => {
-  const [activeItem, setActiveItem] = useState("JS Introduction");
+
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [copied, setCopied] = useState(false);
 
- const sidebarSections = [
-  {
-    title: "JavaScript Basics",
-    items: [
-      "JS HOME",
-      "JS Introduction",
-      "Why Learn JavaScript?",
-      "JS Setup",
-      "JS Output",
-      "JS Statements",
-      "JS Syntax",
-      "JS Comments",
-      "JS Variables",
-      "JS Let",
-      "JS Const",
-      "JS Data Types",
-      "JS Operators",
-      "JS Typeof"
-    ]
-  },
-
-  {
-    title: "JavaScript Core Concepts",
-    items: [
-      "JS Strings",
-      "JS String Methods",
-      "JS Template Literals",
-      "JS Numbers",
-      "JS BigInt",
-      "JS Booleans",
-      "JS Math",
-      "JS Random",
-      "JS Dates",
-      "JS If Else",
-      "JS Switch",
-      "JS Loops",
-      "JS Break & Continue"
-    ]
-  },
-
-  {
-    title: "Functions in JavaScript",
-    items: [
-      "Function Basics",
-      "Function Parameters",
-      "Return Statement",
-      "Arrow Functions",
-      "Callback Functions",
-      "Function Call",
-      "Apply",
-      "Bind",
-      "Closures"
-    ]
-  },
-
-  {
-    title: "Arrays & Objects",
-    items: [
-      "JS Arrays",
-      "Array Methods",
-      "Array Iteration",
-      "Array Sort",
-      "Objects",
-      "Object Methods",
-      "Destructuring",
-      "Spread Operator",
-      "Rest Parameters"
-    ]
-  },
-
-  {
-    title: "DOM Manipulation",
-    items: [
-      "DOM Introduction",
-      "Selecting Elements",
-      "Changing HTML",
-      "Changing CSS",
-      "Events",
-      "Event Listener",
-      "Forms",
-      "DOM Navigation",
-      "Create Elements",
-      "Remove Elements",
-      "Animations"
-    ]
-  },
-
-  {
-    title: "Asynchronous JavaScript",
-    items: [
-      "Synchronous vs Async",
-      "Callbacks",
-      "Promises",
-      "Async/Await",
-      "setTimeout",
-      "setInterval",
-      "Event Loop"
-    ]
-  },
-
-  {
-    title: "Web APIs",
-    items: [
-      "Fetch API",
-      "Local Storage",
-      "Session Storage",
-      "History API",
-      "Geolocation API",
-      "Web Workers",
-      "Cookies"
-    ]
-  },
-
-  {
-    title: "OOP in JavaScript",
-    items: [
-      "Classes",
-      "Constructor",
-      "Methods",
-      "Inheritance",
-      "Static Methods",
-      "Prototype"
-    ]
-  },
-
-  {
-    title: "JavaScript Projects",
-    items: [
-      "Counter App",
-      "Calculator",
-      "Todo App",
-      "Weather App",
-      "Quiz App",
-      "Digital Clock",
-      "Notes App"
-    ]
-  },
-
-  {
-    title: "JavaScript Interview Preparation",
-    items: [
-      "JS Interview Questions",
-      "Hoisting",
-      "Closures Questions",
-      "this Keyword",
-      "Event Loop Questions",
-      "Promises Questions",
-      "DOM Questions",
-      "Coding Challenges"
-    ]
-  }
-];
 
   const copyCode = (code:any) => {
     navigator.clipboard.writeText(code);
@@ -187,20 +30,7 @@ const JavaScriptIntroPage = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-//   const codeExample1 = `<!DOCTYPE html>
-// <html>
-// <body>
 
-// <h2>My First JavaScript</h2>
-
-// <button type="button"
-// onclick="document.getElementById('demo').innerHTML = Date()">
-// Click me to display Date and Time.</button>
-
-// <p id="demo"></p>
-
-// </body>
-// </html>`;
 
   const codeExample2 = `document.getElementById("demo").innerHTML = "Hello JavaScript";`;
 
@@ -221,27 +51,6 @@ const JavaScriptIntroPage = () => {
             onClick={() => setSidebarOpen(false)}
           />
         )}
-
-  
- <Sidebar
-        sections={sidebarSections}
-        loading={false}
-        isOpen={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-        activeItem={activeItem}
-        onItemClick={(item) => setActiveItem(item)}
-        title="JavaScript Tutorial"
-        icon={<Code className="w-5 h-5 text-[#04AA6D]" />}
-        accentBgClass="bg-[#04AA6D]"   // optional – swap colour per use-site
-      />
-        {/* Mobile Sidebar Toggle */}
-        <button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed top-14 lg:hidden z-50 p-3 bg-[#04AA6D] text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
-          aria-label="Toggle sidebar"
-        >
-          {sidebarOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-        </button>
 
         {/* Main Content */}
         <main className="flex-1 w-full lg:w-auto lg:ml-0 bg-white min-h-[calc(100vh-4rem)] ">
