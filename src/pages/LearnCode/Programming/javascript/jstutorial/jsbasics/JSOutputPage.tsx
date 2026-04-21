@@ -48,10 +48,10 @@ document.write(\`
   </div>
 \`);
 `);
-  const [output, setOutput] = useState("");
-  const [error, setError] = useState<string | null>(null);
+ 
+  const [, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"code" | "output">("output");
-  const [isRunning, setIsRunning] = useState(false);
+  const [, setIsRunning] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   const runCode = () => {

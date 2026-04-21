@@ -307,13 +307,13 @@ const ProjectsPage = () => {
       return 0;
     });
 
-  const featuredProjects = projects.filter(p => p.featured);
-  const trendingProjects = projects.filter(p => p.trending);
-//   const newProjects = projects.filter(p => p.new);
+//   const featuredProjects = projects.filter(p => p.featured);
+//   const trendingProjects = projects.filter(p => p.trending);
+// //   const newProjects = projects.filter(p => p.new);
 
-  const handleProjectClick = () => {
-    navigate("/projects");
-  };
+//   const handleProjectClick = () => {
+//     navigate("/projects");
+//   };
 
   return (
     <div className="mt-24">

@@ -73,16 +73,13 @@ import { reactRoutes } from "./pages/LearnCode/Programming/javascript/Reactjs/Re
 import CyberSecurityIntroPage from "./pages/LearnCode/Programming/cybersecurity/CyberSecurityIntroPage";
 import EthicalHackingPage from "./pages/LearnCode/Programming/ethicalhacking/EthicalHackingPage";
 import DataScienceTutorialPage from "./pages/LearnCode/Programming/datascience/DataScinecPage";
-<<<<<<< Updated upstream
-=======
 import { javascriptRoutes } from "./pages/LearnCode/Programming/javascript/jsroutes";
-import JavascriptLayout from "./pages/LearnCode/Programming/javascript/jsLAyout";
-import LeetCodePanel from "./pages/LearnCode/Programming/LeetcodePanel";
+
 import JavascriptTutorialsHomePage from "./pages/LearnCode/Programming/javascript/jstutorial/jsbasics/JavascriptHomePage";
 import DSAWithJavaHomePage from "./pages/LearnCode/Programming/dsawithjava/DSAHomePage";
 import ReactHomePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHomePage";
+import JavascriptLayout from "./pages/LearnCode/Programming/javascript/jsLAyout";
 
->>>>>>> Stashed changes
 
 
 const App = () => (
@@ -126,10 +123,6 @@ const App = () => (
 </Route>
 
 {/* JavaScript */}
-<<<<<<< Updated upstream
-<Route path="/javascript">
-  <Route index element={<JavaScriptIntroPage />} />
-=======
   <Route path="/javascript" element={<JavascriptTutorialsHomePage/>}/>
 <Route path="/javascript" element={<JavascriptLayout/>}>
 
@@ -138,7 +131,6 @@ const App = () => (
   {javascriptRoutes.map((route, index) => (
     <Route key={index} path={route.path} element={route.element} />
   ))}
->>>>>>> Stashed changes
 </Route>
 
 {/* TypeScript */}
