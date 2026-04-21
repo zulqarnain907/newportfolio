@@ -10,7 +10,6 @@ import ReactForwardRefPage from "./React-Intermediate/ReactFordwardRefPage";
 import ReactFormsPage from "./React-Intermediate/ReactFormsPAge";
 import ReactGettingStartedPage from "./React-Intermediate/ReactGettingStarted";
 import ReactHOCPage from "./React-Intermediate/ReactHOCPage";
-import ReactHomePage from "./React-Intermediate/ReactHomePage";
 import ReactHooksPage from "./React-Intermediate/ReactHooksPage";
 import ReactIntroPage from "./React-Intermediate/ReactIntroPage";
 import ReactJSXPage from "./React-Intermediate/ReactJSXPage";
@@ -49,8 +48,8 @@ import ReactToDoAppProjectTutorialPage from "./reactprojects/TodoAppProjectPage"
 import WeatherAppProjectPage from "./reactprojects/WeatherAppProjectPage";
 
 export const reactRoutes = [
-  { path: "", element: <ReactIntroPage/> }, 
-  { path: "react-home", element: <ReactHomePage /> },
+  // { path: "", element: <ReactIntroPage/> }, /
+  // { path: "react-home", element: <ReactHomePage /> },
   { path: "react-introduction", element: <ReactIntroPage /> },
   { path: "react-getting-started", element: <ReactGettingStartedPage /> },
   { path: "react-es6", element: <ReactES6Page /> },

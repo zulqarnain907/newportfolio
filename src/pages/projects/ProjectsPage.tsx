@@ -440,7 +440,7 @@ const ProjectsPage = () => {
             </div>
 
             {/* Featured Projects Section */}
-            <section className="mb-12">
+            {/* <section className="mb-12">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
                   <Star className="w-6 h-6 text-yellow-500 fill-current" />
@@ -459,7 +459,7 @@ const ProjectsPage = () => {
                   />
                 ))}
               </div>
-            </section>
+            </section> */}
 
             {/* Search and Filters */}
             <div className="bg-white rounded-lg p-4 mb-8 shadow-sm border border-gray-200">
@@ -544,7 +544,7 @@ const ProjectsPage = () => {
             />
 
             {/* Trending Section */}
-            {(selectedCategory === "All Projects" || trendingProjects.some(p => p.category.includes(selectedCategory))) && (
+            {/* {(selectedCategory === "All Projects" || trendingProjects.some(p => p.category.includes(selectedCategory))) && (
               <section className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
                   <TrendingUp className="w-5 h-5 text-red-500" />
@@ -563,7 +563,7 @@ const ProjectsPage = () => {
                     ))}
                 </div>
               </section>
-            )}
+            )} */}
 
             {/* All Projects Grid */}
             <section>

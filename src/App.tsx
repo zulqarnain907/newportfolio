@@ -15,7 +15,7 @@ import ProfilePage from "./pages/Auth/ProfilePage";
 import { TalkToAI } from "./pages/talktoai/TalkToAI";
 
 // JavaScript Tutorial Pages
-import JavaScriptIntroPage from "./pages/LearnCode/Programming/javascript/jsIntro";
+
 
 // Layout & Global Components
 import { Navbar } from "./components/layout/Navbar";
@@ -60,7 +60,6 @@ import AWSIntroPage from "./pages/LearnCode/Programming/AWS/AWSIntroPage";
 import CICDIntroPage from "./pages/LearnCode/Programming/cicd/CICDIntroPage";
 import LinuxIntroPage from "./pages/LearnCode/Programming/linuxOS/LinuxIntroPage";
 import NginxIntroPage from "./pages/LearnCode/Programming/NginxIntroPage/NginxIntroPage";
-import DSAWithJavaIntroPage from "./pages/LearnCode/Programming/dsawithjava/DSAWithJavaIntroPage";
 import OperatingSystemIntroPage from "./pages/LearnCode/Programming/OperatingSystem/OperatingSystemIntroPage";
 import DBMSIntroPage from "./pages/LearnCode/Programming/dbms/DBMSIntroPage";
 import GoogleCloudIntroPage from "./pages/LearnCode/Programming/googlecloud/GoogleCloud";
@@ -70,11 +69,20 @@ import GithubIntroPage from "./pages/LearnCode/Programming/github/GithubIntroPag
 import NetworkSecurityIntroPage from "./pages/LearnCode/Programming/networksecurity/NetworSecurity";
 import ProjectsPage from "./pages/projects/ProjectsPage";
 import ReactLayout from "./pages/LearnCode/Programming/javascript/Reactjs/ReactLayout";
-import ReactIntroPage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactIntroPage";
 import { reactRoutes } from "./pages/LearnCode/Programming/javascript/Reactjs/ReactRoutes";
 import CyberSecurityIntroPage from "./pages/LearnCode/Programming/cybersecurity/CyberSecurityIntroPage";
 import EthicalHackingPage from "./pages/LearnCode/Programming/ethicalhacking/EthicalHackingPage";
 import DataScienceTutorialPage from "./pages/LearnCode/Programming/datascience/DataScinecPage";
+<<<<<<< Updated upstream
+=======
+import { javascriptRoutes } from "./pages/LearnCode/Programming/javascript/jsroutes";
+import JavascriptLayout from "./pages/LearnCode/Programming/javascript/jsLAyout";
+import LeetCodePanel from "./pages/LearnCode/Programming/LeetcodePanel";
+import JavascriptTutorialsHomePage from "./pages/LearnCode/Programming/javascript/jstutorial/jsbasics/JavascriptHomePage";
+import DSAWithJavaHomePage from "./pages/LearnCode/Programming/dsawithjava/DSAHomePage";
+import ReactHomePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHomePage";
+
+>>>>>>> Stashed changes
 
 
 const App = () => (
@@ -118,8 +126,19 @@ const App = () => (
 </Route>
 
 {/* JavaScript */}
+<<<<<<< Updated upstream
 <Route path="/javascript">
   <Route index element={<JavaScriptIntroPage />} />
+=======
+  <Route path="/javascript" element={<JavascriptTutorialsHomePage/>}/>
+<Route path="/javascript" element={<JavascriptLayout/>}>
+
+  {/* <Route index element={<JavaScriptIntroPage />} /> */}
+
+  {javascriptRoutes.map((route, index) => (
+    <Route key={index} path={route.path} element={route.element} />
+  ))}
+>>>>>>> Stashed changes
 </Route>
 
 {/* TypeScript */}
@@ -128,65 +147,12 @@ const App = () => (
 </Route>
 
 {/* React */}
-{/* <Route path="/React" element={<ReactLayout />}> */}
-{/* 
-  <Route index element={<ReactIntroPage />} />
-  <Route path="react-home" element={<ReactHomePage/>} />
-  <Route path="react-introduction" element={<ReactIntroPage />} />
-  <Route path="react-getting-started" element={<ReactGettingStartedPage />} />
-  <Route path="react-es6" element={<ReactES6Page />} />
-  <Route path="react-render-html" element={<ReactRenderHtmlPage />} />
-    <Route path="react-jsx" element={<ReactJSXPage />} />
-    <Route path="react-components" element={<ReactComponentsPage />} />
-     <Route path="react-class-components" element={<ClassComponentsPage />} />
-     <Route path="react-function-components" element={<FunctionalComponentsPage/>} />
-     <Route path="react-props" element={< ReactPropsPage/>} />
-        <Route path="react-state" element={<ReactStatePage />} />
-                <Route path="react-lifecycle" element={< ReactLifeCyclePage/>} />
-                        <Route path="react-usestate" element={< ReactUseStatePage/>} />
-                                <Route path="react-events" element={<ReactEventsPage />} />
-                                        <Route path="react-forms" element={<ReactFormsPage />} />
-                                         <Route path="react-useeffect" element={<ReactUseEffectPage />} />
-                                          <Route path="react-usequery" element={< ReactUseQueryPage/>} />
-                                           <Route path="react-usecontext" element={< ReactUseContextPage/>} />
-                                            <Route path="react-useMemo" element={< ReactUseMemoPage/>} />
-                                             <Route path="react-hooks" element={< ReactHooksPage/>} />
-                            <Route path="react-keys" element={< ReactKeysPage/>} />     
-                            <Route path="react-bootstrap" element={<ReactBootstrapPage />} /> 
-                            <Route path="react-conditional-rendering" element={< ReactConditionalRenderingPage/>} /> 
-                            <Route path="react-events" element={< ReactEventsPage/>} /> 
-                            <Route path="react-forms" element={< ReactFormsPage/>} /> 
-                            <Route path="react-lifecycle" element={< ReactLifeCyclePage/>} /> 
-                            <Route path="react-lists" element={< ReactListsPage/>} /> 
-                            <Route path="react-router" element={< ReactRoutePage/>} />    
-                              <Route path="react-styling" element={<ReactStylingPage />} />    
-                                <Route path="react-tailwind" element={<ReactTailwindCssPage />} />    
-                                  <Route path="react-usecallback" element={< ReactUseCallbackPage/>} />    
-                                    <Route path="react-useref" element={< ReactUseRefPage/>} />    
-                                      <Route path="react-css" element={< ReactCSSPage/>} />    
-                                       
-                                        <Route path="react-forwardref" element={< ReactForwardRefPage/>} />  
-                                         <Route path="react-hooks" element={<ReactHooksPage />} />  
-                                          <Route path="react-HOC" element={<ReactHOCPage/>} />  
-                                           <Route path="react-Sass" element={< ReactSassPage/>} />                */}
-{/* 
-<Route path="/React" element={<ReactLayout />}>
-  {reactRoutes.map((route, index) => (
-    <Route
-      key={index}
-      path={route.path}
-      element={route.element}
-      index={route.path === ""}
-    />
-  ))}
-</Route>
 
-
-</Route> */}
+{/* react route  */}
+<Route path="/React" element={<ReactHomePage/>}/>
 
 <Route path="/React" element={<ReactLayout />}>
-  
-  <Route index element={<ReactIntroPage />} />
+
 
   {reactRoutes.map((route, index) => (
     <Route key={index} path={route.path} element={route.element} />
@@ -415,8 +381,9 @@ const App = () => (
 </Route>
 
 {/* Data Structures */}
+<Route path="/DSA-with-java" element={<DSAWithJavaHomePage/>}/>
 <Route path="/DSA-with-java" >
-  <Route index element={<DSAWithJavaIntroPage />} />
+  {/* <Route index element={<DSAWithJavaIntroPage />} /> */}
 </Route>
 
 
