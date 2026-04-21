@@ -1,9 +1,13 @@
 import { useState, useRef, useEffect } from "react";
-import { Play, Trash2, Copy, Check, Terminal, ChevronDown, Loader2, Sun, Moon } from "lucide-react";
+import { Play, Trash2, Copy, Check, Terminal, ChevronDown, Loader2, Sun, Moon, ArrowDown } from "lucide-react";
 import Editor from "@monaco-editor/react";
 import type { OnMount } from "@monaco-editor/react";
 import type * as monacoType from "monaco-editor";
 import { useLocation } from "react-router-dom";
+import LeetCodePanel from "../../LearnCode/Programming/LeetcodePanel";
+import ProblemDetail from "../../../components/ProblemDetail";
+import type { LeetCodeProblem } from "./leetcode/leetcodeProblems";
+
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -304,8 +308,17 @@ const JUDGE0_BASE = "https://ce.judge0.com";
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 const CompilerPage = () => {
+const [selectedProblem, setSelectedProblem] = useState<LeetCodeProblem | null>(null);
+  const [showLeetCode, setShowLeetCode] = useState(false);
   const location = useLocation()
-  const { code: initialCode, language: initialLanguage } = location.state as { code: string, language: string } || {};
+const { code: initialCode, language: initialLanguage, problem: problemFromState } =
+  (location.state as { code?: string; language?: string; problem?: LeetCodeProblem }) || {};
+
+useEffect(() => {
+  if (problemFromState) {
+    setSelectedProblem(problemFromState);
+  }
+}, [location.state]);
   const initialLangObj = languages.find(lang => lang.name === initialLanguage);
   const [selectedLang, setSelectedLang] = useState<Language>(initialLangObj || languages[0]);
   const [code, setCode] = useState<string>(initialCode || languages[0].template);
@@ -321,9 +334,11 @@ const CompilerPage = () => {
   const [showPreview, setShowPreview] = useState<boolean>(false);
 
   const selectedLangRef = useRef<Language>(languages[0]);
+
   useEffect(() => {
-    selectedLangRef.current = selectedLang;
+   selectedLangRef.current = selectedLang;
   }, [selectedLang]);
+  
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -543,27 +558,48 @@ const CompilerPage = () => {
   return (
     <div className={`min-h-screen ${bgColor} ${textColor} transition-colors duration-300 pt-20 p-4 md:p-6 font-mono`}>
       {/* Header */}
-      <div className="max-w-7xl mx-auto mb-5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3 mb-1">
-            <Terminal size={20} className="text-indigo-400" />
-            <h1 className="text-xl font-bold tracking-tight">Online Compiler</h1>
-          </div>
-            <p className={`${textSecondary} text-xs ml-2`}>
-          Write &amp; execute code — powered by Judge0 + Live Preview
-        </p>
-          <button
-            onClick={toggleTheme}
-            className={`p-2 rounded-lg ${buttonBg} border ${borderColor} hover:border-indigo-500 transition-colors`}
-          >
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        
-        </div>
-        
-      </div>
+     <div className="max-w-7xl mx-auto mb-5">
+  {/* Row 1: Icon + Title + Theme toggle */}
+  <div className="flex items-center justify-between gap-2 mb-1">
+    <div className="flex items-center gap-2">
+      <Terminal size={20} className="text-indigo-400 flex-shrink-0" />
+      <h1 className="text-lg sm:text-xl font-bold tracking-tight">Online Compiler</h1>
+    </div>
+    <button
+      onClick={toggleTheme}
+      className={`p-2 rounded-lg ${buttonBg} border ${borderColor} hover:border-indigo-500 transition-colors flex-shrink-0`}
+    >
+      {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
+  </div>
 
-      {/* Toolbar */}
+  {/* Row 2: Subtitle + LeetCode button */}
+  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mt-1">
+    <p className={`${textSecondary} text-xs`}>
+      Write &amp; execute code — powered by Judge0 + Live Preview
+    </p>
+    <button
+      onClick={() => {
+        setShowLeetCode(!showLeetCode);
+        setTimeout(() => {
+          document.getElementById("leetcode-section")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 100);
+      }}
+      className="flex items-center justify-center gap-2 px-4 py-2 
+        bg-black text-red-500 border border-red-600 rounded-lg
+        hover:bg-red-600 hover:text-white text-xs sm:text-sm
+        transition-all duration-300 shadow-md hover:shadow-red-500/50
+        w-full sm:w-auto"
+    >
+      LeetCode Questions
+      <ArrowDown className="w-4 h-4 transition-transform duration-300 flex-shrink-0" />
+    </button>
+  </div>
+</div>
+   {/* Toolbar */}   
       <div className="max-w-7xl mx-auto flex flex-wrap gap-3 items-center mb-4">
         {/* Language Dropdown — grouped */}
         <div className="relative" id="lang-dropdown">
@@ -693,7 +729,7 @@ const CompilerPage = () => {
         <div className={`flex items-center justify-between px-4 py-2 border-b ${borderColor} ${headerBg}`}>
           <div className={`flex items-center gap-2 text-xs ${textSecondary}`}>
             <Terminal size={12} />
-            Output
+            {selectedProblem ?"Write and run code to see result to scroll down abit":"Output"}
             {execStatus === "success" && (
               <span className="px-2 py-0.5 rounded bg-emerald-900/40 text-emerald-400 text-[10px]">
                 Success
@@ -710,16 +746,52 @@ const CompilerPage = () => {
             {execMemory && <span>💾 {execMemory}</span>}
           </div>
         </div>
+        {/* {localProblem ? <div>
+<ProblemDetail 
+problem={localProblem}
+onClose={()=>localStorage.removeItem("selectedProblem")}
+/>
+        </div>: */}
+       {selectedProblem && showLeetCode ? (
+  <div className="h-[500px] overflow-hidden border-t border-gray-200 dark:border-neutral-800">
+    <ProblemDetail
+      problem={selectedProblem}
+      onClose={() => setSelectedProblem(null)}
+      theme={theme}
+    />
+  </div>
+) : (
+  <div>
+    <pre className={`p-4 text-sm font-mono min-h-[120px] whitespace-pre-wrap ${outputColor}`}>
+      {execStatus === "running"
+        ? "⏳  Executing..."
+        : output || "// Run your code to see output here"}
+    </pre>
+  </div>
+)}
+      
+      </div>
+      </div>
+
+      {/* inputt */}
+      {showLeetCode &&<div>
         <pre className={`p-4 text-sm font-mono min-h-[120px] whitespace-pre-wrap ${outputColor}`}>
           {execStatus === "running"
             ? "⏳  Executing..."
             : output || "// Run your code to see output here"}
         </pre>
-      </div>
-      </div>
-
-      {/* inputt */}
-      <div className={`${cardBg} border ${borderColor} rounded-xl overflow-hidden flex flex-col`}>
+      </div>}
+      {showLeetCode ? <div id="leetcode-section">
+{showLeetCode && (
+  <LeetCodePanel
+    theme={theme}
+    onSolveInCompiler={(code) => {
+      setCode(code);
+    }}
+    onProblemSelect={(problem) => setSelectedProblem(problem)}
+  />
+)}
+      </div>:<div className={`${cardBg} border ${borderColor} rounded-xl overflow-hidden flex flex-col`}>
           <div className={`px-4 py-2 border-b ${borderColor} ${headerBg} text-xs ${textSecondary}`}>
             Standard Input (stdin)
           </div>
@@ -729,8 +801,16 @@ const CompilerPage = () => {
             placeholder="Provide input for your program..."
             className={`flex-1 bg-transparent p-4 text-sm font-mono outline-none resize-none ${textColor} placeholder-gray-700 min-h-[180px]`}
           />
-        </div>
-
+        </div>}
+{/* {selectedProblem && (
+  <div className="p-3 border-t border-gray-200 bg-gray-50 dark:border-neutral-800 dark:bg-neutral-900">
+    <ProblemDetail 
+      problem={selectedProblem} 
+      onClose={() => setSelectedProblem(null)}
+      theme={theme}
+    />
+  </div>
+)} */}
       {/* Web Preview for HTML/CSS/JS and React */}
       {showPreview && webPreview && (
         <div className={`max-w-7xl mx-auto mt-4 ${cardBg} border ${borderColor} rounded-xl overflow-hidden`}>
