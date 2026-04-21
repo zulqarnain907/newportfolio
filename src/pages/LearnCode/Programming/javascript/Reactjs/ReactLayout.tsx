@@ -100,14 +100,7 @@ import { ToggleSideBarButton } from "../../../../../components/ui/TogleSideBarBu
 //   //     "React Lifecycle Questions",
 //   //     "React Routing Questions",
 //   //     "React Forms Questions",
-//   //     "React Error Boundaries",
-//   //     "React Performance Optimization",
-
-//   //     "React Coding Challenges",
-//   //     "React Scenario Based Questions",
-//   //     "React MCQ Questions",
-//   //     "React System Design Questions"
-//   //   ]
+//   // 
 //   // },
 
 //   {
