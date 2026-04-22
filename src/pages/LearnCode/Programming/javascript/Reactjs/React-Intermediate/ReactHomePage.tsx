@@ -1,377 +1,379 @@
-import { useState } from "react";
-import {
-  ChevronRight, ChevronLeft, Home,  ArrowRight,
-  Copy, Check, Zap, Recycle, Users,  Layers, 
-} from "lucide-react";
-
-// ─── CodeBlock Component (reused from example) ────────────────────────────────
-
-function CodeBlock({ code, language = "jsx" }: { code: string; language?: string }) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = () => {
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const highlight = (src: string) =>
-    src
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/(\/\/.*|\/\*[\s\S]*?\*\/)/g, '<span >$1</span>')
-      .replace(/(["'`])(?:(?!\1)[^\\]|\\.)*?\1/g, '<span >$&</span>')
-      .replace(
-        /\b(import|export|default|from|return|const|let|var|function|class|extends|new|if|else|for|while|of|in|async|await|true|false|null|undefined|useState)\b/g,
-        '<span >$1</span>'
-      )
-      .replace(/(&lt;\/?[A-Za-z][A-Za-z0-9.]*)/g, '<span >$1</span>')
-      .replace(/\b([a-zA-Z]+)(?==)/g, '<span >$1</span>');
-
-  return (
-    <div style={{ borderRadius: 12, overflow: "hidden", border: "1.5px solid #e2e8f0", boxShadow: "0 4px 12px rgba(0,0,0,0.05)", marginTop: 16, marginBottom: 16 }}>
-      <div style={{ background: "#1e293b", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px" }}>
-        <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
-          <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#ff5f57", display: "inline-block" }} />
-          <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#febc2e", display: "inline-block" }} />
-          <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#28c840", display: "inline-block" }} />
-          <span style={{ marginLeft: 8, color: "#94a3b8", fontSize: 12, fontFamily: "monospace" }}>{language.toUpperCase()}</span>
-        </div>
-        <button
-          onClick={copy}
-          style={{ background: copied ? "#22c55e22" : "#ffffff18", border: "1px solid #ffffff22", borderRadius: 6, padding: "4px 10px", color: copied ? "#22c55e" : "#94a3b8", cursor: "pointer", fontSize: 12, display: "flex", alignItems: "center", gap: 5 }}
-        >
-          {copied ? <Check size={13} /> : <Copy size={13} />}
-          {copied ? "Copied!" : "Copy"}
-        </button>
-      </div>
-      <div style={{ background: "#0d1117", padding: "20px 24px", overflowX: "auto" }}>
-        <pre style={{ margin: 0, fontFamily: "'Fira Code', monospace", fontSize: 14, lineHeight: 1.7 }}>
-          <code style={{ color: "#d4d4d4" }} dangerouslySetInnerHTML={{ __html: highlight(code) }} />
-        </pre>
-      </div>
-    </div>
-  );
-}
-
-// ─── ReactHomePage Component ──────────────────────────────────────────────────
-
-const ReactHomePage = () => {
-  // Counter example state
-  const [count, setCount] = useState(0);
+import React from 'react';
+import { 
+  Code, 
+  Trophy, 
+  Clock, 
+  Star, 
+  TrendingUp,
+  CheckCircle,
+  PlayCircle,
+  BookOpen,
+  Target,
+  Zap,
+  Sparkles,
+  ArrowRight,
+  Component,
+  Shield,
+  Rocket,
+  Globe,
+  Layers,
   
-  const NAV_BTN: React.CSSProperties = {
-    display: "inline-flex", alignItems: "center", gap: 6,
-    padding: "8px 18px", borderRadius: 8, border: "1.5px solid #e2e8f0",
-    background: "#fff", color: "#334155", fontWeight: 600, fontSize: 14,
-    cursor: "pointer", transition: "all .15s", boxShadow: "0 1px 2px rgba(0,0,0,0.04)",
-  };
+} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
-  const counterExampleCode = `import { useState } from 'react';
-
-function Counter() {
-  const [count, setCount] = useState(0);
-
-  return (
-    <div style={{ textAlign: 'center' }}>
-      <h2>Counter: {count}</h2>
-      <button onClick={() => setCount(count + 1)}>
-        Click Me
-      </button>
-    </div>
-  );
-}`;
-
-  const whyReactCards = [
-    { icon: <Layers size={20} />, title: "Component-Based", desc: "Build encapsulated components that manage their own state" },
-    { icon: <Zap size={20} />, title: "Fast (Virtual DOM)", desc: "Virtual DOM for optimal rendering performance" },
-    { icon: <Recycle size={20} />, title: "Reusable Code", desc: "Write once, use everywhere — components are reusable" },
-    { icon: <Users size={20} />, title: "Large Community", desc: "Millions of developers, thousands of libraries" },
+const ReactHomePage: React.FC = () => {
+  const navigate = useNavigate()
+  const features = [
+    { icon: Component, title: "Components Based", description: "Learn modern component architecture with hooks" },
+    { icon: Zap, title: "React Hooks", description: "useState, useEffect, useContext and more" },
+    { icon: Rocket, title: "Real Projects", description: "Build 10+ real-world applications" },
+    { icon: Globe, title: "Modern React", description: "React 18+ with latest features" },
+    { icon: Layers, title: "State Management", description: "Redux, Context API, Zustand" },
+    { icon: Shield, title: "Best Practices", description: "Industry standard coding patterns" },
   ];
 
-  const whatYouWillLearn = [
-    "Components - The building blocks of React apps",
-    "Props - Passing data between components",
-    "State - Managing dynamic data",
-    "Hooks - useEffect, useContext, useReducer & more",
-    "Routing - Navigate between pages with React Router",
+  const stats = [
+    { value: "50+", label: "Hours of Content", icon: Clock },
+    { value: "100+", label: "Coding Examples", icon: Code },
+    { value: "10+", label: "Real Projects", icon: Trophy },
+    { value: "100%", label: "Job Ready", icon: Target },
+  ];
+
+  const modules = [
+    {
+      title: "React Fundamentals",
+      topics: ["JSX Deep Dive", "Components & Props", "State & Lifecycle", "Handling Events", "Conditional Rendering", "Lists & Keys"],
+      color: "bg-blue-500"
+    },
+    {
+      title: "React Hooks",
+      topics: ["useState", "useEffect", "useContext", "useReducer", "useCallback", "Custom Hooks"],
+      color: "bg-purple-500"
+    },
+    {
+      title: "Advanced Concepts",
+      topics: ["Context API", "Refs & Portals", "Error Boundaries", "Higher Order Components", "Render Props", "React.memo"],
+      color: "bg-green-500"
+    },
+    {
+      title: "State Management",
+      topics: ["Redux Toolkit", "Zustand", "Context API", "React Query", "Recoil", "Jotai"],
+      color: "bg-orange-500"
+    },
+    {
+      title: "Routing & Navigation",
+      topics: ["React Router v6", "Dynamic Routes", "Nested Routes", "Route Protection", "Lazy Loading", "Navigation Guards"],
+      color: "bg-red-500"
+    },
+    {
+      title: "Performance",
+      topics: ["Code Splitting", "Memoization", "useCallback/useMemo", "Virtualization", "DevTools", "Performance Audit"],
+      color: "bg-indigo-500"
+    }
+  ];
+
+  const projects = [
+    {
+      name: "E-Commerce App",
+      description: "Full shopping cart with payment integration",
+      tech: ["React", "Redux", "Stripe"]
+    },
+    {
+      name: "Task Management",
+      description: "Drag & drop dashboard with real-time updates",
+      tech: ["React", "DnD Kit", "WebSocket"]
+    },
+    {
+      name: "Social Media Clone",
+      description: "Posts, likes, comments, and user profiles",
+      tech: ["React", "Context API", "Firebase"]
+    },
+    {
+      name: "Portfolio Builder",
+      description: "Customizable portfolio with templates",
+      tech: ["React", "Tailwind", "Framer Motion"]
+    }
+  ];
+
+  const benefits = [
+    "Learn from absolute zero to React expert",
+    "Build production-ready applications",
+    "Master hooks and functional components",
+    "Understand state management deeply",
+    "Learn testing with Jest & React Testing Library",
+    "Get interview preparation guide",
+    "Lifetime access to all content",
+    "Certificate of completion"
   ];
 
   return (
-    <div style={{ padding: "32px 0 64px", background: "#f8fafc", minHeight: "100vh" }}>
-      <div style={{ maxWidth: 820, margin: "0 auto", padding: "0 28px" }}>
-
-        {/* Breadcrumb */}
-        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "#94a3b8", marginBottom: 24 }}>
-          <Home size={14} />
-          <ChevronRight size={13} />
-          <span style={{ color: "#64748b" }}>React</span>
-          <ChevronRight size={13} />
-          <span style={{ color: "#059669", fontWeight: 600 }}>Home</span>
-        </div>
-
-        {/* Top Navigation Buttons */}
-        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 32 }}>
-          <button style={NAV_BTN}>
-            <ChevronLeft size={15} /> Previous
-          </button>
-          <button style={{ ...NAV_BTN, background: "#059669", color: "#fff", border: "1.5px solid #059669", boxShadow: "0 2px 8px rgba(5,150,105,0.2)" }}>
-            Next <ChevronRight size={15} />
-          </button>
-        </div>
-
-        {/* Hero Section with Gradient */}
-        <div style={{ 
-          background: "linear-gradient(135deg, #d1fae5 0%, #e0f2fe 50%, #f0f9ff 100%)", 
-          border: "1.5px solid #a7f3d0", 
-          borderRadius: 14, 
-          padding: "32px 36px", 
-          marginBottom: 36,
-          boxShadow: "0 4px 12px rgba(0,0,0,0.05)"
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
-            <span style={{ background: "#059669", color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", padding: "4px 12px", borderRadius: 20, textTransform: "uppercase" }}>
-              Tutorial
-            </span>
-          </div>
-          <h1 style={{ fontSize: 38, fontWeight: 800, color: "#0f172a", margin: "0 0 12px", lineHeight: 1.2 }}>
-            React Tutorial
-          </h1>
-          <p style={{ color: "#334155", fontSize: 16, margin: 0, lineHeight: 1.7 }}>
-            React is a <strong>JavaScript library</strong> for building user interfaces. 
-            It lets you create interactive, fast, and scalable web applications using <strong>reusable components</strong>.
-            Perfect for beginners and professionals alike!
-          </p>
-        </div>
-
-        {/* Section: What is React? */}
-        <section style={{ marginBottom: 36 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: "#0f172a", marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 4, height: 24, background: "#059669", borderRadius: 4, display: "inline-block" }} />
-            What is React?
-          </h2>
-          <div style={{ background: "#fff", border: "1.5px solid #e2e8f0", borderRadius: 14, padding: "22px 26px", color: "#475569", fontSize: 15, lineHeight: 1.8, boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
-            <p style={{ margin: "0 0 12px" }}>
-              <strong>React</strong> is a free and open-source front-end JavaScript library for building user interfaces based on components. 
-              It was created by <strong>Jordan Walke</strong>, a software engineer at Meta (Facebook), and is maintained by Meta and a community of individual developers and companies.
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+      {/* Hero Section */}
+      <div className="relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-50 via-blue-50 to-purple-50" />
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          <div className="text-center">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-100 to-blue-100 text-cyan-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
+              <Sparkles className="w-4 h-4" />
+              Most Comprehensive React Course • 100,000+ Students
+            </div>
+            
+            <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-6">
+              Master React.js
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">
+                Build Modern Web Apps
+              </span>
+            </h1>
+            
+            <p className="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+              The most complete React course. Learn hooks, state management, routing, and build
+              real-world applications. From beginner to advanced - become a React expert.
             </p>
-            <p style={{ margin: 0 }}>
-              React allows developers to build large web applications that can change data without reloading the page. 
-              It's fast, scalable, and simple. You can think of React as the "V" (View) in the MVC (Model-View-Controller) architecture.
+            
+            <div className="flex flex-wrap gap-4 justify-center mb-12">
+              <button
+              onClick={()=>navigate("/React/react-introduction")}
+               className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg transition-all transform hover:scale-105">
+                <PlayCircle className="w-5 h-5" />
+                Start Learning Now
+                <ArrowRight className="w-5 h-5" />
+              </button>
+              <button className="inline-flex items-center gap-2 bg-white text-slate-700 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-slate-200 hover:border-cyan-300 transition-all">
+                <BookOpen className="w-5 h-5" />
+                View Curriculum
+              </button>
+            </div>
+            
+            {/* Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+              {stats.map((stat, index) => (
+                <div key={index} className="text-center">
+                  <div className="text-3xl lg:text-4xl font-bold text-cyan-600">{stat.value}</div>
+                  <div className="text-sm text-slate-500 mt-1">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Why React Section */}
+      <div className="bg-white py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-cyan-100 text-cyan-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+              <TrendingUp className="w-4 h-4" />
+              Why React?
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
+              React is the Future of Web Development
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Used by Facebook, Instagram, Netflix, and thousands of companies worldwide.
+              React skills are in high demand and pay premium salaries.
             </p>
           </div>
-        </section>
 
-        {/* Section: Why Learn React? - 4 Cards */}
-        <section style={{ marginBottom: 36 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: "#0f172a", marginBottom: 20, display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 4, height: 24, background: "#059669", borderRadius: 4, display: "inline-block" }} />
-            Why Learn React?
-          </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>
-            {whyReactCards.map((card) => (
-              <div key={card.title} style={{ 
-                background: "#fff", 
-                border: "1.5px solid #e2e8f0", 
-                borderRadius: 14, 
-                padding: "18px 20px", 
-                boxShadow: "0 4px 12px rgba(0,0,0,0.04)",
-                transition: "transform 0.2s, box-shadow 0.2s"
-              }}>
-                <div style={{ color: "#059669", marginBottom: 10 }}>{card.icon}</div>
-                <div style={{ fontWeight: 700, color: "#0f172a", fontSize: 16, marginBottom: 6 }}>{card.title}</div>
-                <div style={{ color: "#64748b", fontSize: 13, lineHeight: 1.6 }}>{card.desc}</div>
+          {/* Features Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {features.map((feature, index) => (
+              <div key={index} className="bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-200 hover:shadow-lg transition-all group">
+                <div className="w-12 h-12 bg-gradient-to-br from-cyan-100 to-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <feature.icon className="w-6 h-6 text-cyan-600" />
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mb-2">{feature.title}</h3>
+                <p className="text-slate-600">{feature.description}</p>
               </div>
             ))}
           </div>
-        </section>
+        </div>
+      </div>
 
-        {/* Section: What You Will Learn - Bullet List */}
-        <section style={{ marginBottom: 36 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: "#0f172a", marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 4, height: 24, background: "#059669", borderRadius: 4, display: "inline-block" }} />
-            What You Will Learn
-          </h2>
-          <div style={{ 
-            background: "#fff", 
-            border: "1.5px solid #e2e8f0", 
-            borderRadius: 14, 
-            padding: "20px 28px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.04)"
-          }}>
-            <ul style={{ margin: 0, paddingLeft: 24, color: "#475569", fontSize: 15, lineHeight: 2.2 }}>
-              {whatYouWillLearn.map((item, idx) => (
-                <li key={idx} style={{ marginBottom: 4 }}>
-                  <strong style={{ color: "#059669" }}>✓</strong> {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Section: Simple Example - useState Counter */}
-        <section style={{ marginBottom: 36 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: "#0f172a", marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 4, height: 24, background: "#059669", borderRadius: 4, display: "inline-block" }} />
-            Simple Example
-          </h2>
-          <p style={{ color: "#64748b", fontSize: 14, marginBottom: 16 }}>
-            Here's a simple counter using React's useState hook:
-          </p>
-          
-          {/* Live Demo */}
-          <div style={{ 
-            background: "#fff", 
-            border: "1.5px solid #e2e8f0", 
-            borderRadius: 14, 
-            padding: "24px",
-            marginBottom: 20,
-            textAlign: "center",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.04)"
-          }}>
-            <h3 style={{ fontSize: 18, marginBottom: 16, color: "#0f172a" }}>Live Demo:</h3>
-            <div style={{ fontSize: 32, fontWeight: 800, color: "#059669", marginBottom: 20 }}>
-              Count: {count}
+      {/* What You'll Learn Section */}
+      <div className="py-16 lg:py-24 bg-gradient-to-br from-slate-50 to-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+              <BookOpen className="w-4 h-4" />
+              Complete Curriculum
             </div>
-            <button
-              onClick={() => setCount(count + 1)}
-              style={{
-                background: "linear-gradient(135deg, #059669, #10b981)",
-                color: "#fff",
-                border: "none",
-                borderRadius: 10,
-                padding: "10px 24px",
-                fontSize: 16,
-                fontWeight: 600,
-                cursor: "pointer",
-                boxShadow: "0 2px 8px rgba(5,150,105,0.3)"
-              }}
-            >
-              Click Me
-            </button>
-            <button
-              onClick={() => setCount(0)}
-              style={{
-                background: "#f1f5f9",
-                color: "#475569",
-                border: "1px solid #e2e8f0",
-                borderRadius: 10,
-                padding: "10px 24px",
-                fontSize: 16,
-                fontWeight: 600,
-                cursor: "pointer",
-                marginLeft: 12
-              }}
-            >
-              Reset
-            </button>
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
+              Everything You Need to Master React
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              From fundamentals to advanced patterns - we cover it all
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {modules.map((module, index) => (
+              <div key={index} className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all">
+                <div className={`${module.color} px-4 py-3`}>
+                  <h3 className="text-white font-semibold">{module.title}</h3>
+                </div>
+                <ul className="p-4 space-y-2">
+                  {module.topics.map((topic, i) => (
+                    <li key={i} className="flex items-center gap-2 text-sm text-slate-700">
+                      <CheckCircle className="w-4 h-4 text-green-500 shrink-0" />
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Projects Section */}
+      <div className="py-16 lg:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
+              <Rocket className="w-4 h-4" />
+              Real-World Projects
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
+              Build Professional Projects
+            </h2>
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+              Apply your learning by building real applications used by millions
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {projects.map((project, index) => (
+              <div key={index} className="bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-200 hover:shadow-lg transition-all">
+                <h3 className="text-xl font-bold text-slate-900 mb-2">{project.name}</h3>
+                <p className="text-slate-600 mb-4">{project.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((tech, i) => (
+                    <span key={i} className="text-xs bg-cyan-100 text-cyan-700 px-2 py-1 rounded-full">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Benefits Section */}
+      <div className="py-16 lg:py-24 bg-gradient-to-r from-cyan-600 to-blue-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+                Why Students Love This Course
+              </h2>
+              <p className="text-cyan-100 mb-6 text-lg">
+                Join thousands of successful developers who started their React journey with us
+              </p>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {benefits.map((benefit, index) => (
+                  <div key={index} className="flex items-center gap-2 text-white">
+                    <CheckCircle className="w-5 h-5 text-green-300 shrink-0" />
+                    <span className="text-sm">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+              <div className="text-center">
+                <div className="text-5xl font-bold text-white mb-2">Complete Package</div>
+                <div className="text-cyan-200 mb-6">Everything you need in one course</div>
+                <div className="space-y-3 text-left text-white">
+                  <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300"/> 50+ Hours of Video Content</div>
+                  <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300"/> 100+ Coding Challenges</div>
+                  <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300"/> 10+ Real Projects</div>
+                  <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300"/> Interview Questions</div>
+                  <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300"/> Resume Building Guide</div>
+                  <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300"/> Lifetime Access</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Testimonial Section */}
+      <div className="py-16 lg:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
+              Trusted by 100,000+ Developers
+            </h2>
+            <p className="text-lg text-slate-600">
+              Here's what our students have to say about their learning experience
+            </p>
           </div>
           
-          <CodeBlock code={counterExampleCode} language="jsx" />
-        </section>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+              </div>
+              <p className="text-slate-600 mb-4">"This course took me from zero to React expert. The projects are amazing and the explanations are crystal clear!"</p>
+              <div className="font-semibold text-slate-900">Sarah Johnson</div>
+              <div className="text-sm text-slate-500">Frontend Developer at Google</div>
+            </div>
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+              </div>
+              <p className="text-slate-600 mb-4">"The best React course I've ever taken. The instructor explains complex concepts in a very simple way."</p>
+              <div className="font-semibold text-slate-900">Michael Chen</div>
+              <div className="text-sm text-slate-500">Software Engineer at Amazon</div>
+            </div>
+            <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+              </div>
+              <p className="text-slate-600 mb-4">"Land my dream job thanks to this course. The portfolio projects really impressed the interviewers."</p>
+              <div className="font-semibold text-slate-900">Priya Patel</div>
+              <div className="text-sm text-slate-500">React Developer at Microsoft</div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-        {/* Section: Next Steps */}
-        <section style={{ marginBottom: 36 }}>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: "#0f172a", marginBottom: 16, display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ width: 4, height: 24, background: "#059669", borderRadius: 4, display: "inline-block" }} />
-            Next Steps
+      {/* CTA Section */}
+      <div className="bg-gradient-to-r from-cyan-600 to-blue-600 py-16 lg:py-20">
+        <div className="max-w-4xl mx-auto text-center px-4">
+          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
+            Ready to Become a React Expert?
           </h2>
-          <div style={{ 
-            background: "linear-gradient(135deg, #eff6ff, #eef2ff)", 
-            border: "1.5px solid #bfdbfe", 
-            borderRadius: 14, 
-            padding: "24px 28px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.04)"
-          }}>
-            <p style={{ color: "#1e40af", fontSize: 15, lineHeight: 1.7, margin: "0 0 16px" }}>
-              🚀 Ready to continue your React journey? Here's what to do next:
-            </p>
-            <ol style={{ margin: 0, paddingLeft: 24, color: "#1e3a8a", fontSize: 14, lineHeight: 2 }}>
-              <li>Set up your development environment (Node.js + npm)</li>
-              <li>Create your first React app using <code style={{ background: "#e0e7ff", padding: "2px 6px", borderRadius: 4 }}>create-react-app</code> or <code style={{ background: "#e0e7ff", padding: "2px 6px", borderRadius: 4 }}>Vite</code></li>
-              <li>Learn about JSX - the syntax extension for React</li>
-              <li>Master the core concepts: Components, Props, State, and Hooks</li>
-              <li>Build real-world projects to practice your skills</li>
-            </ol>
-          </div>
-        </section>
-
-        {/* Bottom Cards */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20, marginBottom: 40 }}>
-          {/* Practice Card */}
-          <div style={{ 
-            background: "linear-gradient(135deg, #0f172a, #1e293b)", 
-            borderRadius: 14, 
-            padding: 24, 
-            boxShadow: "0 8px 24px rgba(15,23,42,0.15)",
-            border: "1px solid #334155"
-          }}>
-            <div style={{ fontSize: 28, marginBottom: 12 }}>💻</div>
-            <h3 style={{ fontWeight: 800, color: "#fff", margin: "0 0 8px", fontSize: 18 }}>Practice React</h3>
-            <p style={{ color: "#94a3b8", fontSize: 13, margin: "0 0 20px", lineHeight: 1.5 }}>
-              Hands-on exercises and coding challenges to reinforce what you learn
-            </p>
-            <button style={{ 
-              background: "#3b82f6", 
-              color: "#fff", 
-              border: "none", 
-              borderRadius: 10, 
-              padding: "10px 20px", 
-              fontWeight: 700, 
-              fontSize: 13, 
-              cursor: "pointer", 
-              display: "flex", 
-              alignItems: "center", 
-              gap: 8,
-              width: "100%",
-              justifyContent: "center"
-            }}>
-              Start Practice <ArrowRight size={14} />
+          <p className="text-xl text-cyan-100 mb-8">
+            Join thousands of developers who have accelerated their careers with React
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <button 
+             onClick={()=>navigate("/React/react-introduction")}
+            className="bg-white text-cyan-600 px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition-all transform hover:scale-105 inline-flex items-center gap-2">
+              <PlayCircle className="w-5 h-5" />
+              Start Learning Now
+            </button>
+            <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all inline-flex items-center gap-2">
+              <BookOpen className="w-5 h-5" />
+              Download Syllabus
             </button>
           </div>
-
-          {/* Interview Prep Card */}
-          <div style={{ 
-            background: "linear-gradient(135deg, #fffbeb, #fef3c7)", 
-            border: "1.5px solid #fde68a", 
-            borderRadius: 14, 
-            padding: 24,
-            boxShadow: "0 8px 24px rgba(245,158,11,0.1)"
-          }}>
-            <div style={{ fontSize: 28, marginBottom: 12 }}>🎯</div>
-            <h3 style={{ fontWeight: 800, color: "#92400e", margin: "0 0 8px", fontSize: 18 }}>Interview Prep</h3>
-            <p style={{ color: "#b45309", fontSize: 13, margin: "0 0 20px", lineHeight: 1.5 }}>
-              Top React interview questions, answers, and coding tips
-            </p>
-            <button style={{ 
-              background: "#d97706", 
-              color: "#fff", 
-              border: "none", 
-              borderRadius: 10, 
-              padding: "10px 20px", 
-              fontWeight: 700, 
-              fontSize: 13, 
-              cursor: "pointer", 
-              display: "flex", 
-              alignItems: "center", 
-              gap: 8,
-              width: "100%",
-              justifyContent: "center"
-            }}>
-              Get Started <ChevronRight size={14} />
-            </button>
-          </div>
+          <p className="text-cyan-200 text-sm mt-6">
+            ✓ Lifetime access ✓ 30-day money-back guarantee ✓ Certificate on completion ✓ Downloadable resources
+          </p>
         </div>
+      </div>
 
-        {/* Bottom Navigation */}
-        <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #e2e8f0", paddingTop: 32 }}>
-          <button style={NAV_BTN}>
-            <ChevronLeft size={15} /> Previous
-          </button>
-          <button style={{ ...NAV_BTN, background: "#059669", color: "#fff", border: "1.5px solid #059669", boxShadow: "0 2px 8px rgba(5,150,105,0.2)" }}>
-            Next <ChevronRight size={15} />
-          </button>
+      {/* Footer */}
+      <div className="bg-slate-900 text-white py-8">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <p className="text-slate-400 text-sm">
+            © 2024 React Mastery Course | Complete React.js Learning Path
+          </p>
         </div>
-
       </div>
     </div>
   );

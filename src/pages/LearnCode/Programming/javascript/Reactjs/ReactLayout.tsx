@@ -117,8 +117,7 @@ const sidebarSections = [
   {
     title: "React Tutorial",
     items: [
-      // Basics First
-      "React HOME",
+
       "React Introduction",
       "React Getting Started",
 
