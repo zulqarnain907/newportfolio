@@ -79,6 +79,8 @@ import JavascriptTutorialsHomePage from "./pages/LearnCode/Programming/javascrip
 import DSAWithJavaHomePage from "./pages/LearnCode/Programming/dsawithjava/DSAHomePage";
 import ReactHomePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHomePage";
 import JavascriptLayout from "./pages/LearnCode/Programming/javascript/jsLAyout";
+import { DSAtRoutes } from "./pages/LearnCode/Programming/dsawithjava/DSARoutes";
+import DSALayout from "./pages/LearnCode/Programming/dsawithjava/DSALayout";
 
 
 
@@ -374,8 +376,12 @@ const App = () => (
 
 {/* Data Structures */}
 <Route path="/DSA-with-java" element={<DSAWithJavaHomePage/>}/>
-<Route path="/DSA-with-java" >
-  {/* <Route index element={<DSAWithJavaIntroPage />} /> */}
+<Route path="/DSA-with-java/dsa-home" element={<DSAWithJavaHomePage/>}/>
+<Route path="/DSA-with-java" element={<DSALayout/>} >
+
+ {DSAtRoutes.map((route, index) => (
+    <Route key={index} path={route.path} element={route.element} />
+  ))}
 </Route>
 
 
