@@ -13,6 +13,7 @@ import {
   Check,
 } from "lucide-react";
 import { Button } from "../../../../../components/ui/button";
+import clsx from "clsx";
 
 const SpaceComplexityPage = () => {
   const [copied, setCopied] = useState<string | null>(null);
@@ -80,7 +81,6 @@ const SpaceComplexityPage = () => {
   const kw    = "text-blue-600";
   const type  = "text-blue-600";
   const fn    = "text-red-500";
-  const str   = "text-green-700";
   const num   = "text-orange-500";
   const cm    = "text-gray-400 italic";
   const plain = "text-gray-900";

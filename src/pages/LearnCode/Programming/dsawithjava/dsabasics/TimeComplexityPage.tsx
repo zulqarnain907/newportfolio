@@ -87,7 +87,6 @@ const TimeComplexityPage = () => {
   const kw = "text-blue-600";       // keyword: public, static, void, int, for, return, if
   const type = "text-blue-600";     // types
   const fn = "text-red-500";        // method / function names
-  const str = "text-green-700";     // string literals
   const num = "text-orange-500";    // numbers
   const cm = "text-gray-400 italic"; // comments
   const plain = "text-gray-900";    // everything else
