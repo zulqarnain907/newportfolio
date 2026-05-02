@@ -33,7 +33,7 @@ export function Footer() {
         </div>
 
         {/* References */}
-        <div>
+        {/* <div>
           <h4 className="font-bold mb-4 text-white">References</h4>
           <ul className="space-y-2">
             <li><Link to="/reference/html" className="hover:underline">HTML Reference</Link></li>
@@ -42,7 +42,7 @@ export function Footer() {
             <li><Link to="/reference/react" className="hover:underline">React API</Link></li>
             <li><Link to="/reference/sql" className="hover:underline">SQL Reference</Link></li>
           </ul>
-        </div>
+        </div> */}
 
         {/* Tools */}
         <div>

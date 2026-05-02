@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, Github,  Linkedin } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { bio } from "../../data/portfolio";
 import { Link } from "react-router-dom";
+import myResume from "../../assets/resume/fullstack-resume.pdf"
 
 
 export function Hero() {
@@ -87,14 +88,19 @@ export function Hero() {
           </div>
 
           {/* Scroll indicator */}
-          <a
+          {/* <a
             href="#about"
             className="inline-flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors animate-fade-in"
             style={{ animationDelay: "0.5s" }}
           >
             <span className="text-sm font-mono">About Me</span>
             <ArrowDown className="w-5 h-5 animate-bounce" />
-          </a>
+          </a> */}
+              <a href={myResume} download className="inline-flex flex-col items-center gap-2 text-muted-foreground">
+  <span className="text-sm font-mono">Hire Me</span>
+  <ArrowDown className="w-5 h-5 animate-bounce" />
+</a>
+  
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ const Login = () => {
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
   loginAPICall(email, password).then((response) => {
-    console.log("response", response);
+   
     
       if (response.success) {
        localStorage.setItem("userData",JSON.stringify(response))

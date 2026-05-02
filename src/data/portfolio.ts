@@ -187,7 +187,7 @@ export const skillsForSidebar = [{name:"React", Topics: ["Introduction", "Compon
 
 
 export const componentsOfTopicForspecificSkill ={
-  Topic:"React", components: [{topic: "introduction", componentName: "ReactIntroduction"},
+Topic:"React", components: [{topic: "introduction", componentName: "ReactIntroduction"},
 {topic: "components", componentName: "ReactComponents"},
 {topic: "props & state", componentName: "ReactPropsState"},
 {topic: "hooks", componentName: "ReactHooks"},

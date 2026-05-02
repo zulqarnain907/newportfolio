@@ -55,7 +55,7 @@ const skills = [
   //  "Android-(Java)","Android-(Kotlin)", 
    "iOS-(Swift)",
   "Git", "GitHub", "Docker", "Kubernetes", "AWS",  "Google-Cloud",
-  "CI/CD", "Linux", "Nginx", "DSA", "Operating-Systems", "Network-Security", "DBMS",
+  "CI/CD", "Linux", "Nginx",  "Operating-Systems", "Network-Security", "DBMS",
 ];
 // const skills = [
 //   "HTML",
@@ -173,7 +173,7 @@ const skills = [
 // ];
 
 const navLinks = [
-  { href: "/startToLearn",                          label: "Coding Tutorials" },
+  // { href: "/startToLearn",                          label: "Coding Tutorials" },
   { href: "/all-compilers",                         label: "Compilers" },
   { href: "/interview-preparation",                 label: "Interview Preparation" },
   { href: "/projects",                              label: "Make Projects" },
@@ -424,7 +424,7 @@ export function Navbar() {
           className="flex items-center gap-3 text-sm cursor-pointer font-bold font-mono">
             <img src={dp} alt="Profile" className="size-10 rounded-full" />
             <Terminal className="w-6 h-6 text-green-400" />
-            <span  className="gradient-text">zulqarnain</span>
+            <span  className="gradient-text">Deep Logicz</span>
             <span className="text-green-400 animate-pulse">_</span>
           </div>
 

@@ -77,22 +77,6 @@ setName("")
 setPassword("")
 setIsLoading(false);
 
-    // if (error) {
-    //   // Map server field errors back to the form if provided
-    //   if (error.errors) {
-    //     const mapped: FormErrors = {};
-    //     if (error.errors.name) mapped.name = error.errors.name[0];
-    //     if (error.errors.email) mapped.email = error.errors.email[0];
-    //     if (error.errors.password) mapped.password = error.errors.password[0];
-    //     setFieldErrors(mapped);
-    //   } else {
-    //     setServerError(error.message);
-    //   }
-    //   return;
-    // }
-
-    // ✅ Success — store tokens and redirect
-    // Replace with your auth store: e.g. dispatch(setCredentials(data))
 
     navigate("/profile");
   };
