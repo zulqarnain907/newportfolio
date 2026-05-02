@@ -23,8 +23,10 @@ import {
   ChevronRight,
   Layers
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const DSAWithJavaHomePage: React.FC = () => {
+  const navigate = useNavigate()
   const features = [
     { icon: BookOpen, title: "200+ Topics", description: "Comprehensive coverage from basics to advanced" },
     { icon: Code, title: "300+ Examples", description: "Real Java code examples with explanations" },
@@ -89,7 +91,9 @@ const DSAWithJavaHomePage: React.FC = () => {
             </p>
             
             <div className="flex flex-wrap gap-4 justify-center mb-12">
-              <button className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg transition-all transform hover:scale-105">
+              <button
+              onClick={()=>navigate("/DSA-with-java/Introduction-to-DSA")}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg transition-all transform hover:scale-105">
                 <PlayCircle className="w-5 h-5" />
                 Start Learning Now
                 <ArrowRight className="w-5 h-5" />
@@ -287,7 +291,9 @@ const DSAWithJavaHomePage: React.FC = () => {
             Join thousands of students who have successfully cracked interviews at top tech companies
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <button className="bg-white text-purple-600 px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition-all transform hover:scale-105 inline-flex items-center gap-2">
+            <button 
+            onClick={()=>navigate("/DSA-with-java/Introduction-to-DSA")}
+            className="bg-white text-purple-600 px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition-all transform hover:scale-105 inline-flex items-center gap-2">
               <PlayCircle className="w-5 h-5" />
               Start Learning Now - Free
             </button>

@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { Button } from "../../../../components/ui/button";
+import { Button } from "../../../../../components/ui/button";
 import {
   ChevronRight,
   ChevronLeft,
-  Menu,
   Home,
   Book,
   Play,
@@ -12,269 +11,12 @@ import {
   ExternalLink,
   Copy,
   Check,
-  X,
-  Binary,
 } from "lucide-react";
-import Sidebar, { type SidebarSection } from "../../../../components/section/SideBarSection";
+
 
 // ─── Accent colour ────────────────────────────────────────────────────────────
 const ACCENT = "#E76F00"; // Java orange
-// const ACCENT_BLUE = "#5382A1"; // Java blue
 
-// ─── Sidebar Sections ─────────────────────────────────────────────────────────
-const sidebarSections: SidebarSection[] = [
-  {
-    title: "DSA Basics",
-    items: [
-      "DSA HOME",
-      "Introduction to DSA",
-      "Why Learn DSA?",
-      "Types of Data Structures",
-      "Algorithms Basics",
-      "Complexity Analysis",
-      "Time Complexity",
-      "Space Complexity",
-      "Big O, Omega, Theta",
-      "Best, Worst, Average Case",
-      "Amortized Analysis",
-    ],
-  },
-
-  {
-    title: "Arrays",
-    items: [
-      "Arrays Introduction",
-      "Memory Representation",
-      "Array Operations",
-      "Prefix Sum",
-      "Kadane’s Algorithm",
-      "Sliding Window",
-      "Two Pointer Technique",
-      "2D Arrays",
-      "Matrix Problems",
-      "Array Rotation",
-      "Searching in Array",
-      "Sorting in Arrays",
-      "Advanced Array Problems",
-    ],
-  },
-
-  {
-    title: "Strings",
-    items: [
-      "String Basics",
-      "String Operations",
-      "Palindrome Problems",
-      "Anagram Problems",
-      "Pattern Matching",
-      "Rabin-Karp Algorithm",
-      "KMP Algorithm",
-      "Z Algorithm",
-      "String Hashing",
-    ],
-  },
-
-  {
-    title: "Searching & Sorting",
-    items: [
-      "Linear Search",
-      "Binary Search",
-      "Binary Search on Answer",
-      "Ternary Search",
-      "Bubble Sort",
-      "Selection Sort",
-      "Insertion Sort",
-      "Merge Sort",
-      "Quick Sort",
-      "Heap Sort",
-      "Counting Sort",
-      "Radix Sort",
-      "Bucket Sort",
-      "Sorting Stability",
-    ],
-  },
-
-  {
-    title: "Recursion & Backtracking",
-    items: [
-      "Recursion Basics",
-      "Recursive Tree",
-      "Tail Recursion",
-      "Backtracking Basics",
-      "Subsets",
-      "Permutations",
-      "N-Queens Problem",
-      "Sudoku Solver",
-      "Maze Problems",
-    ],
-  },
-
-  {
-    title: "Linked Lists",
-    items: [
-      "Singly Linked List",
-      "Doubly Linked List",
-      "Circular Linked List",
-      "Insertion & Deletion",
-      "Reverse Linked List",
-      "Detect Cycle",
-      "Floyd’s Cycle Algorithm",
-      "Merge Two Lists",
-      "LRU Cache",
-    ],
-  },
-
-  {
-    title: "Stacks",
-    items: [
-      "Stack Basics",
-      "Implementation (Array & LL)",
-      "Balanced Parentheses",
-      "Next Greater Element",
-      "Min Stack",
-      "Infix, Prefix, Postfix",
-      "Expression Evaluation",
-      "Monotonic Stack",
-    ],
-  },
-
-  {
-    title: "Queues",
-    items: [
-      "Queue Basics",
-      "Circular Queue",
-      "Deque",
-      "Priority Queue",
-      "Queue using Stack",
-      "Sliding Window Maximum",
-    ],
-  },
-
-  {
-    title: "Hashing",
-    items: [
-      "Hash Table Basics",
-      "Hash Functions",
-      "Collision Handling",
-      "Chaining",
-      "Open Addressing",
-      "HashMap vs HashSet",
-      "Frequency Count Problems",
-    ],
-  },
-
-  {
-    title: "Trees",
-    items: [
-      "Tree Basics",
-      "Binary Tree",
-      "Tree Traversals (DFS)",
-      "Level Order Traversal (BFS)",
-      "Binary Search Tree",
-      "BST Operations",
-      "AVL Tree",
-      "Segment Tree",
-      "Fenwick Tree (BIT)",
-      "Trie",
-      "Lowest Common Ancestor",
-    ],
-  },
-
-  {
-    title: "Heaps",
-    items: [
-      "Heap Basics",
-      "Min Heap",
-      "Max Heap",
-      "Heap Operations",
-      "Priority Queue",
-      "Heap Sort",
-      "Top K Elements",
-    ],
-  },
-
-  {
-    title: "Graphs",
-    items: [
-      "Graph Basics",
-      "Graph Representation",
-      "BFS",
-      "DFS",
-      "Connected Components",
-      "Cycle Detection",
-      "Topological Sort",
-      "Shortest Path (Dijkstra)",
-      "Bellman-Ford",
-      "Floyd Warshall",
-      "Minimum Spanning Tree",
-      "Kruskal Algorithm",
-      "Prim Algorithm",
-      "Union Find (DSU)",
-    ],
-  },
-
-  {
-    title: "Dynamic Programming",
-    items: [
-      "DP Introduction",
-      "Memoization",
-      "Tabulation",
-      "1D DP",
-      "2D DP",
-      "Knapsack Problem",
-      "Longest Common Subsequence",
-      "Longest Increasing Subsequence",
-      "Matrix Chain Multiplication",
-      "DP on Trees",
-      "DP on Graphs",
-    ],
-  },
-
-  {
-    title: "Greedy Algorithms",
-    items: [
-      "Greedy Basics",
-      "Activity Selection",
-      "Fractional Knapsack",
-      "Huffman Coding",
-      "Interval Problems",
-    ],
-  },
-
-  {
-    title: "Bit Manipulation",
-    items: [
-      "Bit Basics",
-      "Bitwise Operators",
-      "Set, Clear, Toggle Bits",
-      "Power of Two",
-      "XOR Tricks",
-      "Subset Generation",
-    ],
-  },
-
-  {
-    title: "Advanced Topics",
-    items: [
-      "Divide & Conquer",
-      "Randomized Algorithms",
-      "String Algorithms Advanced",
-      "Game Theory Basics",
-      "Advanced Graphs",
-    ],
-  },
-
-  {
-    title: "Interview Preparation",
-    items: [
-      "Patterns in DSA",
-      "Top Interview Questions",
-      "Company-wise Questions",
-      "Mock Interviews",
-      "Time Management",
-    ],
-  },
-];
 
 // ─── Code Snippets ────────────────────────────────────────────────────────────
 
@@ -1007,7 +749,6 @@ function ExplainTable({
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 const DSAWithJavaIntroPage = () => {
-  const [activeItem, setActiveItem] = useState("DSA Introduction");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -1031,28 +772,6 @@ const DSAWithJavaIntroPage = () => {
           />
         )}
 
-        {/* ── Sidebar ───────────────────────────────────────────────────────── */}
-        <Sidebar
-          sections={sidebarSections}
-          loading={false}
-          isOpen={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
-          activeItem={activeItem}
-          onItemClick={(item) => setActiveItem(item)}
-          title="DSA with Java"
-          icon={<Binary className="w-5 h-5" style={{ color: ACCENT }} />}
-          accentBgClass="bg-[#E76F00]"
-        />
-
-        {/* Mobile FAB */}
-        <button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed top-14 lg:hidden z-50 p-3 text-white rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95"
-          style={{ backgroundColor: ACCENT }}
-          aria-label="Toggle sidebar"
-        >
-          {sidebarOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-        </button>
 
         {/* ── Main Content ──────────────────────────────────────────────────── */}
         <main className="flex-1 w-full lg:w-auto lg:ml-0 bg-white min-h-[calc(100vh-4rem)]">
