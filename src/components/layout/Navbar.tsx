@@ -47,7 +47,7 @@ const getUserFromStorage = (): NavUser | null => {
 
 // ─── Skills ticker ─────────────────────────────────────────────────────────────
 const skills = [
-  "HTML", "CSS", "JavaScript","React","DSA-with-java","C", "C++","Go-Lang",  "C-sharp", "Kotlin", "Rust", "TypeScript","Ethical-Hacking","Cyber-Security","Data-Science", "Next.js", "Vue.js", "Angular",
+  "HTML", "CSS", "JavaScript","React","DSA-with-java","C", "C++","Go-Lang","Numpy","Pandas",  "C-sharp", "Kotlin", "Rust", "TypeScript","Ethical-Hacking","Cyber-Security","Data-Science", "Next.js", "Vue.js", "Angular",
   "TailwindCSS",  "Node.js",  "NestJS", "Java", "LoopBack",
   "SpringBoot", "Python", "Django", "Flask", "PHP", "Laravel", "Ruby",
   "SQL", "PostgreSQL", "MongoDB", "Redis", "Firebase", 
@@ -173,7 +173,7 @@ const skills = [
 // ];
 
 const navLinks = [
-  // { href: "/startToLearn",                          label: "Coding Tutorials" },
+  { href: "/startToLearn",                          label: "Coding Tutorials" },
   { href: "/all-compilers",                         label: "Compilers" },
   { href: "/interview-preparation",                 label: "Interview Preparation" },
   { href: "/projects",                              label: "Make Projects" },

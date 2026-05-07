@@ -1,48 +1,50 @@
 import { Navbar } from "../components/layout/Navbar";
-// import CollegeProjectMade from "../pages/CollegeProjectMade"
-// import { Code, Heart, Lightbulb, Users } from "lucide-react";
-// import { bio, skills} from "../data/portfolio";
-import SelectSkills from "../pages/LearnCode/SelecttoLearn"
+import { About } from "../components/section/About";
+import { Hero } from "../components/section/Hero";
+import CollegeProjectMade from "../pages/CollegeProjectMade"
+import { Code, Heart, Lightbulb, Users } from "lucide-react";
+import { bio, skills} from "../data/portfolio";
+
 
 const Index = () => {
-  // const categories = [
-  //   { key: "frontend", label: "Frontend", color: "primary" },
-  //   { key: "backend", label: "Backend", color: "accent" },
-  //   { key: "database", label: "Database", color: "primary" },
-  //   { key: "devops", label: "DevOps", color: "accent" },
-  //   { key: "language", label: "Languages", color: "primary" },
-  // ];
+  const categories = [
+    { key: "frontend", label: "Frontend", color: "primary" },
+    { key: "backend", label: "Backend", color: "accent" },
+    { key: "database", label: "Database", color: "primary" },
+    { key: "devops", label: "DevOps", color: "accent" },
+    { key: "language", label: "Languages", color: "primary" },
+  ];
   
   
-  // const highlights = [
-  //   {
-  //     icon: Code,
-  //     title: "Clean Code",
-  //     description: "Writing maintainable, scalable, and well-documented code that teams can build upon.",
-  //   },
-  //   {
-  //     icon: Users,
-  //     title: "Team Player",
-  //     description: "Collaborating effectively with cross-functional teams to deliver exceptional products.",
-  //   },
-  //   {
-  //     icon: Lightbulb,
-  //     title: "Problem Solver",
-  //     description: "Tackling complex challenges with creative solutions and systematic thinking.",
-  //   },
-  //   {
-  //     icon: Heart,
-  //     title: "Passionate Educator",
-  //     description: "Dedicated to sharing knowledge and mentoring the next generation of developers.",
-  //   },
-  // ];
+  const highlights = [
+    {
+      icon: Code,
+      title: "Clean Code",
+      description: "Writing maintainable, scalable, and well-documented code that teams can build upon.",
+    },
+    {
+      icon: Users,
+      title: "Team Player",
+      description: "Collaborating effectively with cross-functional teams to deliver exceptional products.",
+    },
+    {
+      icon: Lightbulb,
+      title: "Problem Solver",
+      description: "Tackling complex challenges with creative solutions and systematic thinking.",
+    },
+    {
+      icon: Heart,
+      title: "Passionate Educator",
+      description: "Dedicated to sharing knowledge and mentoring the next generation of developers.",
+    },
+  ];
   return (
     <div className="min-h-screen bg-background dark">
       <Navbar />
       <main>
-        {/* <Hero /> */}
-        {/* <About /> */}
-        {/* <div className=" max-w-7xl mx-auto mb-16">
+        <Hero/>
+        <About />
+         <div className=" max-w-7xl mx-auto mb-16">
   <div className="  grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {highlights.map((item, index) => (
               <div
@@ -57,11 +59,6 @@ const Index = () => {
           </div>
      
 
-
-
-
-{/* get in touch  
-
     <div className="text-center  glass-card p-2 rounded-xl max-w-2xl mx-auto">
             <h2 className="text-2xl font-bold mb-">Get in Touch</h2>
             <div className="space-y-2 text-muted-foreground">
@@ -75,9 +72,9 @@ const Index = () => {
 
  <main className=" py-8">
               <div className="container mx-auto px-4">
-                {/* Header 
+               {/* Header  */}
                 <div className="text-center mb-16">
-                  {/* <p className="text-primary font-mono text-sm mb-2">// my expertise</p> 
+                <p className="text-primary font-mono text-sm mb-2">// my expertise</p> 
                   <h1 className="text-4xl md:text-5xl font-bold mb-4">
                  My   Technical <span className="gradient-text">Skills</span>
                   </h1>
@@ -86,9 +83,9 @@ const Index = () => {
                   </p>
                 </div>
     
-                {/* Skills by Category
+            {/* Skills by Category */}
                 <div className="space-y-12">
-                  {categories.map((category) => {
+                  {categories?.map((category) => {
                     const categorySkills = skills.filter((s) => s.category === category.key);
                     if (categorySkills.length === 0) return null;
       
@@ -136,15 +133,15 @@ const Index = () => {
                 </div>
               </div>
             </main>
-        </div> */}
+        </div>
         
-        {/* <FeaturedProjects /> */}
-       <SelectSkills/>
+        {/* <FeaturedProjects/> */}
+
      
       </main>
      
-      {/* <Footer /> */}
-      {/* <CollegeProjectMade/> */}
+      {/* <Footer/> */}
+      <CollegeProjectMade/>
     </div>
   );
 };

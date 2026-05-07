@@ -1,10 +1,12 @@
 
 import React from 'react';
+import EthicalHackingComingSoonBanner from './ComingSoon';
 
 const EthicalHackingPage: React.FC = () => {
   return (
     <>
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white">
+        <EthicalHackingComingSoonBanner/>
         {/* Hero Section */}
         <section className="relative overflow-hidden">
           {/* Matrix-like background effect */}

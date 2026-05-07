@@ -81,6 +81,8 @@ import ReactHomePage from "./pages/LearnCode/Programming/javascript/Reactjs/Reac
 import JavascriptLayout from "./pages/LearnCode/Programming/javascript/jsLAyout";
 import { DSAtRoutes } from "./pages/LearnCode/Programming/dsawithjava/DSARoutes";
 import DSALayout from "./pages/LearnCode/Programming/dsawithjava/DSALayout";
+import NumpyHomePage from "./pages/LearnCode/Programming/numpy/NumpyHomePage";
+import PandasHomePage from "./pages/LearnCode/Programming/pandas/PandasHomePage";
 
 
 
@@ -104,7 +106,10 @@ const App = () => (
        {/* Projects */}
 <Route path="/projects" element={<ProjectsPage />} />
 
-
+{/* numpy  */}
+<Route path="/numpy" element={<NumpyHomePage/>}/>
+{/* pandas */}
+<Route path="/pandas" element={<PandasHomePage/>}/>
         {/* Tools */}
         <Route path="/all-compilers" element={<AllCompilers />} />
         <Route path="/interview-preparation" element={<InterviewPreparation />} />

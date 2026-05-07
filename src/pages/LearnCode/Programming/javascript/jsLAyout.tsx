@@ -6,154 +6,333 @@ import { ToggleSideBarButton } from "../../../../components/ui/TogleSideBarButto
 
 
 
- const sidebarSections = [
+//  const sidebarSections = [
+//   {
+//     title: "JavaScript Basics",
+//     items: [
+//       "JS HOME",
+//       "JS Introduction",
+//       "Why Learn JavaScript?",
+//       "JS Setup",
+//       "JS Output",
+//       "JS Statements",
+//       "JS Syntax",
+//       "JS Comments",
+//       "JS Variables",
+//       "JS Let",
+//       "JS Const",
+//       "JS Data Types",
+//       "JS Operators",
+//       "JS Typeof"
+//     ]
+//   },
+
+//   {
+//     title: "JavaScript Core Concepts",
+//     items: [
+//       "JS Strings",
+//       "JS String Methods",
+//       "JS Template Literals",
+//       "JS Numbers",
+//       "JS BigInt",
+//       "JS Booleans",
+//       "JS Math",
+//       "JS Random",
+//       "JS Dates",
+//       "JS If Else",
+//       "JS Switch",
+//       "JS Loops",
+//       "JS Break & Continue"
+//     ]
+//   },
+
+//   {
+//     title: "Functions in JavaScript",
+//     items: [
+//       "Function Basics",
+//       "Function Parameters",
+//       "Return Statement",
+//       "Arrow Functions",
+//       "Callback Functions",
+//       "Function Call",
+//       "Apply",
+//       "Bind",
+//       "Closures"
+//     ]
+//   },
+
+//   {
+//     title: "Arrays & Objects",
+//     items: [
+//       "JS Arrays",
+//       "Array Methods",
+//       "Array Iteration",
+//       "Array Sort",
+//       "Objects",
+//       "Object Methods",
+//       "Destructuring",
+//       "Spread Operator",
+//       "Rest Parameters"
+//     ]
+//   },
+
+//   {
+//     title: "DOM Manipulation",
+//     items: [
+//       "DOM Introduction",
+//       "Selecting Elements",
+//       "Changing HTML",
+//       "Changing CSS",
+//       "Events",
+//       "Event Listener",
+//       "Forms",
+//       "DOM Navigation",
+//       "Create Elements",
+//       "Remove Elements",
+//       "Animations"
+//     ]
+//   },
+
+//   {
+//     title: "Asynchronous JavaScript",
+//     items: [
+//       "Synchronous vs Async",
+//       "Callbacks",
+//       "Promises",
+//       "Async/Await",
+//       "setTimeout",
+//       "setInterval",
+//       "Event Loop"
+//     ]
+//   },
+
+//   {
+//     title: "Web APIs",
+//     items: [
+//       "Fetch API",
+//       "Local Storage",
+//       "Session Storage",
+//       "History API",
+//       "Geolocation API",
+//       "Web Workers",
+//       "Cookies"
+//     ]
+//   },
+
+//   {
+//     title: "OOP in JavaScript",
+//     items: [
+//       "Classes",
+//       "Constructor",
+//       "Methods",
+//       "Inheritance",
+//       "Static Methods",
+//       "Prototype"
+//     ]
+//   },
+
+//   {
+//     title: "JavaScript Projects",
+//     items: [
+//       "Counter App",
+//       "Calculator",
+//       "Todo App",
+//       "Weather App",
+//       "Quiz App",
+//       "Digital Clock",
+//       "Notes App"
+//     ]
+//   },
+
+//   {
+//     title: "JavaScript Interview Preparation",
+//     items: [
+//       "JS Interview Questions",
+//       "Hoisting",
+//       "Closures Questions",
+//       "this Keyword",
+//       "Event Loop Questions",
+//       "Promises Questions",
+//       "DOM Questions",
+//       "Coding Challenges"
+//     ]
+//   }
+// ];
+
+
+const sidebarSections = [
   {
-    title: "JavaScript Basics",
+    title: "1. JavaScript Introduction",
     items: [
-      "JS HOME",
-      "JS Introduction",
-      "Why Learn JavaScript?",
-      "JS Setup",
-      "JS Output",
-      "JS Statements",
-      "JS Syntax",
-      "JS Comments",
-      "JS Variables",
-      "JS Let",
-      "JS Const",
-      "JS Data Types",
-      "JS Operators",
-      "JS Typeof"
+      "What is JavaScript?",
+      "How JS Works (Browser + Engine)",
+      "JS Setup & Environment",
+      "First Program",
+      "Console & Output"
     ]
   },
 
   {
-    title: "JavaScript Core Concepts",
+    title: "2. JavaScript Fundamentals",
     items: [
-      "JS Strings",
-      "JS String Methods",
-      "JS Template Literals",
-      "JS Numbers",
-      "JS BigInt",
-      "JS Booleans",
-      "JS Math",
-      "JS Random",
-      "JS Dates",
-      "JS If Else",
-      "JS Switch",
-      "JS Loops",
-      "JS Break & Continue"
+      "Variables (var, let, const)",
+      "Data Types",
+      "Type Conversion",
+      "Operators",
+      "Expressions & Statements",
+      "Comments"
     ]
   },
 
   {
-    title: "Functions in JavaScript",
+    title: "3. Control Flow",
+    items: [
+      "If Else",
+      "Switch",
+      "Truthy & Falsy Values",
+      "Loops (for, while, do-while)",
+      "Break & Continue"
+    ]
+  },
+
+  {
+    title: "4. Functions",
     items: [
       "Function Basics",
-      "Function Parameters",
-      "Return Statement",
+      "Parameters & Arguments",
+      "Return Values",
+      "Function Expressions",
       "Arrow Functions",
-      "Callback Functions",
-      "Function Call",
-      "Apply",
-      "Bind",
+      "Default Parameters",
+      "Rest Parameters",
+      "Spread Operator"
+    ]
+  },
+
+  {
+    title: "5. Execution & Scope (VERY IMPORTANT)",
+    items: [
+      "Execution Context",
+      "Call Stack",
+      "Hoisting",
+      "Scope (Global, Function, Block)",
       "Closures"
     ]
   },
 
   {
-    title: "Arrays & Objects",
+    title: "6. Objects & Arrays",
     items: [
-      "JS Arrays",
-      "Array Methods",
-      "Array Iteration",
-      "Array Sort",
-      "Objects",
+      "Objects Basics",
       "Object Methods",
+      "This Keyword",
+      "Arrays Basics",
+      "Array Methods (map, filter, reduce)",
       "Destructuring",
-      "Spread Operator",
-      "Rest Parameters"
+      "Optional Chaining"
     ]
   },
 
   {
-    title: "DOM Manipulation",
+    title: "7. Advanced JavaScript Concepts",
+    items: [
+      "Shallow vs Deep Copy",
+      "Pass by Value vs Reference",
+      "Debounce & Throttle",
+      "Memoization",
+      "Currying"
+    ]
+  },
+
+  {
+    title: "8. DOM Manipulation",
     items: [
       "DOM Introduction",
       "Selecting Elements",
-      "Changing HTML",
-      "Changing CSS",
+      "Changing Content",
+      "Styles & Classes",
       "Events",
-      "Event Listener",
-      "Forms",
-      "DOM Navigation",
-      "Create Elements",
-      "Remove Elements",
-      "Animations"
+      "Event Delegation",
+      "Forms Handling"
     ]
   },
 
   {
-    title: "Asynchronous JavaScript",
+    title: "9. Asynchronous JavaScript",
     items: [
-      "Synchronous vs Async",
+      "Synchronous vs Asynchronous",
       "Callbacks",
       "Promises",
       "Async/Await",
-      "setTimeout",
-      "setInterval",
-      "Event Loop"
+      "Error Handling (try/catch)",
+      "Event Loop (Deep Dive)"
     ]
   },
 
   {
-    title: "Web APIs",
+    title: "10. Web APIs",
     items: [
       "Fetch API",
+      "JSON Handling",
       "Local Storage",
       "Session Storage",
-      "History API",
-      "Geolocation API",
-      "Web Workers",
-      "Cookies"
+      "Cookies",
+      "Geolocation API"
     ]
   },
 
   {
-    title: "OOP in JavaScript",
+    title: "11. OOP in JavaScript",
     items: [
+      "Objects vs Classes",
+      "Constructor Functions",
       "Classes",
-      "Constructor",
-      "Methods",
       "Inheritance",
-      "Static Methods",
-      "Prototype"
+      "Prototype",
+      "Encapsulation"
     ]
   },
 
   {
-    title: "JavaScript Projects",
+    title: "12. Modules & Tooling",
+    items: [
+      "ES Modules (import/export)",
+      "Strict Mode",
+      "Bundlers (Intro)",
+      "NPM Basics"
+    ]
+  },
+
+  {
+    title: "13. Error Handling & Debugging",
+    items: [
+      "try/catch",
+      "Throw Errors",
+      "Debugging in Browser",
+      "Common JS Errors"
+    ]
+  },
+
+  {
+    title: "14. Projects",
     items: [
       "Counter App",
-      "Calculator",
       "Todo App",
-      "Weather App",
+      "Calculator",
+      "Weather App (API)",
       "Quiz App",
-      "Digital Clock",
       "Notes App"
     ]
   },
 
   {
-    title: "JavaScript Interview Preparation",
+    title: "15. Interview Preparation",
     items: [
-      "JS Interview Questions",
-      "Hoisting",
+      "Top Interview Questions",
+      "Hoisting Deep Dive",
       "Closures Questions",
-      "this Keyword",
+      "this Keyword Scenarios",
       "Event Loop Questions",
-      "Promises Questions",
-      "DOM Questions",
       "Coding Challenges"
     ]
   }

@@ -1,11 +1,13 @@
 // TailwindTutorialPage.tsx
 import React, { useState } from 'react';
+import TailwindComingSoonBanner from './TailwindComingSoon';
 
 const TailwindTutorialPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState('installation');
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+      <TailwindComingSoonBanner/>
       {/* Hero Section */}
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 opacity-10"></div>

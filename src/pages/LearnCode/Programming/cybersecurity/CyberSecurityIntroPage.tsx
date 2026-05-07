@@ -1,8 +1,10 @@
 import React from 'react';
+import EthicalHackingComingSoonBanner from '../ethicalhacking/ComingSoon';
 
 const CyberSecurityTutorialPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
+     <EthicalHackingComingSoonBanner/>
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         {/* Animated background elements */}
@@ -28,11 +30,11 @@ const CyberSecurityTutorialPage: React.FC = () => {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button className="px-8 py-3 bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg font-semibold hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300 transform hover:scale-105">
-                Start Learning Now
+              coming soon
               </button>
-              <button className="px-8 py-3 border border-gray-600 rounded-lg font-semibold hover:border-purple-500 hover:text-purple-400 transition-all duration-300">
+              {/* <button className="px-8 py-3 border border-gray-600 rounded-lg font-semibold hover:border-purple-500 hover:text-purple-400 transition-all duration-300">
                 Watch Demo
-              </button>
+              </button> */}
             </div>
           </div>
         </div>
