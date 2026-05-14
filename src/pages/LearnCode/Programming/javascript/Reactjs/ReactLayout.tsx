@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import {  useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import { Code } from "lucide-react";
-import Sidebar from "../../../../../components/section/SideBarSection";
 import { ToggleSideBarButton } from "../../../../../components/ui/TogleSideBarButton";
+import ReactSidebar from "./ReactSidebar";
 
 
 // const sidebarSections = [
@@ -110,14 +110,15 @@ import { ToggleSideBarButton } from "../../../../../components/ui/TogleSideBarBu
 // ];
 const sidebarSections = [
   {
-    title: "React Tutorial",
+    title: "React Basics",
     items: [
 
       "React Introduction",
+      "React ES6",
       "React Getting Started",
 
       // Core JS needed for React
-      "React ES6",
+      
 
       // Rendering + Syntax
       "React Render HTML",
@@ -217,10 +218,10 @@ const ReactLayout = () => {
   const [activeItem, setActiveItem] = useState(localStorage.getItem("activeItem") || "React Introduction");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   localStorage.setItem("activeItem", activeItem);
-useEffect(() => {
- const saved = localStorage.getItem("activeItem");
+useEffect(()=>{
+   const saved = localStorage.getItem("activeItem");
  if(saved) setActiveItem(saved);
-}, []);
+},[])
   return (
     <div
       style={{
@@ -233,7 +234,7 @@ useEffect(() => {
       <div className="flex flex-col lg:flex-row relative">
 
         {/* Sidebar */}
-        <Sidebar
+        <ReactSidebar
           sections={sidebarSections}
           loading={false}
           isOpen={sidebarOpen}
@@ -257,7 +258,7 @@ useEffect(() => {
         <ToggleSideBarButton
           sidebarOpen={sidebarOpen}
           setSidebarOpen={setSidebarOpen}
-          bg="bg-[#04AA6D]"
+          bg="bg-[#20232A]"
         />
 
         {/* Page content injected here by React Router */}

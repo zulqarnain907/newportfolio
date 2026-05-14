@@ -18,6 +18,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import { Footer } from "../../components/layout/Footer";
+import InterviewPrepComingSoonBanner from "./ComingSoon";
 
 const InterviewTopicsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -175,7 +176,7 @@ const InterviewTopicsPage = () => {
   return (
     <div className="min-h-screen bg-[#f1f1f1]">
 
-
+<InterviewPrepComingSoonBanner/>
       {/* Hero Section */}
       <section className="pt-24 pb-12 px-4 bg-gradient-to-br from-[#04AA6D]/10 to-white">
         <div className="container mx-auto max-w-7xl">

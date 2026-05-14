@@ -3,17 +3,17 @@ import { About } from "../components/section/About";
 import { Hero } from "../components/section/Hero";
 import CollegeProjectMade from "../pages/CollegeProjectMade"
 import { Code, Heart, Lightbulb, Users } from "lucide-react";
-import { bio, skills} from "../data/portfolio";
+import { bio} from "../data/portfolio";
 
 
 const Index = () => {
-  const categories = [
-    { key: "frontend", label: "Frontend", color: "primary" },
-    { key: "backend", label: "Backend", color: "accent" },
-    { key: "database", label: "Database", color: "primary" },
-    { key: "devops", label: "DevOps", color: "accent" },
-    { key: "language", label: "Languages", color: "primary" },
-  ];
+  // const categories = [
+  //   { key: "frontend", label: "Frontend", color: "primary" },
+  //   { key: "backend", label: "Backend", color: "accent" },
+  //   { key: "database", label: "Database", color: "primary" },
+  //   { key: "devops", label: "DevOps", color: "accent" },
+  //   { key: "language", label: "Languages", color: "primary" },
+  // ];
   
   
   const highlights = [
@@ -73,7 +73,7 @@ const Index = () => {
  <main className=" py-8">
               <div className="container mx-auto px-4">
                {/* Header  */}
-                <div className="text-center mb-16">
+                {/* <div className="text-center mb-16">
                 <p className="text-primary font-mono text-sm mb-2">// my expertise</p> 
                   <h1 className="text-4xl md:text-5xl font-bold mb-4">
                  My   Technical <span className="gradient-text">Skills</span>
@@ -81,10 +81,10 @@ const Index = () => {
                   <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
                     Technologies I work with to bring ideas to life
                   </p>
-                </div>
+                </div> */}
     
             {/* Skills by Category */}
-                <div className="space-y-12">
+                {/* <div className="space-y-12">
                   {categories?.map((category) => {
                     const categorySkills = skills.filter((s) => s.category === category.key);
                     if (categorySkills.length === 0) return null;
@@ -130,7 +130,7 @@ const Index = () => {
                       </div>
                     );
                   })}
-                </div>
+                </div> */}
               </div>
             </main>
         </div>

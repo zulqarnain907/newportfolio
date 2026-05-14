@@ -14,7 +14,7 @@ export const ToggleSideBarButton = ({
   return (
     <button
       onClick={() => setSidebarOpen((prev) => !prev)}
-      className={`fixed top-14 z-50 w-12 h-12 rounded-full ${bg} text-white flex items-center justify-center shadow-lg lg:hidden`}
+      className={`fixed top-14 z-50 size-10 rounded-full ${bg} text-white flex items-center justify-center shadow-lg lg:hidden`}
     >
       {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
     </button>

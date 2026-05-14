@@ -137,11 +137,17 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
     </div>
   );
 }
-
+ export const NAV_BTN: React.CSSProperties = {
+    display: "inline-flex", alignItems: "center", gap: 6,
+    padding: "8px 18px", borderRadius: 7, border: "1.5px solid #e2e8f0",
+    background: "#fff", color: "#334155", fontWeight: 600, fontSize: 14,
+    cursor: "pointer", transition: "all .15s",
+    boxShadow: "0 1px 4px #0001",
+  };
 // ─── Main Page ───────────────────────────────────────────────────────────────
 const ReactES6Page = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
+const navigate = useNavigate();
   const arrowFunctionExample = `// ES5 function
 function greet(name) {
   return "Hello " + name;
@@ -276,13 +282,7 @@ const adultNames = users
   .map(user => user.name);
 // ["John", "Jane"]`;
 
-  const NAV_BTN: React.CSSProperties = {
-    display: "inline-flex", alignItems: "center", gap: 6,
-    padding: "8px 18px", borderRadius: 7, border: "1.5px solid #e2e8f0",
-    background: "#fff", color: "#334155", fontWeight: 600, fontSize: 14,
-    cursor: "pointer", transition: "all .15s",
-    boxShadow: "0 1px 4px #0001",
-  };
+
 
   const SECTION_STYLE: React.CSSProperties = {
     marginBottom: 36,
@@ -348,8 +348,10 @@ const adultNames = users
               </div>
 
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 32 }}>
-                <button className="nav-btn" style={NAV_BTN}><ChevronLeft size={15} /> React Getting Started</button>
-                <button className="nav-btn" style={{ ...NAV_BTN, background: "#059669", color: "#fff", border: "1.5px solid #059669", boxShadow: "0 2px 10px #05966940" }}>
+                <button onClick={()=>navigate("/React/react-introduction")}
+                 className="nav-btn" style={NAV_BTN}><ChevronLeft size={15} /> React introduction</button>
+                <button onClick={()=>navigate("/React/react-getting-started")}
+                 className="nav-btn" style={{ ...NAV_BTN, background: "#059669", color: "#fff", border: "1.5px solid #059669", boxShadow: "0 2px 10px #05966940" }}>
                   Next <ChevronRight size={15} />
                 </button>
               </div>

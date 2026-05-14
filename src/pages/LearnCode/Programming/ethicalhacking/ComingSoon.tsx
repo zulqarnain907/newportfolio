@@ -42,7 +42,7 @@ const EthicalHackingComingSoonBanner = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden" style={{ background: "#1a0505" }}>
+    <div className="w-full overflow-hidden">
       <div
         className="flex items-center justify-between px-5 py-2.5 gap-3"
         style={{ borderBottom: "0.5px solid #4a1010" }}

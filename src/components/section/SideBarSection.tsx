@@ -90,11 +90,30 @@ export default function Sidebar({
       >
         <div className="p-4 ">
           {/* Header */}
-          <div className="flex items-center justify-between mb-6">
+          <div className="items-center justify-between mb-6">
             <h2 className="text-lg font-bold flex items-center text-gray-800">
               {icon && <span className="mr-2">{icon}</span>}
               {title}
             </h2>
+              <div className="flex items-center justify-center bg-gray-100">
+  <div className="px-2 py-2 bg-white rounded-2xl shadow-lg border border-gray-200 text-center">
+    <h1 className="text-xl font-bold text-gray-800 mb-2">
+      Coming Soon 
+    </h1>
+
+    <p className="text-gray-500 text-sm">
+     <div className=" rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-center shadow-sm">
+  <p className="text-sm font-semibold text-blue-800">
+    🚀 All Topics Will Be Available Soon
+  </p>
+
+  <span className="mt-1 block text-xs text-blue-700">
+    Our team is working hard to bring you complete tutorials.
+  </span>
+</div>
+    </p>
+  </div>
+</div>
           
           </div>
 
@@ -104,9 +123,11 @@ export default function Sidebar({
           ) : (
             sections.map((section, idx) => (
               <div key={idx} className="mb-6">
+                
                 <h3 className="text-xs font-bold text-gray-800 mb-2 px-3 py-2 bg-gray-200 rounded">
                   {section.title}
                 </h3>
+             
                 <ul className="space-y-1">
                   {section.items.map((item, itemIdx) => {
                     const isActive = activeItem === item;

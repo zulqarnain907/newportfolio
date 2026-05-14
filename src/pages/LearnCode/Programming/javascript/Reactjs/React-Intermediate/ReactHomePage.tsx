@@ -2,7 +2,6 @@ import React from 'react';
 import { 
   Code, 
   Trophy, 
-  Clock, 
   Star, 
   TrendingUp,
   CheckCircle,
@@ -10,7 +9,6 @@ import {
   BookOpen,
   Target,
   Zap,
-  Sparkles,
   ArrowRight,
   Component,
   Shield,
@@ -33,9 +31,9 @@ const ReactHomePage: React.FC = () => {
   ];
 
   const stats = [
-    { value: "50+", label: "Hours of Content", icon: Clock },
+    // { value: "50+", label: "Hours of Content", icon: Clock },
     { value: "100+", label: "Coding Examples", icon: Code },
-    { value: "10+", label: "Real Projects", icon: Trophy },
+    { value: "4+", label: "Real Projects", icon: Trophy },
     { value: "100%", label: "Job Ready", icon: Target },
   ];
 
@@ -115,10 +113,7 @@ const ReactHomePage: React.FC = () => {
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-100 to-blue-100 text-cyan-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-              <Sparkles className="w-4 h-4" />
-              Most Comprehensive React Course • 100,000+ Students
-            </div>
+            
             
             <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-6">
               Master React.js
@@ -140,14 +135,14 @@ const ReactHomePage: React.FC = () => {
                 Start Learning Now
                 <ArrowRight className="w-5 h-5" />
               </button>
-              <button className="inline-flex items-center gap-2 bg-white text-slate-700 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-slate-200 hover:border-cyan-300 transition-all">
+              {/* <button className="inline-flex items-center gap-2 bg-white text-slate-700 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-slate-200 hover:border-cyan-300 transition-all">
                 <BookOpen className="w-5 h-5" />
                 View Curriculum
-              </button>
+              </button> */}
             </div>
             
             {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+            <div className="grid grid-cols-3 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
               {stats.map((stat, index) => (
                 <div key={index} className="text-center">
                   <div className="text-3xl lg:text-4xl font-bold text-cyan-600">{stat.value}</div>
@@ -304,7 +299,7 @@ const ReactHomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
-              Trusted by 100,000+ Developers
+              Trusted by 100+ Developers
             </h2>
             <p className="text-lg text-slate-600">
               Here's what our students have to say about their learning experience
@@ -356,14 +351,14 @@ const ReactHomePage: React.FC = () => {
               <PlayCircle className="w-5 h-5" />
               Start Learning Now
             </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all inline-flex items-center gap-2">
+            {/* <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all inline-flex items-center gap-2">
               <BookOpen className="w-5 h-5" />
               Download Syllabus
-            </button>
+            </button> */}
           </div>
-          <p className="text-cyan-200 text-sm mt-6">
+          {/* <p className="text-cyan-200 text-sm mt-6">
             ✓ Lifetime access ✓ 30-day money-back guarantee ✓ Certificate on completion ✓ Downloadable resources
-          </p>
+          </p> */}
         </div>
       </div>
 

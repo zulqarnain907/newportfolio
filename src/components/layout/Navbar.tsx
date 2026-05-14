@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {Terminal, Camera, LogOut, User, Settings, ChevronDown, X, Menu } from "lucide-react";
 import { Button } from "../../components/ui/button";
 import { cn } from "../../lib/utils";
-import dp from "../../../public/dp.png";
+import dp from "../../../public/dp.png"
 
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -177,7 +177,7 @@ const navLinks = [
   { href: "/all-compilers",                         label: "Compilers" },
   { href: "/interview-preparation",                 label: "Interview Preparation" },
   { href: "/projects",                              label: "Make Projects" },
-  { href: "/talk-to-ai",                            label: "Talk To AI" },
+  // { href: "/talk-to-ai",                            label: "Talk To AI" },
 ];
 
 // ─── Avatar ───────────────────────────────────────────────────────────────────

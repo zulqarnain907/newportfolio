@@ -42,7 +42,7 @@ const DataScienceComingSoonBanner = () => {
   ];
 
   return (
-    <div className="w-full overflow-hidden" style={{ background: "#0f0a1e" }}>
+    <div className="w-full overflow-hidden">
       <div
         className="flex items-center justify-between px-5 py-2.5 gap-3"
         style={{ borderBottom: "0.5px solid #2d1f5e" }}
