@@ -97,7 +97,7 @@ export function Hero() {
             <ArrowDown className="w-5 h-5 animate-bounce" />
           </a> */}
               <a href={myResume} download className="inline-flex flex-col items-center gap-2 text-muted-foreground">
-  <span className="text-sm font-mono">Hire Me</span>
+  <span className="text-sm font-mono">Download Resume</span>
   <ArrowDown className="w-5 h-5 animate-bounce" />
 </a>
   

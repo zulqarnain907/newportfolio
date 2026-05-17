@@ -3,7 +3,6 @@ import { About } from "../components/section/About";
 import { Hero } from "../components/section/Hero";
 import CollegeProjectMade from "../pages/CollegeProjectMade"
 import { Code, Heart, Lightbulb, Users } from "lucide-react";
-import { bio} from "../data/portfolio";
 
 
 const Index = () => {
@@ -59,14 +58,14 @@ const Index = () => {
           </div>
      
 
-    <div className="text-center  glass-card p-2 rounded-xl max-w-2xl mx-auto">
+    {/* <div className="text-center  glass-card p-2 rounded-xl max-w-2xl mx-auto">
             <h2 className="text-2xl font-bold mb-">Get in Touch</h2>
             <div className="space-y-2 text-muted-foreground">
               <p>📧 {bio.email}</p>
               <p>📱 {bio.phone}</p>
               <p>📍 {bio.location}</p>
             </div>
-          </div>
+          </div> */}
 
 
 

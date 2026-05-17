@@ -53,9 +53,7 @@ const mapAPIToProfile = (apiUser: APIUser): UserProfile => ({
 
 // ─── Fetch profile ────────────────────────────────────────────────────────────
 const fetchProfile = async (): Promise<UserProfile> => {
-  // getUserById() returns the full axios/fetch response
-  // Response shape: { success, message, data: { id, name, email, role, createdAt, updatedAt } }
-  const response = await getUserById();
+  const response:any = await getUserById();
   const apiUser: APIUser = response?.data?.data ?? response?.data;
   if (!apiUser?.id) throw new Error("Invalid profile response");
   return mapAPIToProfile(apiUser);

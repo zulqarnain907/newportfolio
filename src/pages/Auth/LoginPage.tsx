@@ -14,7 +14,7 @@ const Login = () => {
 
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-  loginAPICall(email, password).then((response) => {
+  loginAPICall(email, password).then((response:any) => {
    
     
       if (response.success) {
