@@ -94,7 +94,7 @@ const LearnToCodePage = () => {
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold leading-tight mb-6 tracking-tight animate-hero-title">
             Learn to{" "}
             <span className="gradient-text">Code</span><br />
-            <span>with Deeplogicz</span>
+            <span>with deeplogicz</span>
             <br className="hidden sm:block" />
             <span className="text-muted-foreground text-3xl sm:text-5xl md:text-6xl font-light"> Build the Future</span>
           </h1>

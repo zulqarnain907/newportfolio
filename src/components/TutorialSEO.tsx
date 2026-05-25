@@ -14,7 +14,7 @@ export const TutorialSEO = ({ title, description, tutorialPath, language = "HTML
       title={`${title} - ${language} Tutorial`}
       description={`Learn ${title} in ${language}. ${description} Includes code examples and exercises.`}
       keywords={`${language}, ${title}, ${language} tutorial, learn ${language}, ${language} examples, ${language} for beginners, web development`}
-      url={`https://zulqarnain-academy.vercel.app${tutorialPath}`}
+      url={`https://deeplogicz.vercel.app${tutorialPath}`}
     />
   );
 };

@@ -1,6 +1,5 @@
-# robots.txt
 User-agent: *
 Allow: /
-Sitemap: https://zulqarnain-academy.vercel.app/sitemap.xml
+Sitemap: https://deeplogicz.vercel.app/sitemap.xml
 Disallow: /admin/
 Disallow: /private/

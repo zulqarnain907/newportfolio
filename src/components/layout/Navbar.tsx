@@ -173,7 +173,9 @@ const skills = [
 // ];
 
 const navLinks = [
-  { href: "/startToLearn",                          label: "Coding Tutorials" },
+  
+  { href: "/order-your-project",                          label: "Order Projects" },
+  // { href: "/startToLearn",                          label: "Coding Tutorials" },
   { href: "/all-compilers",                         label: "Compilers" },
   { href: "/interview-preparation",                 label: "Interview Preparation" },
   { href: "/projects",                              label: "Make Projects" },

@@ -94,13 +94,14 @@ const App = () => (
       <div className="mb-24"> <Navbar   /></div>
       <Routes>
         {/* Core */}
-        <Route path="/" element={<Index />} />
+        {/* <Route path="/" element={<Index />} /> */}
         <Route path="/teaching" element={<TeachingPage />} />
         {/* <Route path="/get-your-college-projects-made" element={<CollegeProjectMade />} /> */}
         <Route path="/talk-to-ai" element={<TalkToAI />} />
 
         {/* Learning */}
-        <Route path="/startToLearn" element={<SelectSkills />} />
+        <Route path="/" element={<SelectSkills />} />
+         <Route path="/order-your-project" element={<Index />} />
         <Route path="/coding/:Skill/:Topic" element={<LearnSkill />} />
 
        {/* Projects */}

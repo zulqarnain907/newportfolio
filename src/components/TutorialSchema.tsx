@@ -25,7 +25,7 @@ export const TutorialSchema = ({
     "dateModified": date,
     "teaches": title,
     "educationalLevel": difficulty,
-    "url": `https://zulqarnain-academy.vercel.app${tutorialPath}`
+    "url": `https://deeplogicz.vercel.app${tutorialPath}`
   };
 
   return (
