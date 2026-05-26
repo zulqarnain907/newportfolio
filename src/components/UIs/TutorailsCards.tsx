@@ -211,14 +211,7 @@ export default function LanguageSection() {
         {/* Bottom CTA */}
         <div className="text-center mt-12">
           <p className="text-xs text-muted-foreground">
-            Can't decide?{" "}
-            <button
-              // onClick={() => navigate("/quiz")}
-              className="text-primary underline underline-offset-2 hover:opacity-80 transition-opacity font-medium"
-            >
-              Take the quiz
-            </button>{" "}
-            and we'll recommend the best starting point for you.
+            Can't decide? Ask our AI down there in the corner for a personalized recommendation!
           </p>
         </div>
 

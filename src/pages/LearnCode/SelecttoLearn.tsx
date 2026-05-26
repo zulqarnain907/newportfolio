@@ -4,12 +4,10 @@ import {
   ArrowRight, Star, CheckCircle, TrendingUp, Award,
   Zap, Globe, Database, Cpu
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { Footer } from "../../components/layout/Footer";
+
 import LanguageSection from "../../components/UIs/TutorailsCards";
 
 const LearnToCodePage = () => {
-  const navigate = useNavigate();
 
 
 
@@ -62,8 +60,8 @@ const LearnToCodePage = () => {
   ];
 
   const stats = [
-    { label: "Active Learners", value: "150K+", icon: Users, color: "text-blue-400" },
-    { label: "Video Tutorials", value: "800+", icon: Play, color: "text-emerald-400" },
+    { label: "Active Learners", value: "10K+", icon: Users, color: "text-blue-400" },
+    // { label: "Video Tutorials", value: "800+", icon: Play, color: "text-emerald-400" },
     { label: "Coding Challenges", value: "500+", icon: Code, color: "text-purple-400" },
     { label: "Success Rate", value: "94%", icon: TrendingUp, color: "text-amber-400" },
   ];
@@ -96,7 +94,7 @@ const LearnToCodePage = () => {
             <span className="gradient-text">Code</span><br />
             <span>with deeplogicz</span>
             <br className="hidden sm:block" />
-            <span className="text-muted-foreground text-3xl sm:text-5xl md:text-6xl font-light"> Build the Future</span>
+            {/* <span className="text-muted-foreground text-3xl sm:text-5xl md:text-6xl font-light"> Build the Future</span> */}
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed animate-hero-sub">
@@ -104,20 +102,9 @@ const LearnToCodePage = () => {
             from your first line of code to production-ready applications.
           </p>
 
-          <div className="flex flex-col sm:flex-row justify-center gap-3 mb-16 animate-hero-cta">
-            <Button size="lg" className="glow-primary font-mono text-base group h-12 px-6" onClick={() => navigate("/javascript")}>
-              <Code className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
-              Start Learning Free
-              <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button size="lg" variant="outline" className="font-mono h-12 px-6 group">
-              <Play className="w-4 h-4 mr-2 fill-current group-hover:scale-110 transition-transform" />
-              Watch Demo
-            </Button>
-          </div>
-
+          
           {/* Stats grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto animate-hero-stats">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto animate-hero-stats">
             {stats.map((s, i) => (
               <div key={i} className="glass-card p-4 sm:p-5 rounded-2xl flex flex-col items-center hover:scale-105 transition-all duration-300 hover:border-primary/40">
                 <s.icon className={`w-6 h-6 ${s.color} mb-2`} />
@@ -237,15 +224,10 @@ const LearnToCodePage = () => {
           <p className="text-base sm:text-lg text-muted-foreground mb-8 max-w-xl mx-auto leading-relaxed">
             Join thousands of learners who've transformed their careers. Start learning today — completely free.
           </p>
-          <Button size="lg" className="glow-primary font-mono text-base h-12 px-8 group">
-            <Code className="w-4 h-4 mr-2 group-hover:rotate-12 transition-transform" />
-            Begin Your Free Course
-            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-          </Button>
         </div>
       </section>
 
-      <Footer />
+      {/* <Footer /> */}
 
       <style>{`
         /* ── Gradient text ── */
