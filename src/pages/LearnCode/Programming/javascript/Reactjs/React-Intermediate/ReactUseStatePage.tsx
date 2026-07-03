@@ -1,128 +1,128 @@
+import { useState } from "react";
+import { ChevronRight, ChevronLeft, Home, Play, Copy, Check, Lightbulb } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-import {AlertCircle, Code } from 'lucide-react';
+interface CodeBlockProps { code: string; language?: "bash" | "jsx" | "javascript"; }
 
-const ReactUseStatePage = () => {
+const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
+  const navigate = useNavigate();
+  const [copied, setCopied] = useState(false);
+  const handleCopy = () => { navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const handleTryItYourself = () => { navigate("/all-compilers", { state: { code, language: "React JS" } }); };
   return (
-    <div className="flex-1 bg-white min-h-screen font-sans text-slate-900">
-      {/* Top Breadcrumb Navigation */}
-      <div className="max-w-5xl mx-auto px-4 pt-6">
-        <nav className="flex items-center text-sm text-gray-500 mb-6 space-x-2">
-          <span className="hover:text-[#00ab66] cursor-pointer">Home</span>
-          <span>/</span>
-          <span className="hover:text-[#00ab66] cursor-pointer">React</span>
-          <span>/</span>
-          <span className="text-slate-900 font-semibold tracking-wide">React useState</span>
-        </nav>
-
-        {/* W3-Style Top Navigation Buttons */}
-        <div className="flex justify-between items-center mb-8 border-b pb-6">
-          <button className="flex items-center px-6 py-2 bg-[#f1f1f1] hover:bg-gray-200 text-slate-800 rounded transition-colors font-medium shadow-sm">
-            ❮ <span className="ml-2">Previous</span>
-          </button>
-          <button className="flex items-center px-8 py-2 bg-[#00ab66] hover:bg-[#019459] text-white rounded transition-all font-medium shadow-sm">
-            Next <span className="ml-2">❯</span>
-          </button>
+    <div className="rounded-xl overflow-hidden border border-slate-700 shadow-xl my-6">
+      <div className="bg-slate-800 flex items-center justify-between px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1.5"><div className="w-3 h-3 rounded-full bg-red-500" /><div className="w-3 h-3 rounded-full bg-yellow-400" /><div className="w-3 h-3 rounded-full bg-green-400" /></div>
+          <span className="text-xs text-slate-400 font-mono uppercase tracking-widest ml-2">{language}</span>
         </div>
-
-        {/* Hero Section */}
-        <div className="bg-[#eefdf8] rounded-xl p-8 mb-10 border-l-8 border-[#00ab66]">
-          <span className="inline-block bg-[#00ab66] text-white text-[11px] font-bold px-3 py-1 rounded mb-4">
-            TUTORIAL
-          </span>
-          <h1 className="text-4xl font-bold text-slate-900 mb-4">React <span className="text-[#00ab66]">useState</span> Hook</h1>
-          <p className="text-xl text-slate-700 leading-relaxed">
-            The React <code>useState</code> Hook allows you to track state in a function component. 
-            State generally refers to data or properties that need to be tracked in an application.
-          </p>
-        </div>
-
-        <hr className="my-10 border-gray-100" />
-
-        {/* Section 1: Introduction */}
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold mb-6 text-slate-800">What is a Hook?</h2>
-          <p className="text-lg text-slate-600 mb-4">
-            Hooks were added to React in version 16.8. They allow function components to have access to state and other React features. Because of this, class components are generally no longer needed.
-          </p>
-          <div className="bg-blue-50 border-l-4 border-blue-400 p-4 flex items-start space-x-3">
-            <AlertCircle className="text-blue-500 mt-1 flex-shrink-0" size={20} />
-            <p className="text-blue-800 text-sm italic">
-              <strong>Note:</strong> Hooks can only be used inside function components. You cannot use Hooks inside a class component.
-            </p>
-          </div>
-        </section>
-
-        {/* Section 2: Usage & Example */}
-        <section className="mb-12">
-          <h2 className="text-3xl font-bold mb-6 text-slate-800">Import <code>useState</code></h2>
-          <p className="text-lg text-slate-600 mb-6">
-            To use the <code>useState</code> Hook, we first need to <code>import</code> it into our component.
-          </p>
-          
-          <div className="bg-[#282c34] rounded-lg shadow-xl overflow-hidden mb-6">
-            <div className="bg-[#21252b] px-4 py-3 flex items-center justify-between border-b border-gray-700">
-              <span className="text-gray-400 text-sm font-mono flex items-center">
-                <Code size={16} className="mr-2" /> App.js
-              </span>
-            </div>
-            <pre className="p-6 text-base font-mono leading-relaxed overflow-x-auto">
-              <code className="text-gray-300">
-                <span className="text-[#c678dd]">import</span> {'{ useState }'} <span className="text-[#c678dd]">from</span> <span className="text-[#98c379]">"react"</span>;{"\n\n"}
-                <span className="text-[#61afef]">function</span> <span className="text-[#e5c07b]">FavoriteColor</span>() {"{"}{"\n"}
-                {"  "}<span className="text-[#c678dd]">const</span> [color, setColor] = <span className="text-[#e5c07b]">useState</span>(<span className="text-[#98c379]">"red"</span>);{"\n\n"}
-                {"  "}<span className="text-[#c678dd]">return</span> ({"\n"}
-                {"    "}&lt;&gt;{"\n"}
-                {"      "}&lt;<span className="text-[#e06c75]">h1</span>&gt;My favorite color is {'{color}'}!&lt;/<span className="text-[#e06c75]">h1</span>&gt;{"\n"}
-                {"      "}&lt;<span className="text-[#e06c75]">button</span> <span className="text-[#d19a66]">onClick</span>={'{() =>'} <span className="text-[#e5c07b]">setColor</span>(<span className="text-[#98c379]">"blue"</span>){'}'}&gt;Blue&lt;/<span className="text-[#e06c75]">button</span>&gt;{"\n"}
-                {"    "}&lt;/&gt;{"\n"}
-                {"  "});{"\n"}
-                {"}"}
-              </code>
-            </pre>
-          </div>
-
-          {/* Try it Yourself Button */}
-          <button className="bg-[#00ab66] hover:bg-[#019459] text-white px-6 py-3 rounded font-semibold flex items-center transition-all shadow-md">
-            Try it Yourself »
-          </button>
-        </section>
-
-        {/* Section 3: Deep Dive */}
-        <section className="mb-12 bg-gray-50 p-8 rounded-xl border border-gray-200">
-          <h2 className="text-2xl font-bold mb-4">How it Works</h2>
-          <div className="space-y-4 text-slate-700">
-            <p><strong>1. Initializing:</strong> We initialize state by calling <code>useState</code>. It accepts an initial value (like "red") and returns an array.</p>
-            <p><strong>2. Read State:</strong> The first value in the array, <code>color</code>, is our current state.</p>
-            <p><strong>3. Update State:</strong> The second value, <code>setColor</code>, is the function used to update our state. It should never be updated directly (e.g., <code>color = "blue"</code> is forbidden).</p>
-          </div>
-        </section>
-
-        {/* Section 4: Updating Objects */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold mb-6 text-slate-800">Updating Objects and Arrays</h2>
-          <p className="text-lg text-slate-600 mb-6">
-            When state is updated, the entire state is overwritten. If you are using an object, use the JavaScript <b>spread operator</b> to preserve the other values.
-          </p>
-          <div className="bg-[#282c34] rounded-lg overflow-hidden p-6 mb-6">
-             <code className="text-[#98c379] font-mono">
-                <span className="text-[#abb2bf] font-mono">// Update only the color, keep brand and model</span>{"\n"}
-                <span className="text-[#61afef]">setCar</span>(previousState ={'>'} {"{"} {"\n"}
-                {"  "}return {"{ ..."}previousState, color: <span className="text-[#98c379]">"blue"</span> {"}"} {"\n"}
-                {"}"});
-             </code>
-          </div>
-        </section>
-
-        {/* W3-Style Bottom Navigation Buttons */}
-        <div className="flex justify-between items-center mt-20 border-t pt-10 pb-20">
-          <button className="flex items-center px-6 py-3 bg-[#f1f1f1] hover:bg-gray-200 text-slate-800 rounded transition-colors font-medium shadow-sm">
-            ❮ <span className="ml-2">Previous</span>
-          </button>
-          <button className="flex items-center px-10 py-3 bg-[#00ab66] hover:bg-[#019459] text-white rounded transition-all font-bold shadow-md text-lg">
-            Next <span className="ml-2">❯</span>
-          </button>
+        <div className="flex items-center gap-2">
+          <button onClick={handleCopy} className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border transition-all ${copied ? "bg-green-500/20 border-green-500/40 text-green-400" : "bg-white/5 border-white/10 text-slate-400 hover:text-white"}`}>{copied ? <Check size={12} /> : <Copy size={12} />}{copied ? "Copied!" : "Copy"}</button>
+          {language === "jsx" && <button onClick={handleTryItYourself} className="flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-1.5 rounded-md shadow-lg hover:opacity-90 transition-opacity"><Play size={12} fill="white" /> Try it Yourself »</button>}
         </div>
       </div>
+      <div className="bg-slate-900 p-5 overflow-x-auto"><pre className="text-slate-300 font-mono text-sm leading-7 whitespace-pre-wrap break-words"><code>{code}</code></pre></div>
+    </div>
+  );
+};
+
+const InfoCard = ({ icon: Icon, iconBg, iconColor, title, children }: { icon: React.ElementType; iconBg: string; iconColor: string; title: string; children: React.ReactNode }) => (
+  <div className="bg-white border border-slate-200 rounded-xl p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+    <div className="flex items-start gap-3">
+      <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${iconBg} flex-shrink-0`}><Icon size={20} color={iconColor} /></div>
+      <div className="flex-1"><h3 className="font-bold text-base text-slate-900 mb-1.5">{title}</h3><div className="text-slate-600 text-sm leading-relaxed">{children}</div></div>
+    </div>
+  </div>
+);
+
+const ReactUseStatePage = () => {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans">
+      <main className="py-8 pb-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-6">
+            <Home size={14} /><ChevronRight size={12} /><span className="text-slate-600">React</span><ChevronRight size={12} /><span className="text-emerald-600 font-semibold">useState</span>
+          </div>
+          <div className="flex justify-between mb-8">
+            <button className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"><ChevronLeft size={15} /> Hooks Intro</button>
+            <button onClick={() => navigate("/React/react-use-state-deep-dive")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700">Next <ChevronRight size={15} /></button>
+          </div>
+          <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-white border border-emerald-100 rounded-xl p-7 md:p-9 mb-9">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="bg-emerald-600 text-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-full uppercase">Tutorial</span>
+              <span className="text-slate-400 text-xs">React › useState</span>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 leading-tight">useState Hook - Add State to Components</h1>
+            <p className="text-slate-700 text-base leading-relaxed">Learn how to use the useState hook to add state to your function components. State makes your components interactive and dynamic.</p>
+          </div>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Basic useState Example</h2>
+            <CodeBlock code={`// useState - Add state to function components
+import { useState } from 'react';
+
+function Counter() {
+  // useState returns [state, setState]
+  const [count, setCount] = useState(0);
+
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Clicked {count} times
+    </button>
+  );
+}`} language="jsx" />
+            <InfoCard icon={Lightbulb} iconBg="bg-amber-100" iconColor="#d97706" title="How it works">
+              useState(0) creates a state variable with initial value 0. It returns an array: [currentValue, setterFunction]. When you call setCount, React re-renders the component.
+            </InfoCard>
+          </section>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Multiple State Variables</h2>
+            <CodeBlock code={`function Form() {
+  // Each useState is independent
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [age, setAge] = useState(0);
+
+  return (
+    <form>
+      <input value={name} onChange={(e) => setName(e.target.value)} />
+      <input value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input type="number" value={age} onChange={(e) => setAge(Number(e.target.value))} />
+    </form>
+  );
+}`} language="jsx" />
+          </section>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />State with Objects</h2>
+            <CodeBlock code={`function UserProfile() {
+  const [user, setUser] = useState({
+    name: 'John',
+    age: 25
+  });
+
+  const updateAge = () => {
+    // Create NEW object with spread operator
+    setUser({
+      ...user,
+      age: 26
+    });
+  };
+
+  return (
+    <div>
+      <p>{user.name}</p>
+      <button onClick={updateAge}>Update Age</button>
+    </div>
+  );
+}`} language="jsx" />
+          </section>
+          <div className="flex justify-between items-center gap-4">
+            <button onClick={() => navigate("/React/react-hooks-intro")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"><ChevronLeft size={15} /> Previous</button>
+            <button onClick={() => navigate("/React/react-use-state-deep-dive")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700">Next <ChevronRight size={15} /></button>
+          </div>
+        </div>
+      </main>
     </div>
   );
 };

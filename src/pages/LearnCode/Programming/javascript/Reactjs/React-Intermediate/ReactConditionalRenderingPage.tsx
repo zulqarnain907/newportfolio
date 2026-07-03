@@ -1,430 +1,164 @@
-import React, { useState } from 'react';
+import { useState } from "react";
+import {
+  ChevronRight,
+  ChevronLeft,
+  Home,
+  Play,
+  Copy,
+  Check,
+  Lightbulb,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-const ReactConditionalRenderingPage: React.FC = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
-  const [userRole, setUserRole] = useState<'admin' | 'user' | 'guest'>('guest');
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [selectedTab, setSelectedTab] = useState<'profile' | 'settings' | 'notifications'>('profile');
-  const [items, setItems] = useState<string[]>([]);
-  const [showDetails, setShowDetails] = useState<boolean>(false);
-  const [score, setScore] = useState<number>(75);
+// ============================================================================
+// COMPONENTS
+// ============================================================================
 
-  // Toggle login state
-  const toggleLogin = () => {
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoggedIn(!isLoggedIn);
-      setIsLoading(false);
-    }, 1000);
-  };
+interface CodeBlockProps {
+  code: string;
+  language?: "bash" | "jsx" | "javascript";
+}
 
-  // Add item to list
-  const addItem = () => {
-    setItems([...items, `Item ${items.length + 1}`]);
-  };
-
-  // Clear all items
-  const clearItems = () => {
-    setItems([]);
-  };
-
+const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
+  const navigate = useNavigate();
+  const [copied, setCopied] = useState(false);
+  const handleCopy = () => { navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const handleTryItYourself = () => { navigate("/all-compilers", { state: { code, language: "React JS" } }); };
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 py-8 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-4xl font-bold text-gray-800 mb-2">
-            React Conditional Rendering
-          </h1>
-          <p className="text-gray-600 text-lg">
-            6 different techniques to conditionally render UI elements
-          </p>
+    <div className="rounded-xl overflow-hidden border border-slate-700 shadow-xl my-6">
+      <div className="bg-slate-800 flex items-center justify-between px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1.5"><div className="w-3 h-3 rounded-full bg-red-500" /><div className="w-3 h-3 rounded-full bg-yellow-400" /><div className="w-3 h-3 rounded-full bg-green-400" /></div>
+          <span className="text-xs text-slate-400 font-mono uppercase tracking-widest ml-2">{language}</span>
         </div>
-
-        {/* Technique 1: If/Else Statement */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6 border-l-4 border-red-500">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-            <span className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mr-3 text-red-600 font-bold">
-              1
-            </span>
-            If/Else Statement
-          </h2>
-          <div className="mb-4">
-            {(() => {
-              if (isLoggedIn) {
-                return (
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                    <p className="text-green-700 font-medium">✅ Welcome back! You are logged in.</p>
-                    <button
-                      onClick={toggleLogin}
-                      disabled={isLoading}
-                      className="mt-2 bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors disabled:opacity-50"
-                    >
-                      {isLoading ? 'Processing...' : 'Logout'}
-                    </button>
-                  </div>
-                );
-              } else {
-                return (
-                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                    <p className="text-gray-700 font-medium">👋 Please log in to continue.</p>
-                    <button
-                      onClick={toggleLogin}
-                      disabled={isLoading}
-                      className="mt-2 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors disabled:opacity-50"
-                    >
-                      {isLoading ? 'Processing...' : 'Login'}
-                    </button>
-                  </div>
-                );
-              }
-            })()}
-          </div>
-          <div className="bg-gray-50 rounded p-3">
-            <code className="text-sm text-gray-700">
-              {'{(() => { if (condition) { return <Component /> } else { return <OtherComponent /> } })()}'}
-            </code>
-          </div>
-        </div>
-
-        {/* Technique 2: Ternary Operator */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6 border-l-4 border-blue-500">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-            <span className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3 text-blue-600 font-bold">
-              2
-            </span>
-            Ternary Operator (condition ? true : false)
-          </h2>
-          <div className="mb-4">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-gray-700">Notification Status:</span>
-              <button
-                onClick={() => setShowDetails(!showDetails)}
-                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors"
-              >
-                {showDetails ? 'Hide Details' : 'Show Details'}
-              </button>
-            </div>
-            {showDetails ? (
-              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 animate-fadeIn">
-                <p className="text-blue-700">📧 You have 3 unread messages</p>
-                <p className="text-blue-600 text-sm mt-1">Last message from: John Doe</p>
-              </div>
-            ) : (
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                <p className="text-gray-500">Details are hidden. Click "Show Details" to view.</p>
-              </div>
-            )}
-          </div>
-          <div className="bg-gray-50 rounded p-3">
-            <code className="text-sm text-gray-700">
-              {'{condition ? <TrueComponent /> : <FalseComponent />}'}
-            </code>
-          </div>
-        </div>
-
-        {/* Technique 3: Logical && Operator */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6 border-l-4 border-green-500">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-            <span className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 text-green-600 font-bold">
-              3
-            </span>
-            Logical && (Short-circuit evaluation)
-          </h2>
-          <div className="mb-4">
-            <div className="flex gap-2 mb-4">
-              <button
-                onClick={addItem}
-                className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors"
-              >
-                Add Item
-              </button>
-              <button
-                onClick={clearItems}
-                className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors"
-              >
-                Clear All
-              </button>
-            </div>
-            {items.length > 0 && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                <h3 className="font-semibold text-green-800 mb-2">Items List ({items.length})</h3>
-                <ul className="space-y-1">
-                  {items.map((item, index) => (
-                    <li key={index} className="text-green-700">• {item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {items.length === 0 && (
-              <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center text-gray-500">
-                No items to display. Click "Add Item" to create one.
-              </div>
-            )}
-          </div>
-          <div className="bg-gray-50 rounded p-3">
-            <code className="text-sm text-gray-700">
-              {'{condition && <Component />}'} <br />
-              {'{condition === 0 && <Component />} // Be careful with 0!'}
-            </code>
-          </div>
-        </div>
-
-        {/* Technique 4: Switch Statement */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6 border-l-4 border-yellow-500">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-            <span className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-3 text-yellow-600 font-bold">
-              4
-            </span>
-            Switch Statement (for multiple conditions)
-          </h2>
-          <div className="mb-4">
-            <div className="flex gap-2 mb-4">
-              <button
-                onClick={() => setUserRole('admin')}
-                className={`px-4 py-2 rounded transition-colors ${userRole === 'admin' ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
-              >
-                Admin
-              </button>
-              <button
-                onClick={() => setUserRole('user')}
-                className={`px-4 py-2 rounded transition-colors ${userRole === 'user' ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
-              >
-                User
-              </button>
-              <button
-                onClick={() => setUserRole('guest')}
-                className={`px-4 py-2 rounded transition-colors ${userRole === 'guest' ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
-              >
-                Guest
-              </button>
-            </div>
-            <div className="rounded-lg p-4">
-              {(() => {
-                switch (userRole) {
-                  case 'admin':
-                    return (
-                      <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                        <p className="text-purple-700 font-bold">👑 Admin Dashboard</p>
-                        <p className="text-purple-600 text-sm">You have full access to all features.</p>
-                        <div className="mt-2 flex gap-2">
-                          <span className="bg-purple-200 text-purple-700 px-2 py-1 rounded text-xs">Manage Users</span>
-                          <span className="bg-purple-200 text-purple-700 px-2 py-1 rounded text-xs">Settings</span>
-                          <span className="bg-purple-200 text-purple-700 px-2 py-1 rounded text-xs">Analytics</span>
-                        </div>
-                      </div>
-                    );
-                  case 'user':
-                    return (
-                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                        <p className="text-blue-700 font-bold">👤 User Panel</p>
-                        <p className="text-blue-600 text-sm">You have access to your profile and content.</p>
-                        <div className="mt-2 flex gap-2">
-                          <span className="bg-blue-200 text-blue-700 px-2 py-1 rounded text-xs">View Profile</span>
-                          <span className="bg-blue-200 text-blue-700 px-2 py-1 rounded text-xs">My Content</span>
-                        </div>
-                      </div>
-                    );
-                  case 'guest':
-                    return (
-                      <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                        <p className="text-gray-700 font-bold">🌐 Guest View</p>
-                        <p className="text-gray-600 text-sm">Limited access. Please sign up for more features.</p>
-                        <div className="mt-2 flex gap-2">
-                          <span className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">Browse</span>
-                          <span className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">Sign Up</span>
-                        </div>
-                      </div>
-                    );
-                  default:
-                    return null;
-                }
-              })()}
-            </div>
-          </div>
-          <div className="bg-gray-50 rounded p-3">
-            <code className="text-sm text-gray-700">
-              {'{(() => { switch(value) { case "a": return <A />; case "b": return <B />; default: return <Default />; } })()}'}
-            </code>
-          </div>
-        </div>
-
-        {/* Technique 5: Element Variables */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6 border-l-4 border-indigo-500">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-            <span className="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center mr-3 text-indigo-600 font-bold">
-              5
-            </span>
-            Element Variables (Store JSX in variables)
-          </h2>
-          <div className="mb-4">
-            <div className="flex gap-2 mb-4">
-              {['profile', 'settings', 'notifications'].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setSelectedTab(tab as any)}
-                  className={`px-4 py-2 rounded capitalize transition-colors ${selectedTab === tab ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'}`}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-            <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
-              {(() => {
-                let content;
-                if (selectedTab === 'profile') {
-                  content = (
-                    <div>
-                      <h3 className="font-semibold text-indigo-800">Profile Information</h3>
-                      <p className="text-indigo-600">Name: John Doe</p>
-                      <p className="text-indigo-600">Email: john@example.com</p>
-                    </div>
-                  );
-                } else if (selectedTab === 'settings') {
-                  content = (
-                    <div>
-                      <h3 className="font-semibold text-indigo-800">Settings</h3>
-                      <p className="text-indigo-600">Theme: Light Mode</p>
-                      <p className="text-indigo-600">Language: English</p>
-                    </div>
-                  );
-                } else {
-                  content = (
-                    <div>
-                      <h3 className="font-semibold text-indigo-800">Notifications</h3>
-                      <p className="text-indigo-600">Email notifications: On</p>
-                      <p className="text-indigo-600">Push notifications: Off</p>
-                    </div>
-                  );
-                }
-                return content;
-              })()}
-            </div>
-          </div>
-          <div className="bg-gray-50 rounded p-3">
-            <code className="text-sm text-gray-700">
-              {'let content; if (condition) { content = <Component /> } return <div>{content}</div>'}
-            </code>
-          </div>
-        </div>
-
-        {/* Technique 6: Multiple Returns */}
-        <div className="bg-white rounded-lg shadow-lg p-6 mb-6 border-l-4 border-pink-500">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4 flex items-center">
-            <span className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center mr-3 text-pink-600 font-bold">
-              6
-            </span>
-            Multiple Returns (Early return pattern)
-          </h2>
-          <div className="mb-4">
-            <div className="mb-4">
-              <label className="block text-gray-700 mb-2">Score: {score}</label>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={score}
-                onChange={(e) => setScore(parseInt(e.target.value))}
-                className="w-full"
-              />
-            </div>
-            <ConditionalMessage score={score} />
-          </div>
-          <div className="bg-gray-50 rounded p-3">
-            <code className="text-sm text-gray-700">
-              {'if (condition) return <Component />; return <OtherComponent />;'}
-            </code>
-          </div>
-        </div>
-
-        {/* Comparison Table */}
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          <h3 className="text-lg font-semibold text-gray-800 mb-4">When to use each technique?</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="text-left p-3 border-b">Technique</th>
-                  <th className="text-left p-3 border-b">Best Use Case</th>
-                  <th className="text-left p-3 border-b">Example</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                <tr>
-                  <td className="p-3 font-medium text-red-600">If/Else</td>
-                  <td className="p-3 text-gray-600">Complex conditions with multiple blocks</td>
-                  <td className="p-3 text-gray-500">Loading states, authentication flows</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-medium text-blue-600">Ternary</td>
-                  <td className="p-3 text-gray-600">Simple true/false conditions</td>
-                  <td className="p-3 text-gray-500">Button text, simple toggles</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-medium text-green-600">&& Operator</td>
-                  <td className="p-3 text-gray-600">Conditional display of single element</td>
-                  <td className="p-3 text-gray-500">Loading spinners, notifications</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-medium text-yellow-600">Switch</td>
-                  <td className="p-3 text-gray-600">Multiple specific values</td>
-                  <td className="p-3 text-gray-500">User roles, status codes</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-medium text-indigo-600">Element Variables</td>
-                  <td className="p-3 text-gray-600">Dynamic content based on state</td>
-                  <td className="p-3 text-gray-500">Tab components, step wizards</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-medium text-pink-600">Multiple Returns</td>
-                  <td className="p-3 text-gray-600">Early validation/guard clauses</td>
-                  <td className="p-3 text-gray-500">Authentication checks, permission gates</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div className="flex items-center gap-2">
+          <button onClick={handleCopy} className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border transition-all duration-200 ${copied ? "bg-green-500/20 border-green-500/40 text-green-400" : "bg-white/5 border-white/10 text-slate-400 hover:text-white"}`}>
+            {copied ? <Check size={12} /> : <Copy size={12} />}{copied ? "Copied!" : "Copy"}
+          </button>
+          {language === "jsx" && <button onClick={handleTryItYourself} className="flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-1.5 rounded-md shadow-lg hover:opacity-90 transition-opacity"><Play size={12} fill="white" /> Try it Yourself »</button>}
         </div>
       </div>
+      <div className="bg-slate-900 p-5 overflow-x-auto"><pre className="text-slate-300 font-mono text-sm leading-7 whitespace-pre-wrap break-words"><code>{code}</code></pre></div>
     </div>
   );
 };
 
-// Separate component for Technique 6 to demonstrate multiple returns
-const ConditionalMessage: React.FC<{ score: number }> = ({ score }) => {
-  // Early return for invalid scores
-  if (score < 0 || score > 100) {
-    return (
-      <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-        <p className="text-red-700">❌ Invalid score! Must be between 0 and 100.</p>
-      </div>
-    );
-  }
+const InfoCard = ({ icon: Icon, iconBg, iconColor, title, children }: { icon: React.ElementType; iconBg: string; iconColor: string; title: string; children: React.ReactNode }) => (
+  <div className="bg-white border border-slate-200 rounded-xl p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+    <div className="flex items-start gap-3">
+      <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${iconBg} flex-shrink-0`}><Icon size={20} color={iconColor} /></div>
+      <div className="flex-1"><h3 className="font-bold text-base text-slate-900 mb-1.5">{title}</h3><div className="text-slate-600 text-sm leading-relaxed">{children}</div></div>
+    </div>
+  </div>
+);
 
-  // Early return for failing grades
-  if (score < 50) {
-    return (
-      <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-        <p className="text-red-700 font-bold">❌ Failed! Score: {score}%</p>
-        <p className="text-red-600 text-sm">Better luck next time!</p>
-      </div>
-    );
-  }
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
 
-  // Early return for passing grades
-  if (score >= 50 && score < 70) {
-    return (
-      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-        <p className="text-yellow-700 font-bold">⚠️ Passing! Score: {score}%</p>
-        <p className="text-yellow-600 text-sm">Good, but you can do better!</p>
-      </div>
-    );
-  }
+const ReactConditionalRenderingPage = () => {
+  const navigate = useNavigate();
 
-  // Default return for excellent grades
+  const basicIfElse = `// Simple if-else with ternary operator
+function Greeting({ isLoggedIn }) {
   return (
-    <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-      <p className="text-green-700 font-bold">🎉 Excellent! Score: {score}%</p>
-      <p className="text-green-600 text-sm">Outstanding performance!</p>
+    <div>
+      {isLoggedIn ? (
+        <h1>Welcome back!</h1>
+      ) : (
+        <h1>Please sign in.</h1>
+      )}
+    </div>
+  );
+}`;
+
+  const logicalAnd = `// Using && operator - render if condition is true
+function Notification({ hasMessages }) {
+  return (
+    <div>
+      {hasMessages && <p>You have new messages!</p>}
+      {hasMessages && <span className="badge">3</span>}
+    </div>
+  );
+}
+
+// If hasMessages is false, nothing renders`;
+
+  const ifElseVariable = `// Store conditional JSX in a variable
+function Greeting({ isLoggedIn }) {
+  const greeting = isLoggedIn ? (
+    <h1>Welcome back!</h1>
+  ) : (
+    <h1>Please sign in.</h1>
+  );
+
+  return <div>{greeting}</div>;
+}`;
+
+  const mapConditional = `// Conditional rendering with lists
+function TodoList({ todos, filter }) {
+  const filteredTodos = todos.filter(todo => {
+    if (filter === 'completed') return todo.done;
+    if (filter === 'active') return !todo.done;
+    return true;
+  });
+
+  return (
+    <ul>
+      {filteredTodos.map(todo => (
+        <li key={todo.id}>{todo.text}</li>
+      ))}
+    </ul>
+  );
+}`;
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans">
+      <main className="py-8 pb-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-6">
+            <Home size={14} /><ChevronRight size={12} /><span className="text-slate-600">React</span><ChevronRight size={12} /><span className="text-emerald-600 font-semibold">Conditional Rendering</span>
+          </div>
+          <div className="flex justify-between mb-8">
+            <button className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"><ChevronLeft size={15} /> Events</button>
+            <button onClick={() => navigate("/React/react-lists")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700">Next <ChevronRight size={15} /></button>
+          </div>
+          <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-white border border-emerald-100 rounded-xl p-7 md:p-9 mb-9">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="bg-emerald-600 text-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-full uppercase">Tutorial</span>
+              <span className="text-slate-400 text-xs">React › Conditional Rendering</span>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 leading-tight">Conditional Rendering</h1>
+            <p className="text-slate-700 text-base leading-relaxed">Learn how to show different UI based on conditions - like showing different content for logged-in vs guest users.</p>
+          </div>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />What is Conditional Rendering?</h2>
+            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">Conditional rendering means showing different UI based on conditions - like showing a "Welcome" message only when the user is logged in, or showing a "Sign In" button for guests.</p>
+              <CodeBlock code={basicIfElse} language="jsx" />
+            </div>
+          </section>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Using && Operator</h2>
+            <CodeBlock code={logicalAnd} language="jsx" />
+            <InfoCard icon={Lightbulb} iconBg="bg-amber-100" iconColor="#d97706" title="Pro Tip">
+              Use && when you want to render something ONLY if a condition is true. If false, nothing renders.
+            </InfoCard>
+          </section>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Storing Conditional JSX</h2>
+            <CodeBlock code={ifElseVariable} language="jsx" />
+          </section>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Conditional Lists</h2>
+            <CodeBlock code={mapConditional} language="jsx" />
+          </section>
+          <div className="flex justify-between items-center gap-4">
+            <button onClick={() => navigate("/React/react-events")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"><ChevronLeft size={15} /> Previous</button>
+            <button onClick={() => navigate("/React/react-lists")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700">Next <ChevronRight size={15} /></button>
+          </div>
+        </div>
+      </main>
     </div>
   );
 };

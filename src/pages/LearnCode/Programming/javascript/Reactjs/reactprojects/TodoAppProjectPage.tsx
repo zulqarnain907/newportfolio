@@ -1,642 +1,178 @@
-import { Copy, FileCheck } from "lucide-react";
 import { useState } from "react";
+import { ChevronRight, ChevronLeft, Home, Play, Copy, Check, CheckSquare } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
+interface CodeBlockProps { code: string; language?: "bash" | "jsx" | "javascript"; }
 
-// ─── Reusable Components ────────────────────────────────────────────────────
-
-function SectionHeading({ title }: { title: string }) {
-  return (
-    <h2 className="text-2xl font-bold text-blue-400 mt-10 mb-3 border-b border-gray-700 pb-2">
-      {title}
-    </h2>
-  );
-}
-
-function IC({ children }: { children: React.ReactNode }) {
-  return (
-    <code className="bg-gray-800 text-blue-300 text-sm px-1.5 py-0.5 rounded font-mono">
-      {children}
-    </code>
-  );
-}
-
-function NoteBox({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-yellow-900/30 border border-yellow-600/40 text-yellow-200 text-sm rounded-lg px-4 py-3 my-4">
-      💡 <strong>Note:</strong> {children}
-    </div>
-  );
-}
-
-function TipBox({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-green-900/30 border border-green-600/40 text-green-200 text-sm rounded-lg px-4 py-3 my-4">
-      ✅ <strong>Tip:</strong> {children}
-    </div>
-  );
-}
-
-function CodeBlock({ code, fileName }: { code: string; fileName?: string }) {
+const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
+  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
+  const handleCopy = () => { navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); };
+  const handleTryItYourself = () => { navigate("/all-compilers", { state: { code, language: "React JS" } }); };
+  return (
+    <div className="rounded-xl overflow-hidden border border-slate-700 shadow-xl my-6">
+      <div className="bg-slate-800 flex items-center justify-between px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1.5"><div className="w-3 h-3 rounded-full bg-red-500" /><div className="w-3 h-3 rounded-full bg-yellow-400" /><div className="w-3 h-3 rounded-full bg-green-400" /></div>
+          <span className="text-xs text-slate-400 font-mono uppercase tracking-widest ml-2">{language}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <button onClick={handleCopy} className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border transition-all ${copied ? "bg-green-500/20 border-green-500/40 text-green-400" : "bg-white/5 border-white/10 text-slate-400 hover:text-white"}`}>{copied ? <Check size={12} /> : <Copy size={12} />}{copied ? "Copied!" : "Copy"}</button>
+          {language === "jsx" && <button onClick={handleTryItYourself} className="flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-1.5 rounded-md shadow-lg hover:opacity-90 transition-opacity"><Play size={12} fill="white" /> Try it Yourself »</button>}
+        </div>
+      </div>
+      <div className="bg-slate-900 p-5 overflow-x-auto"><pre className="text-slate-300 font-mono text-sm leading-7 whitespace-pre-wrap break-words"><code>{code}</code></pre></div>
+    </div>
+  );
+};
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code.trim());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+const InfoCard = ({ icon: Icon, iconBg, iconColor, title, children }: { icon: React.ElementType; iconBg: string; iconColor: string; title: string; children: React.ReactNode }) => (
+  <div className="bg-white border border-slate-200 rounded-xl p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+    <div className="flex items-start gap-3"><div className={`w-10 h-10 rounded-lg flex items-center justify-center ${iconBg} flex-shrink-0`}><Icon size={20} color={iconColor} /></div>
+    <div className="flex-1"><h3 className="font-bold text-base text-slate-900 mb-1.5">{title}</h3><div className="text-slate-600 text-sm leading-relaxed">{children}</div></div>
+  </div>
+</div>
+);
+
+const TodoAppProjectPage = () => {
+  const navigate = useNavigate();
+
+  const projectOverview = `// Todo App Project - Build a complete task manager
+// Features: Add, delete, toggle, filter todos
+
+// Technologies:
+// - React hooks (useState, useEffect)
+// - Local storage for persistence
+// - Filter functionality
+// - Clean, responsive UI`;
+
+  const basicComponent = `// TodoApp Component Structure
+import { useState, useEffect } from 'react';
+
+function TodoApp() {
+  const [todos, setTodos] = useState([]);
+  const [input, setInput] = useState('');
+  const [filter, setFilter] = useState('all');
+
+  // Load from localStorage on mount
+  useEffect(() => {
+    const saved = localStorage.getItem('todos');
+    if (saved) setTodos(JSON.parse(saved));
+  }, []);
+
+  // Save to localStorage when todos change
+  useEffect(() => {
+    localStorage.setItem('todos', JSON.stringify(todos));
+  }, [todos]);
+
+  const addTodo = () => {
+    if (input.trim()) {
+      setTodos([...todos, {
+        id: Date.now(),
+        text: input,
+        done: false
+      }]);
+      setInput('');
+    }
+  };
+
+  const toggleTodo = (id) => {
+    setTodos(todos.map(todo =>
+      todo.id === id ? { ...todo, done: !todo.done } : todo
+    ));
+  };
+
+  const deleteTodo = (id) => {
+    setTodos(todos.filter(todo => todo.id !== id));
   };
 
   return (
-    <div className="my-4 rounded-xl overflow-hidden border border-gray-700">
-      <div className="flex items-center justify-between bg-gray-800 px-4 py-2 text-xs text-gray-400 font-mono border-b border-gray-700">
-        <span>{fileName ?? ""}</span>
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-1 text-gray-400 hover:text-white transition-colors"
-        >
-          {copied ? <FileCheck className="text-green-400" /> : <Copy />}
-          {copied ? "Copied!" : "Copy"}
-        </button>
-      </div>
-      <pre className="bg-gray-900 text-gray-200 text-sm p-4 overflow-x-auto font-mono leading-relaxed whitespace-pre">
-        {code.trim()}
-      </pre>
+    <div className="todo-app">
+      <h1>Todo App</h1>
+      <input value={input} onChange={(e) => setInput(e.target.value)} />
+      <button onClick={addTodo}>Add</button>
+      <FilterButtons filter={filter} setFilter={setFilter} />
+      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
     </div>
   );
-}
+}`;
 
-// ─── Code Snippets ──────────────────────────────────────────────────────────
+  const projectFeatures = `// Key Features to Implement:
 
-const snippets = {
-  projectStructure: `todo-app/
-├── public/
-│   └── index.html
-├── src/
-│   ├── components/
-│   │   ├── TodoForm.jsx
-│   │   ├── TodoItem.jsx
-│   │   └── TodoList.jsx
-│   ├── App.jsx
-│   └── main.jsx
-├── package.json
-└── vite.config.js`,
-
-  createApp: `npm create vite@latest todo-app -- --template react
-cd todo-app
-npm install`,
-
-  mainJsx: `import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App'
-import './index.css'
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-)`,
-
-  appJsx: `import { useState } from 'react'
-import TodoForm from './components/TodoForm'
-import TodoList from './components/TodoList'
-
-function App() {
-  const [todos, setTodos] = useState([])
-
-  // Add a new todo
-  function addTodo(text) {
-    const newTodo = {
-      id: Date.now(),
-      text: text,
-      completed: false,
-    }
-    setTodos([...todos, newTodo])
-  }
-
-  // Toggle complete/incomplete
-  function toggleTodo(id) {
-    setTodos(
-      todos.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo
-      )
-    )
-  }
-
-  // Delete a todo
-  function deleteTodo(id) {
-    setTodos(todos.filter((todo) => todo.id !== id))
-  }
-
-  return (
-    <div style={{ maxWidth: '500px', margin: '40px auto', padding: '0 16px' }}>
-      <h1>📝 My Todo App</h1>
-      <TodoForm onAdd={addTodo} />
-      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
-    </div>
-  )
-}
-
-export default App`,
-
-  todoFormJsx: `import { useState } from 'react'
-
-function TodoForm({ onAdd }) {
-  const [input, setInput] = useState('')
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    if (input.trim() === '') return
-    onAdd(input.trim())
-    setInput('')
-  }
-
-  return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
-      <input
-        type="text"
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-        placeholder="Add a new task..."
-        style={{ flex: 1, padding: '8px 12px', borderRadius: '6px', border: '1px solid #ccc' }}
-      />
-      <button type="submit" style={{ padding: '8px 16px', borderRadius: '6px', background: '#3b82f6', color: '#fff', border: 'none', cursor: 'pointer' }}>
-        Add
-      </button>
-    </form>
-  )
-}
-
-export default TodoForm`,
-
-  todoItemJsx: `function TodoItem({ todo, onToggle, onDelete }) {
-  return (
-    <li style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '10px 14px',
-      marginBottom: '8px',
-      borderRadius: '8px',
-      background: '#f9fafb',
-      border: '1px solid #e5e7eb',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <input
-          type="checkbox"
-          checked={todo.completed}
-          onChange={() => onToggle(todo.id)}
-        />
-        <span style={{
-          textDecoration: todo.completed ? 'line-through' : 'none',
-          color: todo.completed ? '#9ca3af' : '#111827',
-        }}>
-          {todo.text}
-        </span>
-      </div>
-      <button
-        onClick={() => onDelete(todo.id)}
-        style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#ef4444', fontSize: '18px' }}
-      >
-        🗑️
-      </button>
-    </li>
-  )
-}
-
-export default TodoItem`,
-
-  todoListJsx: `import TodoItem from './TodoItem'
-
-function TodoList({ todos, onToggle, onDelete }) {
-  if (todos.length === 0) {
-    return <p style={{ color: '#9ca3af', textAlign: 'center' }}>No tasks yet. Add one above!</p>
-  }
-
-  return (
-    <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-      {todos.map((todo) => (
-        <TodoItem
-          key={todo.id}
-          todo={todo}
-          onToggle={onToggle}
-          onDelete={onDelete}
-        />
-      ))}
-    </ul>
-  )
-}
-
-export default TodoList`,
-
-  filterTodos: `import { useState } from 'react'
-import TodoForm from './components/TodoForm'
-import TodoList from './components/TodoList'
-
-function App() {
-  const [todos, setTodos] = useState([])
-  const [filter, setFilter] = useState('all') // 'all' | 'active' | 'completed'
-
-  function addTodo(text) {
-    setTodos([...todos, { id: Date.now(), text, completed: false }])
-  }
-
-  function toggleTodo(id) {
-    setTodos(todos.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)))
-  }
-
-  function deleteTodo(id) {
-    setTodos(todos.filter((t) => t.id !== id))
-  }
-
-  const filteredTodos = todos.filter((todo) => {
-    if (filter === 'active') return !todo.completed
-    if (filter === 'completed') return todo.completed
-    return true
-  })
-
-  return (
-    <div style={{ maxWidth: '500px', margin: '40px auto', padding: '0 16px' }}>
-      <h1>📝 My Todo App</h1>
-      <TodoForm onAdd={addTodo} />
-
-      {/* Filter Buttons */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
-        {['all', 'active', 'completed'].map((f) => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            style={{
-              padding: '6px 14px',
-              borderRadius: '6px',
-              border: '1px solid #d1d5db',
-              background: filter === f ? '#3b82f6' : '#fff',
-              color: filter === f ? '#fff' : '#374151',
-              cursor: 'pointer',
-              textTransform: 'capitalize',
-            }}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
-
-      <TodoList todos={filteredTodos} onToggle={toggleTodo} onDelete={deleteTodo} />
-      <p style={{ color: '#6b7280', fontSize: '13px' }}>
-        {todos.filter((t) => !t.completed).length} task(s) remaining
-      </p>
-    </div>
-  )
-}
-
-export default App`,
-
-  localStorageApp: `import { useState, useEffect } from 'react'
-import TodoForm from './components/TodoForm'
-import TodoList from './components/TodoList'
-
-function App() {
-  // Load todos from localStorage on first render
-  const [todos, setTodos] = useState(() => {
-    const saved = localStorage.getItem('my-todos')
-    return saved ? JSON.parse(saved) : []
-  })
-
-  // Save todos to localStorage whenever they change
-  useEffect(() => {
-    localStorage.setItem('my-todos', JSON.stringify(todos))
-  }, [todos])
-
-  function addTodo(text) {
-    setTodos([...todos, { id: Date.now(), text, completed: false }])
-  }
-
-  function toggleTodo(id) {
-    setTodos(todos.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t)))
-  }
-
-  function deleteTodo(id) {
-    setTodos(todos.filter((t) => t.id !== id))
-  }
-
-  return (
-    <div style={{ maxWidth: '500px', margin: '40px auto', padding: '0 16px' }}>
-      <h1>📝 My Todo App</h1>
-      <TodoForm onAdd={addTodo} />
-      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
-    </div>
-  )
-}
-
-export default App`,
-
-  editTodoItem: `import { useState } from 'react'
-
-function TodoItem({ todo, onToggle, onDelete, onEdit }) {
-  const [isEditing, setIsEditing] = useState(false)
-  const [editText, setEditText] = useState(todo.text)
-
-  function handleSave() {
-    if (editText.trim() === '') return
-    onEdit(todo.id, editText.trim())
-    setIsEditing(false)
-  }
-
-  return (
-    <li style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '10px 14px',
-      marginBottom: '8px',
-      borderRadius: '8px',
-      background: '#f9fafb',
-      border: '1px solid #e5e7eb',
-    }}>
-      {isEditing ? (
-        <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
-          <input
-            value={editText}
-            onChange={(e) => setEditText(e.target.value)}
-            style={{ flex: 1, padding: '6px 10px', borderRadius: '6px', border: '1px solid #ccc' }}
-          />
-          <button onClick={handleSave} style={{ padding: '6px 12px', background: '#22c55e', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Save</button>
-          <button onClick={() => setIsEditing(false)} style={{ padding: '6px 12px', background: '#e5e7eb', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>Cancel</button>
-        </div>
-      ) : (
-        <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <input type="checkbox" checked={todo.completed} onChange={() => onToggle(todo.id)} />
-            <span style={{ textDecoration: todo.completed ? 'line-through' : 'none', color: todo.completed ? '#9ca3af' : '#111827' }}>
-              {todo.text}
-            </span>
-          </div>
-          <div style={{ display: 'flex', gap: '6px' }}>
-            <button onClick={() => setIsEditing(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px' }}>✏️</button>
-            <button onClick={() => onDelete(todo.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px', color: '#ef4444' }}>🗑️</button>
-          </div>
-        </>
-      )}
-    </li>
-  )
-}
-
-export default TodoItem`,
+// 1. Add new todos
+const addTodo = (text) => {
+  setTodos([...todos, { id: Date.now(), text, done: false }]);
 };
 
-// ─── Main Page Component ─────────────────────────────────────────────────────
+// 2. Toggle todo completion
+const toggleTodo = (id) => {
+  setTodos(todos.map(todo => 
+    todo.id === id ? { ...todo, done: !todo.done } : todo
+  ));
+};
 
-export default function ReactToDoAppProjectTutorialPage() {
+// 3. Delete todos
+const deleteTodo = (id) => {
+  setTodos(todos.filter(todo => todo.id !== id));
+};
+
+// 4. Filter todos (all/active/completed)
+const filteredTodos = todos.filter(todo => {
+  if (filter === 'active') return !todo.done;
+  if (filter === 'completed') return todo.done;
+  return true;
+});
+
+// 5. Persist to localStorage
+useEffect(() => {
+  localStorage.setItem('todos', JSON.stringify(todos));
+}, [todos]);`;
+
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-200">
-      <div className="max-w-3xl mx-auto px-4 py-12">
-
-        {/* ── Hero ── */}
-        <div className="mb-10">
-          <span className="inline-block bg-blue-600/20 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-widest mb-4">
-            React Project
-          </span>
-          <h1 className="text-4xl font-extrabold text-white mb-4 leading-tight">
-            Build a Todo App with React
-          </h1>
-          <p className="text-gray-400 text-lg leading-relaxed">
-            In this project tutorial, you will build a fully working{" "}
-            <strong className="text-white">Todo App</strong> using React (plain
-            JavaScript — no TypeScript). You will learn how to manage state,
-            pass data between components, handle user input, and save data to
-            localStorage — all while building something real.
-          </p>
+    <div className="min-h-screen bg-slate-50 font-sans">
+      <main className="py-8 pb-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-6">
+            <Home size={14} /><ChevronRight size={12} /><span className="text-slate-600">React</span><ChevronRight size={12} /><span className="text-emerald-600 font-semibold">Projects</span>
+          </div>
+          <div className="flex justify-between mb-8">
+            <button className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"><ChevronLeft size={15} /> Projects</button>
+            <button onClick={() => navigate("/React/react-weather-app")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700">Next <ChevronRight size={15} /></button>
+          </div>
+          <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-white border border-emerald-100 rounded-xl p-7 md:p-9 mb-9">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="bg-emerald-600 text-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-full uppercase">Project</span>
+              <span className="text-slate-400 text-xs">React › Todo App</span>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 leading-tight">Todo App Project</h1>
+            <p className="text-slate-700 text-base leading-relaxed">Build a complete Todo application with add, delete, toggle, and filter functionality. Perfect project to practice React hooks.</p>
+          </div>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Project Overview</h2>
+            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">This project teaches you to build a real-world application using React. You'll practice state management, localStorage, and component composition.</p>
+              <CodeBlock code={projectOverview} language="jsx" />
+              <InfoCard icon={CheckSquare} iconBg="bg-green-100" iconColor="#16a34a" title="Skills Learned">
+                useState, useEffect, localStorage, filter logic, component composition, event handling
+              </InfoCard>
+            </div>
+          </section>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Main Component</h2>
+            <CodeBlock code={basicComponent} language="jsx" />
+          </section>
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2"><span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />Key Features</h2>
+            <CodeBlock code={projectFeatures} language="jsx" />
+          </section>
+          <div className="flex justify-between items-center gap-4">
+            <button onClick={() => navigate("/React/react-calculator")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"><ChevronLeft size={15} /> Previous</button>
+            <button onClick={() => navigate("/React/react-weather-app")} className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700">Next <ChevronRight size={15} /></button>
+          </div>
         </div>
-
-        {/* ── What You Will Build ── */}
-        <div className="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
-            🛠️ What You Will Build
-          </h2>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            {[
-              "Add new tasks",
-              "Mark tasks as complete / incomplete",
-              "Delete tasks",
-              "Filter tasks: All / Active / Completed",
-              "Edit existing tasks",
-              "Save tasks to localStorage (data stays after refresh)",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="text-green-400">✓</span> {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* ── Prerequisites ── */}
-        <div className="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 mb-8">
-          <h2 className="text-lg font-bold text-white mb-3">
-            📋 Prerequisites
-          </h2>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            {[
-              "Basic knowledge of HTML and JavaScript",
-              "You have read the React Introduction tutorial",
-              "Node.js installed on your computer",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="text-blue-400">•</span> {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* ── Step 1: Create the Project ── */}
-        <SectionHeading title="Step 1 — Create the Project" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          Open your terminal and run the following command to create a new React
-          project using Vite. Vite is a fast build tool that makes setting up
-          React very easy.
-        </p>
-        <CodeBlock code={snippets.createApp} />
-        <NoteBox>
-          We are using the <IC>--template react</IC> flag (not{" "}
-          <IC>react-ts</IC>). This gives us plain JavaScript files with{" "}
-          <IC>.jsx</IC> extension.
-        </NoteBox>
-
-        {/* ── Step 2: Project Structure ── */}
-        <SectionHeading title="Step 2 — Project Structure" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          Inside the <IC>src</IC> folder, create a <IC>components</IC> folder.
-          Your project structure should look like this:
-        </p>
-        <CodeBlock code={snippets.projectStructure} />
-        <p className="text-gray-400 leading-relaxed mt-3">
-          We will create 3 components: <IC>TodoForm</IC>, <IC>TodoItem</IC>, and{" "}
-          <IC>TodoList</IC>. The <IC>App.jsx</IC> file will be our main file
-          that holds all the state (data).
-        </p>
-
-        {/* ── Step 3: main.jsx ── */}
-        <SectionHeading title="Step 3 — Setup main.jsx" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          This file is already created by Vite. It renders your{" "}
-          <IC>App</IC> component into the browser. Make sure it looks like this:
-        </p>
-        <CodeBlock code={snippets.mainJsx} fileName="src/main.jsx" />
-
-        {/* ── Step 4: TodoForm ── */}
-        <SectionHeading title="Step 4 — Create TodoForm Component" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          The <IC>TodoForm</IC> component contains an input field and a button.
-          When the user types a task and clicks "Add" (or presses Enter), it
-          calls the <IC>onAdd</IC> function that we pass to it from{" "}
-          <IC>App.jsx</IC>.
-        </p>
-        <CodeBlock code={snippets.todoFormJsx} fileName="src/components/TodoForm.jsx" />
-        <TipBox>
-          We use <IC>e.preventDefault()</IC> inside <IC>handleSubmit</IC> to
-          stop the page from refreshing when the form is submitted.
-        </TipBox>
-
-        {/* ── Step 5: TodoItem ── */}
-        <SectionHeading title="Step 5 — Create TodoItem Component" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          The <IC>TodoItem</IC> component displays a single task. It receives
-          the <IC>todo</IC> object, <IC>onToggle</IC>, and <IC>onDelete</IC>{" "}
-          functions as props. When the checkbox is clicked, it calls{" "}
-          <IC>onToggle</IC>. When the delete button is clicked, it calls{" "}
-          <IC>onDelete</IC>.
-        </p>
-        <CodeBlock code={snippets.todoItemJsx} fileName="src/components/TodoItem.jsx" />
-
-        {/* ── Step 6: TodoList ── */}
-        <SectionHeading title="Step 6 — Create TodoList Component" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          The <IC>TodoList</IC> component receives the array of todos and renders
-          a <IC>TodoItem</IC> for each one. If the list is empty, it shows a
-          friendly message.
-        </p>
-        <CodeBlock code={snippets.todoListJsx} fileName="src/components/TodoList.jsx" />
-
-        {/* ── Step 7: App.jsx ── */}
-        <SectionHeading title="Step 7 — Build App.jsx (Main State)" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          This is the heart of your app. <IC>App.jsx</IC> holds the{" "}
-          <IC>todos</IC> state using <IC>useState</IC>. It defines the{" "}
-          <IC>addTodo</IC>, <IC>toggleTodo</IC>, and <IC>deleteTodo</IC>{" "}
-          functions, and passes them down to the components as props.
-        </p>
-        <CodeBlock code={snippets.appJsx} fileName="src/App.jsx" />
-        <NoteBox>
-          All state lives in <IC>App.jsx</IC>. Child components only receive
-          data and functions via <strong>props</strong>. This is called{" "}
-          <strong>lifting state up</strong> — a very common React pattern.
-        </NoteBox>
-
-        {/* ── Step 8: Filter ── */}
-        <SectionHeading title="Step 8 — Add Filter Feature" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          Let's add filter buttons so users can view All, Active, or Completed
-          tasks. We add a <IC>filter</IC> state in <IC>App.jsx</IC> and use it
-          to filter the todos before passing them to <IC>TodoList</IC>.
-        </p>
-        <CodeBlock code={snippets.filterTodos} fileName="src/App.jsx (updated)" />
-        <TipBox>
-          <IC>filteredTodos</IC> is a derived value — we don't store it in
-          state, we just calculate it from the existing <IC>todos</IC> state.
-          This keeps things simple and avoids duplicate state.
-        </TipBox>
-
-        {/* ── Step 9: localStorage ── */}
-        <SectionHeading title="Step 9 — Save to localStorage" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          Right now, if you refresh the page, all your tasks disappear. Let's
-          fix that by saving todos to <IC>localStorage</IC>. We use{" "}
-          <IC>useEffect</IC> to save every time todos change, and a{" "}
-          <strong>lazy initializer</strong> in <IC>useState</IC> to load saved
-          data on first render.
-        </p>
-        <CodeBlock code={snippets.localStorageApp} fileName="src/App.jsx (with localStorage)" />
-        <NoteBox>
-          The function inside <IC>useState(() =&gt; ...)</IC> is called a{" "}
-          <strong>lazy initializer</strong>. It only runs once when the
-          component first mounts — perfect for reading from localStorage.
-        </NoteBox>
-
-        {/* ── Step 10: Edit Feature ── */}
-        <SectionHeading title="Step 10 — Add Edit Feature" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          Let's allow users to edit a task. We add local{" "}
-          <IC>isEditing</IC> state inside <IC>TodoItem</IC>. When the edit
-          button is clicked, the text turns into an input field. When "Save" is
-          clicked, it calls the <IC>onEdit</IC> prop.
-        </p>
-        <CodeBlock code={snippets.editTodoItem} fileName="src/components/TodoItem.jsx (with edit)" />
-        <p className="text-gray-400 leading-relaxed mt-3">
-          Don't forget to add the <IC>onEdit</IC> function in{" "}
-          <IC>App.jsx</IC> and pass it to <IC>TodoList</IC> and then{" "}
-          <IC>TodoItem</IC>:
-        </p>
-        <CodeBlock
-          fileName="src/App.jsx — add this function"
-          code={`function editTodo(id, newText) {
-  setTodos(todos.map((t) => (t.id === id ? { ...t, text: newText } : t)))
-}`}
-        />
-
-        {/* ── Run the App ── */}
-        <SectionHeading title="Run Your App" />
-        <p className="text-gray-400 leading-relaxed mb-3">
-          Start the development server with:
-        </p>
-        <CodeBlock code={`npm run dev`} />
-        <p className="text-gray-400 leading-relaxed">
-          Open <IC>http://localhost:5173</IC> in your browser. You should see
-          your fully working Todo App!
-        </p>
-
-        {/* ── What You Learned ── */}
-        <div className="bg-blue-900/20 border border-blue-700/40 rounded-2xl p-6 mt-10">
-          <h2 className="text-lg font-bold text-blue-300 mb-3">
-            🎉 What You Learned
-          </h2>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            {[
-              "How to create a React project with Vite",
-              "How to split your UI into multiple components",
-              "How to use useState to manage a list of items",
-              "How to pass props and functions between components",
-              "How to lift state up to a parent component",
-              "How to use useEffect to sync state with localStorage",
-              "How to derive filtered data without extra state",
-              "How to handle editing with local component state",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <span className="text-blue-400 mt-0.5">✓</span> {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* ── Next Steps ── */}
-        <div className="bg-gray-800/50 border border-gray-700 rounded-2xl p-6 mt-6 mb-12">
-          <h2 className="text-lg font-bold text-white mb-3">
-            🚀 Challenge Yourself
-          </h2>
-          <p className="text-gray-400 text-sm mb-3">
-            Want to take this further? Try adding these features on your own:
-          </p>
-          <ul className="space-y-2 text-gray-300 text-sm">
-            {[
-              'Add a "Clear Completed" button',
-              "Add due dates to tasks",
-              "Add priority levels (High / Medium / Low)",
-              "Add drag-and-drop to reorder tasks",
-              "Style it with Tailwind CSS",
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="text-purple-400">→</span> {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      </main>
     </div>
   );
-}
+};
+
+export default TodoAppProjectPage;

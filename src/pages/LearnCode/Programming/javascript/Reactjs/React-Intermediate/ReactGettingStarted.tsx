@@ -1,4 +1,3 @@
-// ReactGettingStartedPage.tsx
 import { useState, useCallback, memo } from "react";
 import {
   ChevronRight,
@@ -46,11 +45,8 @@ const CodeBlock = memo(({ code, language = "bash" }: CodeBlockProps) => {
   }, [code]);
 
   const handleTryItYourself = useCallback(() => {
-    navigate("/all-compilers", { state: { code, language:"React JS" } });
+    navigate("/all-compilers", { state: { code, language: "React JS" } });
   }, [navigate, code, language]);
-
-  // Simple syntax highlighting for demonstration
-  const highlightedCode = code; // In production, use a library like prismjs or highlight.js
 
   return (
     <div className="rounded-lg overflow-hidden border border-slate-200 shadow-md my-4">
@@ -64,37 +60,35 @@ const CodeBlock = memo(({ code, language = "bash" }: CodeBlockProps) => {
             {language.toUpperCase()}
           </span>
         </div>
-        <button
-          onClick={handleCopy}
-          className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs transition-all ${
-            copied
-              ? "bg-green-500/20 text-green-500 border border-green-500/30"
-              : "bg-white/10 text-slate-400 border border-white/20 hover:bg-white/20"
-          }`}
-        >
-          {copied ? <Check size={13} /> : <Copy size={13} />}
-          {copied ? "Copied!" : "Copy"}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleCopy}
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs transition-all ${
+              copied
+                ? "bg-green-500/20 text-green-500 border border-green-500/30"
+                : "bg-white/10 text-slate-400 border border-white/20 hover:bg-white/20"
+            }`}
+          >
+            {copied ? <Check size={13} /> : <Copy size={13} />}
+            {copied ? "Copied!" : "Copy"}
+          </button>
+          {language === "jsx" && (
+            <button
+              onClick={handleTryItYourself}
+              className="flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-gradient-to-r from-emerald-600 to-emerald-500 text-white hover:from-emerald-700 hover:to-emerald-600 transition-all"
+            >
+              <Play size={13} fill="white" /> Try it Yourself »
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Code content */}
-   <div className="bg-[#0d1117] p-3 sm:p-5 overflow-x-auto max-w-full">
-      <pre className="m-0 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">
-          <code className="text-slate-300">{highlightedCode}</code>
+      <div className="bg-[#0d1117] p-3 sm:p-5 overflow-x-auto max-w-full">
+        <pre className="m-0 font-mono text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words">
+          <code className="text-slate-300">{code}</code>
         </pre>
       </div>
-
-      {/* Footer with Try It Yourself button (only for JSX) */}
-      {language === "jsx" && (
-        <div className="bg-slate-50 border-t border-slate-200 px-4 py-2.5 flex justify-end">
-          <button
-            onClick={handleTryItYourself}
-            className="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-4 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 hover:from-emerald-700 hover:to-emerald-600 transition-all"
-          >
-            <Play size={14} fill="white" /> Try it Yourself »
-          </button>
-        </div>
-      )}
     </div>
   );
 });
@@ -115,7 +109,7 @@ const NavButton = ({
 }) => (
   <button
     onClick={onClick}
-    className={`inline-flex items-center gap-1.5 px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all ${
+    className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all ${
       isPrimary
         ? "bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700"
         : "bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"
@@ -237,7 +231,7 @@ ReactDOM.render(<App />, document.getElementById('root'));`;
 
       {/* Main Content */}
       <main className="py-8 pb-16">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
           {/* ===== BREADCRUMB ===== */}
           <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-6">
             <Home size={14} />

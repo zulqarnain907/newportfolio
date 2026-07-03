@@ -1,812 +1,403 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
+  ChevronRight,
+  ChevronLeft,
+  Home,
+  Play,
+  CheckCircle,
   Copy,
   Check,
-  ChevronLeft,
-  ChevronRight,
+  Code,
   Lightbulb,
   AlertTriangle,
-  Info,
-  CheckCircle2,
-  XCircle,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// COPY BUTTON
-// ─────────────────────────────────────────────────────────────────────────────
-const CopyButton: React.FC<{ code: string }> = ({ code }) => {
+// ============================================================================
+// TYPES
+// ============================================================================
+
+interface CodeBlockProps {
+  code: string;
+  language?: "bash" | "jsx" | "javascript";
+}
+
+// ============================================================================
+// COMPONENTS
+// ============================================================================
+
+/**
+ * CodeBlock Component - Displays code with copy and try-it-yourself functionality
+ */
+const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
+  const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
-  const handle = () => {
+
+  const handleCopy = () => {
     navigator.clipboard.writeText(code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  const handleTryItYourself = () => {
+    navigate("/all-compilers", { state: { code, language: "React JS" } });
+  };
+
   return (
-    <button
-      onClick={handle}
-      className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white text-xs transition-all duration-150"
-    >
-      {copied ? (
-        <Check className="w-3.5 h-3.5 text-green-400" />
-      ) : (
-        <Copy className="w-3.5 h-3.5" />
-      )}
-      {copied ? "Copied!" : "Copy"}
-    </button>
-  );
-};
-
-// ─────────────────────────────────────────────────────────────────────────────
-// CODE BLOCK
-// ─────────────────────────────────────────────────────────────────────────────
-interface CodeBlockProps {
-  filename: string;
-  code: string;
-}
-
-const CodeBlock: React.FC<CodeBlockProps> = ({ filename, code }) => (
-  <div className="rounded-xl overflow-hidden border border-gray-700 my-5 shadow-md">
-    <div className="flex items-center justify-between px-4 py-2.5 bg-gray-800 border-b border-gray-700">
-      <div className="flex items-center gap-2">
-        <div className="flex gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-red-500/60" />
-          <span className="w-3 h-3 rounded-full bg-yellow-500/60" />
-          <span className="w-3 h-3 rounded-full bg-green-500/60" />
+    <div className="rounded-xl overflow-hidden border border-slate-700 shadow-xl my-6">
+      <div className="bg-slate-800 flex items-center justify-between px-4 py-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1.5">
+            <div className="w-3 h-3 rounded-full bg-red-500" />
+            <div className="w-3 h-3 rounded-full bg-yellow-400" />
+            <div className="w-3 h-3 rounded-full bg-green-400" />
+          </div>
+          <span className="text-xs text-slate-400 font-mono uppercase tracking-widest ml-2">
+            {language}
+          </span>
         </div>
-        <span className="text-xs font-mono text-gray-400 ml-1">{filename}</span>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleCopy}
+            className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border transition-all duration-200 ${
+              copied
+                ? "bg-green-500/20 border-green-500/40 text-green-400"
+                : "bg-white/5 border-white/10 text-slate-400 hover:text-white"
+            }`}
+          >
+            {copied ? <Check size={12} /> : <Copy size={12} />}
+            {copied ? "Copied!" : "Copy"}
+          </button>
+          {language === "jsx" && (
+            <button
+              onClick={handleTryItYourself}
+              className="flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-1.5 rounded-md shadow-lg hover:opacity-90 transition-opacity"
+            >
+              <Play size={12} fill="white" /> Try it Yourself »
+            </button>
+          )}
+        </div>
       </div>
-      <CopyButton code={code} />
-    </div>
-    <pre className="bg-gray-900 p-5 overflow-x-auto text-sm leading-7">
-      <code className="font-mono text-gray-100 whitespace-pre">{code}</code>
-    </pre>
-  </div>
-);
-
-// ─────────────────────────────────────────────────────────────────────────────
-// SECTION HEADING  (left accent bar — same as screenshot)
-// ─────────────────────────────────────────────────────────────────────────────
-const SectionHeading: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => (
-  <h2 className="flex items-center gap-3 text-xl font-bold text-gray-900 mt-12 mb-3">
-    <span className="w-1 h-6 rounded-full bg-emerald-500 flex-shrink-0" />
-    {children}
-  </h2>
-);
-
-// const SubHeading: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-//   <h3 className="text-base font-bold text-gray-800 mt-6 mb-2">{children}</h3>
-// );
-
-// ─────────────────────────────────────────────────────────────────────────────
-// CALLOUT BOXES
-// ─────────────────────────────────────────────────────────────────────────────
-type CalloutType = "note" | "tip" | "warning";
-
-const Callout: React.FC<{ type: CalloutType; children: React.ReactNode }> = ({
-  type,
-  children,
-}) => {
-  const styles: Record<CalloutType, { bg: string; border: string; text: string; icon: React.ReactNode; label: string }> = {
-    note: {
-      bg: "bg-blue-50",
-      border: "border-blue-200",
-      text: "text-blue-800",
-      icon: <Info className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />,
-      label: "Note",
-    },
-    tip: {
-      bg: "bg-emerald-50",
-      border: "border-emerald-200",
-      text: "text-emerald-800",
-      icon: <Lightbulb className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />,
-      label: "Tip",
-    },
-    warning: {
-      bg: "bg-amber-50",
-      border: "border-amber-200",
-      text: "text-amber-800",
-      icon: <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />,
-      label: "Warning",
-    },
-  };
-  const s = styles[type];
-  return (
-    <div className={`flex items-start gap-3 ${s.bg} border ${s.border} rounded-xl px-4 py-3 my-4 text-sm ${s.text} leading-relaxed`}>
-      {s.icon}
-      <div>
-        <span className="font-semibold">{s.label}: </span>
-        {children}
+      <div className="bg-slate-900 p-5 overflow-x-auto">
+        <pre className="text-slate-300 font-mono text-sm leading-7 whitespace-pre-wrap break-words">
+          <code>{code}</code>
+        </pre>
       </div>
     </div>
   );
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// INLINE CODE
-// ─────────────────────────────────────────────────────────────────────────────
-const IC: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <code className="bg-gray-100 text-gray-800 text-[13px] font-mono px-1.5 py-0.5 rounded-md border border-gray-200">
-    {children}
-  </code>
-);
-
-// ─────────────────────────────────────────────────────────────────────────────
-// DO / DON'T BLOCK
-// ─────────────────────────────────────────────────────────────────────────────
-const DoDont: React.FC<{ doCode: string; dontCode: string }> = ({
-  doCode,
-  dontCode,
-}) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
-    {/* DO */}
-    <div className="rounded-xl overflow-hidden border border-green-300 shadow-sm">
-      <div className="flex items-center gap-2 px-4 py-2 bg-green-600">
-        <CheckCircle2 className="w-4 h-4 text-white" />
-        <span className="text-xs font-semibold text-white tracking-wide uppercase">
-          Do
-        </span>
-      </div>
-      <pre className="bg-gray-900 p-4 overflow-x-auto text-sm leading-7">
-        <code className="font-mono text-green-300 whitespace-pre">{doCode}</code>
-      </pre>
-    </div>
-    {/* DON'T */}
-    <div className="rounded-xl overflow-hidden border border-red-300 shadow-sm">
-      <div className="flex items-center gap-2 px-4 py-2 bg-red-600">
-        <XCircle className="w-4 h-4 text-white" />
-        <span className="text-xs font-semibold text-white tracking-wide uppercase">
-          Don't
-        </span>
-      </div>
-      <pre className="bg-gray-900 p-4 overflow-x-auto text-sm leading-7">
-        <code className="font-mono text-red-300 whitespace-pre">{dontCode}</code>
-      </pre>
-    </div>
-  </div>
-);
-
-// ─────────────────────────────────────────────────────────────────────────────
-// QUIZ WIDGET
-// ─────────────────────────────────────────────────────────────────────────────
-interface QuizQuestion {
-  question: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-}
-
-const QuizWidget: React.FC<{ questions: QuizQuestion[] }> = ({ questions }) => {
-  const [selected, setSelected] = useState<(number | null)[]>(
-    Array(questions.length).fill(null)
-  );
-  const [revealed, setRevealed] = useState<boolean[]>(
-    Array(questions.length).fill(false)
-  );
-
-  const handleSelect = (qIdx: number, oIdx: number) => {
-    if (revealed[qIdx]) return;
-    const newSel = [...selected];
-    newSel[qIdx] = oIdx;
-    setSelected(newSel);
-  };
-
-  const handleReveal = (qIdx: number) => {
-    if (selected[qIdx] === null) return;
-    const newRev = [...revealed];
-    newRev[qIdx] = true;
-    setRevealed(newRev);
+/**
+ * InfoCard Component - For tips and warnings
+ */
+const InfoCard = ({
+  icon: Icon,
+  iconBg,
+  iconColor,
+  title,
+  children,
+  type = "info",
+}: {
+  icon: React.ElementType;
+  iconBg: string;
+  iconColor: string;
+  title: string;
+  children: React.ReactNode;
+  type?: "info" | "warning" | "success";
+}) => {
+  const borderColors = {
+    info: "border-blue-200",
+    warning: "border-amber-200",
+    success: "border-green-200",
   };
 
   return (
-    <div className="my-6 space-y-6">
-      {questions.map((q, qIdx) => {
-        const isRevealed = revealed[qIdx];
-        const isCorrect = selected[qIdx] === q.correctIndex;
-        return (
-          <div
-            key={qIdx}
-            className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm"
-          >
-            <div className="bg-gray-50 border-b border-gray-100 px-5 py-3">
-              <p className="text-sm font-semibold text-gray-800">
-                <span className="text-emerald-600 font-bold mr-2">
-                  Q{qIdx + 1}.
-                </span>
-                {q.question}
+    <div className={`bg-white border ${borderColors[type]} rounded-xl p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg`}>
+      <div className="flex items-start gap-3">
+        <div
+          className={`w-10 h-10 rounded-lg flex items-center justify-center ${iconBg} flex-shrink-0`}
+        >
+          <Icon size={20} color={iconColor} />
+        </div>
+        <div className="flex-1">
+          <h3 className="font-bold text-base text-slate-900 mb-1.5">{title}</h3>
+          <div className="text-slate-600 text-sm leading-relaxed">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
+
+const ReactJSXPage = () => {
+  const navigate = useNavigate();
+
+  // Code Examples
+  const basicJSX = `// JSX looks like HTML, but it's actually JavaScript!
+const element = <h1>Hello, World!</h1>;
+
+// JSX expressions
+const name = "React Developer";
+const element2 = <h1>Hello, {name}!</h1>;
+
+// JSX with attributes
+const element3 = <img src={profilePic} alt={userName} />;
+
+// JSX with styles (use camelCase!)
+const element4 = <h1 style={{ fontSize: '24px', color: 'blue' }}>Styled Heading</h1>;
+
+// JSX with className
+const element5 = <div className="container">Content here</div>;`;
+
+  const jsxExpressions = `// JavaScript expressions in JSX using curly braces {}
+const firstName = "John";
+const lastName = "Doe";
+
+// Strings
+const element = <h1>Hello, {firstName} {lastName}!</h1>;
+
+// Numbers
+const quantity = 5;
+const element2 = <p>Quantity: {quantity}</p>;
+
+// Arrays (for lists)
+const numbers = [1, 2, 3, 4, 5];
+const list = <ul>{numbers.map(n => <li key={n}>{n}</li>)}</ul>;
+
+// Function calls
+const formatName = (user) => user.firstName + " " + user.lastName;
+const element3 = <h1>Hello, {formatName(user)}!</h1>;
+
+// Conditional (ternary operator)
+const isLoggedIn = true;
+const greeting = <h1>Welcome {isLoggedIn ? 'back' : 'guest'}!</h1>;
+
+// Boolean values (don't render anything)
+const showMessage = false;
+const element4 = <div>{showMessage && <p>This won't show</p>}</div>;`;
+
+  const jsxAttributes = `// className instead of class
+const element = <div className="header">Content</div>;
+
+// camelCase for other attributes
+const element2 = <input type="text" onChange={handleChange} readOnly={true} />;
+
+// Custom components start with UPPERCASE
+const MyComponent = () => <h1>Hello!</h1>;
+const element3 = <MyComponent />;
+
+// Self-closing tags need closing slash
+const element4 = <img src={avatar} alt="User" />;
+const element5 = <input type="text" />;
+const element6 = <br />;`;
+
+  const jsxVsHtml = `// ❌ HTML - string concatenation
+<div class="header" onclick="handleClick()">
+  <span id="name"></span>
+</div>
+
+// ✅ JSX - JavaScript expressions
+<div className="header" onClick={handleClick}>
+  <span>{name}</span>
+</div>
+
+// Key differences:
+// 1. class → className
+// 2. onclick → onClick
+// 3. {expression} instead of string concatenation
+// 4. Self-closing tags need closing slash: <img />
+// 5. style uses object: style={{ fontSize: 16 }}`;
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans">
+      {/* Main Content */}
+      <main className="py-8 pb-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-6">
+            <Home size={14} />
+            <ChevronRight size={12} />
+            <span className="text-slate-600">React</span>
+            <ChevronRight size={12} />
+            <span className="text-emerald-600 font-semibold">JSX</span>
+          </div>
+
+          {/* Top Navigation */}
+          <div className="flex justify-between mb-8">
+            <button className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300">
+              <ChevronLeft size={15} /> Getting Started
+            </button>
+            <button 
+              onClick={() => navigate("/React/react-components")}
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700"
+            >
+              Next <ChevronRight size={15} />
+            </button>
+          </div>
+
+          {/* Hero Section */}
+          <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-white border border-emerald-100 rounded-xl p-7 md:p-9 mb-9">
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="bg-emerald-600 text-white text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-full uppercase">
+                Tutorial
+              </span>
+              <span className="text-slate-400 text-xs">React › JSX</span>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3 leading-tight">
+              React JSX - Write HTML in JavaScript
+            </h1>
+            <p className="text-slate-700 text-base leading-relaxed">
+              JSX makes writing React components easier. It looks like HTML but has the power of JavaScript.
+              Learn how to use JSX to build dynamic user interfaces.
+            </p>
+          </div>
+
+          {/* What is JSX */}
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />
+              What is JSX?
+            </h2>
+            <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+              <p className="text-slate-700 text-sm leading-relaxed mb-4">
+                JSX stands for <strong>JavaScript XML</strong>. It's a syntax extension for JavaScript that lets you 
+                write HTML-like code inside your JavaScript files. Think of it as a "template language" that compiles down to regular JavaScript.
+              </p>
+              <div className="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-4">
+                <p className="text-blue-800 text-sm leading-relaxed">
+                  <strong>Why use JSX?</strong> It makes your code more readable and expressive. Instead of writing 
+                  complex JavaScript function calls to create UI elements, you can write markup that looks like HTML.
+                  It also helps you spot errors early because it's closer to the final output.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Basic JSX Example */}
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />
+              Basic JSX Syntax
+            </h2>
+            <p className="text-slate-500 text-sm mb-4">
+              JSX allows you to write HTML-like elements directly in your JavaScript code:
+            </p>
+            <CodeBlock code={basicJSX} language="jsx" />
+            <div className="bg-emerald-50 border-l-4 border-emerald-600 rounded-lg p-4 mt-4">
+              <p className="text-emerald-800 text-sm leading-relaxed">
+                <strong>Key point:</strong> JSX is <em>syntactic sugar</em> — it makes your code prettier, but under the hood 
+                it's all JavaScript. React transforms JSX into efficient JavaScript function calls.
               </p>
             </div>
-            <div className="px-5 py-4 space-y-2">
-              {q.options.map((opt, oIdx) => {
-                let btnClass =
-                  "w-full text-left text-sm px-4 py-2.5 rounded-lg border transition-all duration-150 ";
-                if (!isRevealed) {
-                  btnClass +=
-                    selected[qIdx] === oIdx
-                      ? "border-emerald-400 bg-emerald-50 text-emerald-800 font-medium"
-                      : "border-gray-200 hover:border-emerald-300 hover:bg-emerald-50/50 text-gray-700";
-                } else {
-                  if (oIdx === q.correctIndex) {
-                    btnClass +=
-                      "border-green-400 bg-green-50 text-green-800 font-medium";
-                  } else if (selected[qIdx] === oIdx) {
-                    btnClass +=
-                      "border-red-300 bg-red-50 text-red-700 line-through";
-                  } else {
-                    btnClass += "border-gray-100 text-gray-400";
-                  }
-                }
-                return (
-                  <button
-                    key={oIdx}
-                    onClick={() => handleSelect(qIdx, oIdx)}
-                    className={btnClass}
-                  >
-                    <span className="font-mono text-xs mr-2 opacity-60">
-                      {String.fromCharCode(65 + oIdx)}.
-                    </span>
-                    {opt}
-                  </button>
-                );
-              })}
-            </div>
-            {!isRevealed ? (
-              <div className="px-5 pb-4">
-                <button
-                  onClick={() => handleReveal(qIdx)}
-                  disabled={selected[qIdx] === null}
-                  className={`text-sm font-semibold px-4 py-2 rounded-lg transition-all ${
-                    selected[qIdx] !== null
-                      ? "bg-emerald-500 hover:bg-emerald-600 text-white"
-                      : "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  }`}
-                >
-                  Check Answer
-                </button>
-              </div>
-            ) : (
-              <div
-                className={`mx-5 mb-4 px-4 py-3 rounded-xl text-sm ${
-                  isCorrect
-                    ? "bg-green-50 border border-green-200 text-green-800"
-                    : "bg-red-50 border border-red-200 text-red-800"
-                }`}
-              >
-                <span className="font-bold mr-1">
-                  {isCorrect ? "✅ Correct!" : "❌ Incorrect."}
-                </span>
-                {q.explanation}
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
-  );
-};
+          </section>
 
-// ─────────────────────────────────────────────────────────────────────────────
-// COMPARISON TABLE
-// ─────────────────────────────────────────────────────────────────────────────
-const ComparisonTable: React.FC<{
-  headers: string[];
-  rows: string[][];
-}> = ({ headers, rows }) => (
-  <div className="overflow-x-auto my-5 rounded-xl border border-gray-200 shadow-sm">
-    <table className="w-full text-sm">
-      <thead>
-        <tr className="bg-gray-50 border-b border-gray-200">
-          {headers.map((h) => (
-            <th
-              key={h}
-              className="px-4 py-3 text-left font-semibold text-gray-700"
+          {/* JavaScript Expressions */}
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />
+              Embedding JavaScript Expressions
+            </h2>
+            <p className="text-slate-500 text-sm mb-4">
+              You can embed any valid JavaScript expression inside JSX using curly braces <code className="bg-slate-100 px-1.5 py-0.5 rounded text-sm">{'{...}'}</code>:
+            </p>
+            <CodeBlock code={jsxExpressions} language="jsx" />
+            <InfoCard
+              icon={Lightbulb}
+              iconBg="bg-amber-100"
+              iconColor="#d97706"
+              title="Pro Tip"
+              type="success"
             >
-              {h}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-gray-100">
-        {rows.map((row, i) => (
-          <tr key={i} className="hover:bg-gray-50 transition-colors">
-            {row.map((cell, j) => (
-              <td
-                key={j}
-                className={`px-4 py-3 text-gray-700 ${
-                  j === 0 ? "font-mono text-xs text-emerald-700 font-medium" : ""
-                }`}
-              >
-                {cell}
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-);
+              You can only use <strong>expressions</strong> (things that evaluate to a value) inside curly braces, 
+              not <strong>statements</strong> (like if-else blocks or for loops). For complex logic, move it outside JSX!
+            </InfoCard>
+          </section>
 
-// ─────────────────────────────────────────────────────────────────────────────
-// MAIN PAGE
-// ─────────────────────────────────────────────────────────────────────────────
-const ReactJSXPage: React.FC = () => {
-  // ── all code snippets ──────────────────────────────────────────────────────
-
-  const basicJSX = `const element = <h1>Hello, World!</h1>;`;
-
-  const jsxUnderHood = `// JSX
-const element = <h1 className="title">Hello</h1>;
-
-// What Babel compiles it to (under the hood)
-const element = React.createElement(
-  'h1',
-  { className: 'title' },
-  'Hello'
-);`;
-
-  const jsxInComponent = `// App.jsx
-function App() {
-  return (
-    <div>
-      <h1>Welcome to LearnHub</h1>
-      <p>Start learning React today.</p>
-    </div>
-  );
-}
-
-export default App;`;
-
-  const jsxExpressions = `function Greeting() {
-  const name = "Zara";
-  const currentHour = new Date().getHours();
-  const greeting = currentHour < 12 ? "Good morning" : "Good evening";
-
-  return (
-    <div>
-      <h2>{greeting}, {name}!</h2>
-      <p>Today is {new Date().toDateString()}</p>
-      <p>2 + 2 = {2 + 2}</p>
-    </div>
-  );
-}`;
-
-  const jsxAttributes = `// JSX uses camelCase for attributes
-const element = (
-  <input
-    type="text"
-    className="input-field"   // not class
-    tabIndex={1}               // numbers in {}
-    onClick={handleClick}      // event handlers
-    placeholder="Enter name"
-  />
-);`;
-
-  const jsxSelfClosing = `// Self-closing tags MUST end with />
-const good = <img src="photo.jpg" alt="photo" />;
-const good2 = <br />;
-const good3 = <input type="text" />;
-
-// HTML allows omitting /> but JSX does NOT
-const bad = <img src="photo.jpg">;   // ❌ SyntaxError`;
-
-  const jsxOneRoot = `// ✅ One root element (wrapped in a div)
-return (
-  <div>
-    <h1>Title</h1>
-    <p>Paragraph</p>
-  </div>
-);
-
-// ✅ Or use a Fragment — renders no extra DOM node
-return (
-  <>
-    <h1>Title</h1>
-    <p>Paragraph</p>
-  </>
-);
-
-// ❌ Two sibling roots — SyntaxError!
-return (
-  <h1>Title</h1>
-  <p>Paragraph</p>
-);`;
-
-  const jsxConditional = `function StatusBadge({ isOnline }: { isOnline: boolean }) {
-  return (
-    <span>
-      {isOnline ? (
-        <span className="badge green">Online</span>
-      ) : (
-        <span className="badge red">Offline</span>
-      )}
-    </span>
-  );
-}`;
-
-  const jsxList = `const fruits = ["Apple", "Banana", "Mango"];
-
-function FruitList() {
-  return (
-    <ul>
-      {fruits.map((fruit) => (
-        <li key={fruit}>{fruit}</li>   // key is required!
-      ))}
-    </ul>
-  );
-}`;
-
-  const jsxStyleInline = `// Inline styles use a JS object with camelCase properties
-function Card() {
-  const styles = {
-    backgroundColor: "#f0fdf4",
-    padding: "16px",
-    borderRadius: "12px",
-    fontWeight: "bold",
-  };
-
-  return <div style={styles}>Styled card!</div>;
-}`;
-
-  const doCode = `// ✅ className (correct JSX attribute)
-<div className="container">
-  <img src="logo.png" alt="logo" />
-  <input type="text" onChange={handleChange} />
-</div>`;
-
-  const dontCode = `// ❌ class (HTML attribute — won't work in JSX)
-<div class="container">
-  <img src="logo.png">          {/* missing /> */}
-  <input type="text" onchange={handleChange} />
-</div>`;
-
-  const quizQuestions: QuizQuestion[] = [
-    {
-      question: "What does JSX stand for?",
-      options: [
-        "Java Syntax Extension",
-        "JavaScript XML",
-        "JSON XML Extension",
-        "JavaScript Extra",
-      ],
-      correctIndex: 1,
-      explanation:
-        "JSX stands for JavaScript XML. It lets you write HTML-like syntax inside JavaScript files.",
-    },
-    {
-      question:
-        "Which of the following is the correct way to add a CSS class in JSX?",
-      options: [
-        '<div class="box">',
-        "<div style='box'>",
-        '<div className="box">',
-        '<div classList="box">',
-      ],
-      correctIndex: 2,
-      explanation:
-        'In JSX, you must use className instead of class because class is a reserved keyword in JavaScript.',
-    },
-    {
-      question: "How do you embed a JavaScript expression inside JSX?",
-      options: [
-        "Using double quotes: \"expression\"",
-        "Using double curly braces: {{ expression }}",
-        "Using curly braces: { expression }",
-        "Using angle brackets: <expression>",
-      ],
-      correctIndex: 2,
-      explanation:
-        "Single curly braces { } are used to embed any valid JavaScript expression directly inside JSX.",
-    },
-    {
-      question: "What must every JSX element have if it has no children?",
-      options: [
-        "A closing tag like </br>",
-        'A class attribute: class=""',
-        "A self-closing slash: />",
-        "Nothing special is needed",
-      ],
-      correctIndex: 2,
-      explanation:
-        "JSX requires self-closing tags to end with /> — for example <img /> or <input /> — unlike regular HTML.",
-    },
-  ];
-
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* ── sticky top nav ──────────────────────────────────────────────── */}
-      <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm">
-        <button className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg transition-colors">
-          <ChevronLeft className="w-4 h-4" />
-          Previous
-        </button>
-        {/* breadcrumb */}
-        <span className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 font-mono">
-          React
-          <ChevronRight className="w-3 h-3" />
-          <span className="text-emerald-600 font-semibold">Intro to JSX</span>
-        </span>
-        <button className="flex items-center gap-1.5 text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-4 py-1.5 rounded-lg transition-colors shadow-sm">
-          Next
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
-
-      {/* ── page body ───────────────────────────────────────────────────── */}
-      <div className="max-w-3xl mx-auto px-5 py-8 pb-24">
-
-        {/* ── hero card ─────────────────────────────────────────────────── */}
-        <div className="bg-gradient-to-br from-teal-50 to-emerald-50 border border-emerald-200 rounded-2xl p-6 mb-8">
-          <span className="inline-block text-xs font-bold tracking-widest text-emerald-700 bg-emerald-100 border border-emerald-200 px-3 py-1 rounded-full mb-3 uppercase">
-            Tutorial
-          </span>
-          <h1 className="text-3xl font-extrabold text-gray-900 mb-2 leading-tight">
-            Intro to JSX
-          </h1>
-          <p className="text-gray-600 leading-relaxed mb-4">
-            JSX is a syntax extension for JavaScript that lets you write
-            HTML-like code inside your JS files. It is the backbone of every
-            React component you will ever build.
-          </p>
-          {/* what you'll learn chips */}
-          <div className="flex flex-wrap gap-2">
-            {[
-              "What JSX is",
-              "Expressions in JSX",
-              "Attributes & camelCase",
-              "Conditionals & Lists",
-              "Fragments",
-              "Common mistakes",
-            ].map((tag) => (
-              <span
-                key={tag}
-                className="text-xs font-medium bg-white border border-emerald-200 text-emerald-700 px-2.5 py-1 rounded-full"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* ── what is JSX ───────────────────────────────────────────────── */}
-        <SectionHeading>What is JSX?</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          JSX stands for <strong>JavaScript XML</strong>. It allows you to
-          write HTML-like syntax directly inside a <IC>.jsx</IC> or <IC>.tsx</IC>{" "}
-          file. JSX is <em>not</em> valid JavaScript on its own — tools like{" "}
-          <strong>Babel</strong> compile it into regular{" "}
-          <IC>React.createElement()</IC> calls before the browser sees it.
-        </p>
-
-        <CodeBlock filename="App.jsx" code={basicJSX} />
-
-        <Callout type="note">
-          JSX looks like HTML but it is actually JavaScript. Every JSX element
-          becomes a <IC>React.createElement()</IC> call under the hood.
-        </Callout>
-
-        {/* ── under the hood ────────────────────────────────────────────── */}
-        <SectionHeading>JSX Under the Hood</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          When you write JSX, Babel transforms it into plain JavaScript before
-          it runs. You never need to write <IC>React.createElement</IC>{" "}
-          yourself — JSX is just a cleaner way to express the same thing.
-        </p>
-
-        <CodeBlock filename="App.jsx" code={jsxUnderHood} />
-
-        <Callout type="tip">
-          You do NOT need to import React in every file anymore (React 17+).
-          The new JSX transform handles it automatically.
-        </Callout>
-
-        {/* ── JSX in a component ────────────────────────────────────────── */}
-        <SectionHeading>JSX Inside a Component</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          Every React component returns JSX. The JSX describes what the UI
-          should look like. Wrap multi-line JSX in parentheses <IC>()</IC> to
-          avoid automatic semicolon insertion issues.
-        </p>
-
-        <CodeBlock filename="App.jsx" code={jsxInComponent} />
-
-        {/* ── expressions ───────────────────────────────────────────────── */}
-        <SectionHeading>Embedding JavaScript Expressions</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          Use single curly braces <IC>{"{ }"}</IC> to embed <em>any valid
-          JavaScript expression</em> inside JSX — variables, ternaries, function
-          calls, arithmetic, and more.
-        </p>
-
-        <CodeBlock filename="Greeting.jsx" code={jsxExpressions} />
-
-        <Callout type="warning">
-          You can only embed <strong>expressions</strong> (things that produce a
-          value) inside <IC>{"{ }"}</IC>. Statements like <IC>if</IC>,{" "}
-          <IC>for</IC>, or <IC>while</IC> are NOT allowed directly inside JSX.
-          Use a ternary or move the logic above the <IC>return</IC>.
-        </Callout>
-
-        {/* ── attributes ────────────────────────────────────────────────── */}
-        <SectionHeading>JSX Attributes & camelCase</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          JSX attributes look like HTML attributes but follow{" "}
-          <strong>camelCase</strong> naming because they map to JavaScript DOM
-          properties — not HTML strings.
-        </p>
-
-        <ComparisonTable
-          headers={["HTML Attribute", "JSX Attribute", "Why it changed"]}
-          rows={[
-            ["class", "className", "class is a reserved JS keyword"],
-            ["for", "htmlFor", "for is a reserved JS keyword"],
-            ["tabindex", "tabIndex", "camelCase DOM property name"],
-            ["onclick", "onClick", "camelCase event handler"],
-            ["onchange", "onChange", "camelCase event handler"],
-            ["stroke-width", "strokeWidth", "Hyphenated → camelCase"],
-          ]}
-        />
-
-        <CodeBlock filename="Form.jsx" code={jsxAttributes} />
-
-        {/* ── self-closing ──────────────────────────────────────────────── */}
-        <SectionHeading>Self-Closing Tags</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          In HTML, void elements like <IC>&lt;img&gt;</IC>,{" "}
-          <IC>&lt;input&gt;</IC>, and <IC>&lt;br&gt;</IC> do not need a closing
-          tag. In JSX, <strong>every tag must be explicitly closed</strong> —
-          either with a separate closing tag or a self-closing slash.
-        </p>
-
-        <CodeBlock filename="Elements.jsx" code={jsxSelfClosing} />
-
-        {/* ── one root element ──────────────────────────────────────────── */}
-        <SectionHeading>One Root Element Rule</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          A JSX expression must have exactly <strong>one root element</strong>.
-          If you need to return multiple elements side-by-side without adding an
-          extra DOM node, wrap them in a <strong>Fragment</strong> — written as{" "}
-          <IC>&lt;&gt;…&lt;/&gt;</IC>.
-        </p>
-
-        <CodeBlock filename="App.jsx" code={jsxOneRoot} />
-
-        <Callout type="tip">
-          Fragments are great for table rows or list items where adding an extra{" "}
-          <IC>&lt;div&gt;</IC> would break the HTML structure.
-        </Callout>
-
-        {/* ── conditional rendering ─────────────────────────────────────── */}
-        <SectionHeading>Conditional Rendering in JSX</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          Use the <strong>ternary operator</strong> <IC>condition ? a : b</IC>{" "}
-          for if-else inside JSX, or the <strong>short-circuit</strong>{" "}
-          <IC>condition && element</IC> pattern to render something only when a
-          condition is true.
-        </p>
-
-        <CodeBlock filename="StatusBadge.jsx" code={jsxConditional} />
-
-        {/* ── lists ─────────────────────────────────────────────────────── */}
-        <SectionHeading>Rendering Lists</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          Use <IC>.map()</IC> to turn an array into JSX elements. Each item{" "}
-          <strong>must have a unique <IC>key</IC> prop</strong> so React can
-          efficiently update the list when it changes.
-        </p>
-
-        <CodeBlock filename="FruitList.jsx" code={jsxList} />
-
-        <Callout type="warning">
-          Never use the array <IC>index</IC> as a key if the list can be
-          reordered or filtered — use a stable unique ID from your data instead.
-        </Callout>
-
-        {/* ── inline styles ─────────────────────────────────────────────── */}
-        <SectionHeading>Inline Styles in JSX</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px]">
-          Inline styles in JSX are written as a <strong>JavaScript object</strong>{" "}
-          with camelCase property names, not a CSS string. Pass the object to the{" "}
-          <IC>style</IC> prop using double curly braces{" "}
-          <IC>{"style={{ ... }}"}</IC> — the outer braces are JSX expression
-          syntax, the inner braces are the object literal.
-        </p>
-
-        <CodeBlock filename="Card.jsx" code={jsxStyleInline} />
-
-        {/* ── DO / DON'T ────────────────────────────────────────────────── */}
-        <SectionHeading>Common Mistakes</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px] mb-1">
-          These are the most frequent JSX errors beginners make. Compare the
-          correct and incorrect versions side-by-side:
-        </p>
-
-        <DoDont doCode={doCode} dontCode={dontCode} />
-
-        {/* ── quick reference ───────────────────────────────────────────── */}
-        <SectionHeading>Quick Reference</SectionHeading>
-
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
-          <div className="px-5 py-3 border-b border-gray-100 bg-gray-50">
-            <h3 className="font-bold text-gray-800 text-sm">JSX Cheat Sheet</h3>
-          </div>
-          <ul className="divide-y divide-gray-100">
-            {[
-              ["{ expression }", "Embed any JS expression"],
-              ["className", "Use instead of HTML class"],
-              ["htmlFor", "Use instead of HTML for"],
-              ["/>", "Self-close every tag"],
-              ["<>…</>", "Fragment — no extra DOM node"],
-              [".map() + key", "Render lists"],
-              ["style={{ }}", "Inline styles as JS object"],
-              ["condition && <El>", "Render only when true"],
-              ["a ? b : c", "Ternary for if/else rendering"],
-            ].map(([code, desc]) => (
-              <li
-                key={code}
-                className="flex items-center gap-4 px-5 py-3 text-sm hover:bg-gray-50 transition-colors"
-              >
-                <IC>{code}</IC>
-                <span className="text-gray-600">{desc}</span>
+          {/* JSX Attributes */}
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />
+              JSX Attributes & Syntax Rules
+            </h2>
+            <p className="text-slate-500 text-sm mb-4">
+              JSX is similar to HTML, but with some important differences:
+            </p>
+            <CodeBlock code={jsxAttributes} language="jsx" />
+            <ul className="space-y-2 text-slate-600 text-sm mt-4">
+              <li className="flex items-start gap-2">
+                <CheckCircle size={16} className="text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span><strong>className</strong> instead of <code>class</code> (because <code>class</code> is reserved in JavaScript)</span>
               </li>
-            ))}
-          </ul>
-        </div>
+              <li className="flex items-start gap-2">
+                <CheckCircle size={16} className="text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span><strong>camelCase</strong> for event handlers: <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code></span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle size={16} className="text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span>Custom components must <strong>start with uppercase</strong>: <code>{'<MyComponent />'}</code></span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle size={16} className="text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span>Self-closing tags need closing slash: <code>{'<img />'}</code>, <code>{'<input />'}</code></span>
+              </li>
+            </ul>
+          </section>
 
-        {/* ── quiz ──────────────────────────────────────────────────────── */}
-        <SectionHeading>Test Your Knowledge</SectionHeading>
-        <p className="text-gray-600 text-[15px] mb-1">
-          Answer these questions to check how well you understand JSX. Select an
-          option and hit <strong>Check Answer</strong>.
-        </p>
+          {/* JSX vs HTML */}
+          <section className="mb-9">
+            <h2 className="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-1 h-5 bg-emerald-600 rounded-full inline-block" />
+              JSX vs HTML - Quick Comparison
+            </h2>
+            <CodeBlock code={jsxVsHtml} language="jsx" />
+            <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-lg p-4 mt-4">
+              <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+              <p className="text-amber-800 text-sm leading-relaxed">
+                Remember: JSX is stricter than HTML. You need to close all tags, use camelCase for attributes, 
+                and wrap multiple elements in a single parent element.
+              </p>
+            </div>
+          </section>
 
-        <QuizWidget questions={quizQuestions} />
-
-        {/* ── next steps ────────────────────────────────────────────────── */}
-        <SectionHeading>Next Steps</SectionHeading>
-        <p className="text-gray-700 leading-relaxed text-[15px] mb-4">
-          Now that you understand JSX, you're ready to explore how React
-          components are structured — including how props and state make your UI
-          dynamic and interactive.
-        </p>
-
-        <div className="bg-gradient-to-br from-gray-50 to-emerald-50/30 border border-gray-200 rounded-2xl p-5">
-          <p className="text-sm font-semibold text-gray-800 mb-3">
-            Up next in this series:
-          </p>
-          <div className="space-y-2">
-            {[
-              ["Component Structure", "Learn how to break UI into reusable pieces"],
-              ["Props and State", "Pass data into components and handle changes"],
-              ["React Elements", "Understand the building blocks of React UI"],
-            ].map(([title, desc]) => (
-              <div
-                key={title}
-                className="flex items-center gap-3 bg-white border border-gray-100 rounded-xl px-4 py-3 shadow-sm hover:border-emerald-200 hover:shadow-md transition-all cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">{title}</p>
-                  <p className="text-xs text-gray-500">{desc}</p>
-                </div>
+          {/* Practice Exercise */}
+          <section className="mb-9">
+            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6">
+              <h3 className="text-lg font-bold text-blue-900 mb-3 flex items-center gap-2">
+                <Code size={20} /> Practice Time!
+              </h3>
+              <p className="text-blue-800 text-sm mb-4">
+                Try creating a simple JSX element that displays your name and a greeting message. 
+                Use expressions to make it dynamic!
+              </p>
+              <div className="bg-white rounded-lg p-4 border border-blue-200">
+                <p className="text-sm text-slate-700 font-mono">
+                  const name = "Your Name";<br />
+                  const greeting = <h1>Hello, {`name`}!</h1>;
+                </p>
               </div>
-            ))}
+            </div>
+          </section>
+
+          {/* Navigation */}
+          <div className="flex justify-between items-center gap-4">
+            <button
+              onClick={() => navigate("/React/react-getting-started")}
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"
+            >
+              <ChevronLeft size={15} /> Previous
+            </button>
+            <button
+              onClick={() => navigate("/React/react-components")}
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700"
+            >
+              Next <ChevronRight size={15} />
+            </button>
           </div>
         </div>
-
-        {/* ── bottom nav ────────────────────────────────────────────────── */}
-        <div className="flex items-center justify-between mt-12">
-          <button className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-100 border border-gray-200 px-4 py-2 rounded-lg transition-colors shadow-sm">
-            <ChevronLeft className="w-4 h-4" />
-            Previous
-          </button>
-          <button className="flex items-center gap-1.5 text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-lg transition-colors shadow-sm">
-            Next
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-
-      </div>
+      </main>
     </div>
   );
 };

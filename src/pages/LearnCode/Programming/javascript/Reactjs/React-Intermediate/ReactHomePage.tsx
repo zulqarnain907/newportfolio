@@ -15,13 +15,45 @@ import {
   Rocket,
   Globe,
   Layers,
-  
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+// ============================================================================
+// TYPES
+// ============================================================================
+
+interface Feature {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+}
+
+interface Stat {
+  value: string;
+  label: string;
+  icon: React.ElementType;
+}
+
+interface Module {
+  title: string;
+  topics: string[];
+  color: string;
+}
+
+interface Project {
+  name: string;
+  description: string;
+  tech: string[];
+}
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
+
 const ReactHomePage: React.FC = () => {
-  const navigate = useNavigate()
-  const features = [
+  const navigate = useNavigate();
+
+  const features: Feature[] = [
     { icon: Component, title: "Components Based", description: "Learn modern component architecture with hooks" },
     { icon: Zap, title: "React Hooks", description: "useState, useEffect, useContext and more" },
     { icon: Rocket, title: "Real Projects", description: "Build 10+ real-world applications" },
@@ -30,14 +62,13 @@ const ReactHomePage: React.FC = () => {
     { icon: Shield, title: "Best Practices", description: "Industry standard coding patterns" },
   ];
 
-  const stats = [
-    // { value: "50+", label: "Hours of Content", icon: Clock },
+  const stats: Stat[] = [
     { value: "100+", label: "Coding Examples", icon: Code },
     { value: "4+", label: "Real Projects", icon: Trophy },
     { value: "100%", label: "Job Ready", icon: Target },
   ];
 
-  const modules = [
+  const modules: Module[] = [
     {
       title: "React Fundamentals",
       topics: ["JSX Deep Dive", "Components & Props", "State & Lifecycle", "Handling Events", "Conditional Rendering", "Lists & Keys"],
@@ -70,7 +101,7 @@ const ReactHomePage: React.FC = () => {
     }
   ];
 
-  const projects = [
+  const projects: Project[] = [
     {
       name: "E-Commerce App",
       description: "Full shopping cart with payment integration",
@@ -113,42 +144,41 @@ const ReactHomePage: React.FC = () => {
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="text-center">
-            
-            
-            <h1 className="text-5xl lg:text-7xl font-bold text-slate-900 mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-slate-900 mb-6">
               Master React.js
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 to-blue-600 mt-2">
                 Build Modern Web Apps
               </span>
             </h1>
             
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto mb-8">
+            <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 max-w-3xl mx-auto mb-8">
               The most complete React course. Learn hooks, state management, routing, and build
               real-world applications. From beginner to advanced - become a React expert.
             </p>
             
             <div className="flex flex-wrap gap-4 justify-center mb-12">
               <button
-              onClick={()=>navigate("/React/react-introduction")}
-               className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg transition-all transform hover:scale-105">
+                onClick={() => navigate("/React/react-introduction")}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:shadow-lg transition-all transform hover:scale-105"
+              >
                 <PlayCircle className="w-5 h-5" />
                 Start Learning Now
                 <ArrowRight className="w-5 h-5" />
               </button>
-              {/* <button className="inline-flex items-center gap-2 bg-white text-slate-700 px-8 py-4 rounded-xl font-semibold text-lg border-2 border-slate-200 hover:border-cyan-300 transition-all">
-                <BookOpen className="w-5 h-5" />
-                View Curriculum
-              </button> */}
             </div>
             
             {/* Stats */}
-            <div className="grid grid-cols-3 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-              {stats.map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="text-3xl lg:text-4xl font-bold text-cyan-600">{stat.value}</div>
-                  <div className="text-sm text-slate-500 mt-1">{stat.label}</div>
-                </div>
-              ))}
+            <div className="grid grid-cols-3 md:grid-cols-3 gap-6 lg:gap-8 max-w-3xl mx-auto">
+              {stats.map((stat, index) => {
+                const Icon = stat.icon;
+                return (
+                  <div key={index} className="text-center">
+                    <Icon className="w-8 h-8 lg:w-10 lg:h-10 text-cyan-600 mx-auto mb-2" />
+                    <div className="text-2xl lg:text-4xl font-bold text-cyan-600">{stat.value}</div>
+                    <div className="text-xs sm:text-sm text-slate-500 mt-1">{stat.label}</div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -173,15 +203,18 @@ const ReactHomePage: React.FC = () => {
 
           {/* Features Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            {features.map((feature, index) => (
-              <div key={index} className="bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-200 hover:shadow-lg transition-all group">
-                <div className="w-12 h-12 bg-gradient-to-br from-cyan-100 to-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <feature.icon className="w-6 h-6 text-cyan-600" />
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <div key={index} className="bg-gradient-to-br from-slate-50 to-white p-6 rounded-2xl border border-slate-200 hover:shadow-lg transition-all group">
+                  <div className="w-12 h-12 bg-gradient-to-br from-cyan-100 to-blue-100 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                    <Icon className="w-6 h-6 text-cyan-600" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{feature.title}</h3>
+                  <p className="text-slate-600">{feature.description}</p>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{feature.title}</h3>
-                <p className="text-slate-600">{feature.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -276,9 +309,9 @@ const ReactHomePage: React.FC = () => {
                 ))}
               </div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+            <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 lg:p-8">
               <div className="text-center">
-                <div className="text-5xl font-bold text-white mb-2">Complete Package</div>
+                <div className="text-4xl lg:text-5xl font-bold text-white mb-2">Complete Package</div>
                 <div className="text-cyan-200 mb-6">Everything you need in one course</div>
                 <div className="space-y-3 text-left text-white">
                   <div className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-300"/> 50+ Hours of Video Content</div>
@@ -346,19 +379,13 @@ const ReactHomePage: React.FC = () => {
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
             <button 
-             onClick={()=>navigate("/React/react-introduction")}
-            className="bg-white text-cyan-600 px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-xl transition-all transform hover:scale-105 inline-flex items-center gap-2">
+              onClick={() => navigate("/React/react-introduction")}
+              className="bg-white text-cyan-600 px-6 sm:px-8 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg hover:shadow-xl transition-all transform hover:scale-105 inline-flex items-center gap-2"
+            >
               <PlayCircle className="w-5 h-5" />
               Start Learning Now
             </button>
-            {/* <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white/10 transition-all inline-flex items-center gap-2">
-              <BookOpen className="w-5 h-5" />
-              Download Syllabus
-            </button> */}
           </div>
-          {/* <p className="text-cyan-200 text-sm mt-6">
-            ✓ Lifetime access ✓ 30-day money-back guarantee ✓ Certificate on completion ✓ Downloadable resources
-          </p> */}
         </div>
       </div>
 
