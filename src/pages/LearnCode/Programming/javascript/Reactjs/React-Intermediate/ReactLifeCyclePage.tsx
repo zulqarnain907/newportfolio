@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   ChevronRight,
-  ChevronLeft,
   Home,
   Copy,
   Check,
@@ -332,15 +331,7 @@ function UserProfile({ userId }) {
             <span className="text-emerald-400 font-semibold">Lifecycle</span>
           </div>
 
-          {/* ── Nav ────────────────────────────────────────────────── */}
-          <div className="flex justify-between mb-8">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
-              <ChevronLeft size={15} /> React HOME
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-600 bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-500 transition-colors cursor-pointer shadow-lg shadow-emerald-900/30">
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
+         
 
           {/* ── Hero ───────────────────────────────────────────────── */}
           <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-slate-900 to-slate-800 p-7 mb-8 lifecycle-glow">
@@ -809,39 +800,6 @@ function UserProfile({ userId }) {
             </div>
           </section>
 
-          {/* ── Bottom Nav ─────────────────────────────────────────── */}
-          <div className="flex justify-between mb-10">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
-              <ChevronLeft size={15} /> React HOME
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-600 bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-500 transition-colors cursor-pointer shadow-lg shadow-emerald-900/30">
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
-
-          {/* ── Cards ───────────────────────────────────────────────── */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">💻</div>
-              <h3 className="font-extrabold text-white text-base mb-2">Practice Lifecycle</h3>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">
-                Hands-on exercises to cement what you just learned about component lifecycles.
-              </p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-blue-600 px-4 py-2 rounded-lg hover:bg-blue-500 transition-colors cursor-pointer">
-                Start Practice →
-              </button>
-            </div>
-            <div className="bg-gradient-to-br from-amber-950/40 to-slate-900 border border-amber-500/20 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">🎯</div>
-              <h3 className="font-extrabold text-amber-100 text-base mb-2">Interview Questions</h3>
-              <p className="text-amber-900/80 text-slate-400 text-sm mb-4 leading-relaxed">
-                Top React lifecycle interview questions asked at top companies.
-              </p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-amber-600 px-4 py-2 rounded-lg hover:bg-amber-500 transition-colors cursor-pointer">
-                Start Prep →
-              </button>
-            </div>
-          </div>
 
         </div>
       </div>

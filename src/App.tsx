@@ -83,11 +83,13 @@ import { DSAtRoutes } from "./pages/LearnCode/Programming/dsawithjava/DSARoutes"
 import DSALayout from "./pages/LearnCode/Programming/dsawithjava/DSALayout";
 import NumpyHomePage from "./pages/LearnCode/Programming/numpy/NumpyHomePage";
 import PandasHomePage from "./pages/LearnCode/Programming/pandas/PandasHomePage";
+import { LearnProvider } from "./context/LearnContext";
 
 
 
 const App = () => (
-  <BrowserRouter>
+  <LearnProvider>
+    <BrowserRouter>
    
 
     <main className="">
@@ -434,7 +436,8 @@ const App = () => (
 
     {/* Floating AI button — global, outside Routes */}
     <AIAskButton />
-  </BrowserRouter>
+    </BrowserRouter>
+  </LearnProvider>
 );
 
 export default App;

@@ -1,161 +1,40 @@
-import {  useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Code } from "lucide-react";
 import { ToggleSideBarButton } from "../../../../../components/ui/TogleSideBarButton";
 import ReactSidebar from "./ReactSidebar";
 
+interface SidebarSection {
+  title: string;
+  items: string[];
+}
 
-// const sidebarSections = [
-//   {
-//     title: "React Tutorial",
-//     items: [
-//       "React HOME",
-//       "React Introduction",
-//       "React Getting Started",
-//       "React ES6",
-//       "React Render HTML",
-//       "React JSX",
-
-//       "React Components",
-//       "React Function Components",
-//       "React Class Components",
-
-//       "React Props",
-//       "React State",
-//       "React Lifecycle",
-
-//       "React Events",
-//       "React Forms",
-
-//       "React Conditional Rendering",
-//       "React Lists",
-//       "React Keys",
-
-//       "React Styling",
-//       "React CSS",
-//       "React Sass",
-//       "React Bootstrap",
-//       "React Tailwind",
-
-//       "React Router",
-
-//       "React Hooks",
-//       "React useState",
-//       "React useEffect",
-//       "React useContext",
-//       "React useRef",
-//       "React useMemo",
-//       "React useCallback",
-
-//       "React HOC"
-//     ],
-//   },
-
-//   {
-//     title: "Advanced React",
-//     items: [
-//       "React Context API",
-//       "React ForwardRef",
-//       "React Custom Hooks",
-
-//       "React Performance",
-//       "React Code Splitting",
-//       "React Lazy Loading",
-//       "React Suspense",
-//       "React Error Boundaries"
-//     ],
-//   },
-
-//   {
-//     title: "React Ecosystem",
-//     items: [
-//       "React Axios",
-//       "React useQuery",
-//       "React Redux",
-//       "React Toolkit",
-//       "React Jest",
-//       "React Deployment"
-//     ],
-//   },
-
-//   // {
-//   //   title: "React Interview Preparation",
-//   //   items: [
-//   //     "React Interview Questions",
-//   //     "React Basic Questions",
-//   //     "React Advanced Questions",
-
-//   //     "React State vs Props",
-//   //     "React Virtual DOM",
-//   //     "React Controlled vs Uncontrolled Components",
-
-//   //     "React Hooks Interview Questions",
-//   //     "React useState Questions",
-//   //     "React useEffect Questions",
-//   //     "React useRef Questions",
-//   //     "React useMemo vs useCallback",
-
-//   //     "
-
-//   //     "React Coding Challenges",
-// 
-//   {
-//     title: "React Projects",
-//     items: [
-//       "React Todo App",
-//       "React Weather App",
-//       "React Calculator"
-//     ],
-//   },
-// ];
-const sidebarSections = [
+const sidebarSections: SidebarSection[] = [
   {
     title: "React Basics",
     items: [
-
       "React Introduction",
       "React ES6",
       "React Getting Started",
-
-      // Core JS needed for React
-      
-
-      // Rendering + Syntax
       "React Render HTML",
       "React JSX",
-
-      // Components (foundation)
       "React Components",
       "React Function Components",
       "React Class Components",
-
-      // Data Handling
       "React Props",
       "React State",
-
-      // Lifecycle (after state understanding)
       "React Lifecycle",
-
-      // User Interaction
       "React Events",
       "React Forms",
-
-      // Rendering Logic
       "React Conditional Rendering",
       "React Lists",
       "React Keys",
-
-      // Styling
       "React Styling",
       "React CSS",
       "React Sass",
       "React Bootstrap",
       "React Tailwind",
-
-      // Routing (after basics)
       "React Router",
-
-      // Hooks (very important modern React)
       "React Hooks",
       "React useState",
       "React useEffect",
@@ -163,76 +42,138 @@ const sidebarSections = [
       "React useRef",
       "React useMemo",
       "React useCallback",
-
-      // Higher Order Components (advanced pattern)
-      "React HOC"
+      "React HOC",
     ],
   },
-
   {
     title: "Advanced React",
     items: [
-      // Advanced Patterns
       "React Context API",
       "React ForwardRef",
       "React Custom Hooks",
-
-      // Performance & Optimization
       "React Performance",
       "React Code Splitting",
       "React Lazy Loading",
       "React Suspense",
-      "React Error Boundaries"
+      "React Error Boundaries",
     ],
   },
-
   {
     title: "React Ecosystem",
     items: [
-      // API & Data Fetching
       "React Axios",
       "React useQuery",
-
-      // State Management
       "React Redux",
       "React Toolkit",
-
-      // Testing & Deployment
       "React Jest",
-      "React Deployment"
+      "React Deployment",
     ],
   },
-
   {
     title: "React Projects",
-    items: [
-      // Beginner → Intermediate progression
-      "React Todo App",
-      "React Calculator",
-      "React Weather App"
-    ],
+    items: ["React Todo App", "React Calculator", "React Weather App"],
   },
+  {
+    title:"React Interview Questios",
+    items:["React Interview Questions"]
+  }
 ];
-const ReactLayout = () => {
-    const navigate = useNavigate()
-  const [activeItem, setActiveItem] = useState(localStorage.getItem("activeItem") || "React Introduction");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  localStorage.setItem("activeItem", activeItem);
-useEffect(()=>{
-   const saved = localStorage.getItem("activeItem");
- if(saved) setActiveItem(saved);
-},[])
-  return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#f8fafc",
-        fontFamily: "'Plus Jakarta Sans', sans-serif",
-        marginTop: 96,
-      }}
-    >
-      <div className="flex flex-col lg:flex-row relative">
 
+// Single source of truth: item name <-> slug conversion
+// Isse duplicate logic aur case-mismatch bug dono fix hote hain
+const itemToSlug = (item: string): string =>
+  item.toLowerCase().split(" ").join("-");
+
+// Reverse lookup map: "react-introduction" -> "React Introduction"
+// Yeh string-based reverse-capitalization guess karne se zyada reliable hai
+const slugToItemMap: Record<string, string> = sidebarSections
+  .flatMap((section) => section.items)
+  .reduce((acc, item) => {
+    acc[itemToSlug(item)] = item;
+    return acc;
+  }, {} as Record<string, string>);
+
+const DEFAULT_ITEM = "React Introduction";
+
+type PrevNextProps = {
+  currentSlug: string;
+  navigate: ReturnType<typeof useNavigate>;
+  itemToSlug: (item: string) => string;
+  allTopics: string[];
+};
+
+function ReactPrevNextNavigation({
+  currentSlug,
+  navigate,
+  itemToSlug,
+  allTopics,
+}: PrevNextProps) {
+  const currentTopic = allTopics.find((t) => itemToSlug(t) === currentSlug);
+  const currentIndex = currentTopic ? allTopics.indexOf(currentTopic) : -1;
+
+  const prevTopic = currentIndex > 0 ? allTopics[currentIndex - 1] : null;
+  const nextTopic =
+    currentIndex >= 0 && currentIndex < allTopics.length - 1
+      ? allTopics[currentIndex + 1]
+      : null;
+
+  const buttonBase =
+    "px-4 py-2 rounded text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed";
+
+  return (
+    <div className="mt-6 flex items-center justify-between gap-3">
+      <button
+        type="button"
+        className={`${buttonBase} bg-[#E7E9EB] hover:bg-gray-200 text-gray-800 `}
+        disabled={!prevTopic}
+        onClick={() => {
+          if (!prevTopic) return;
+          navigate(`/React/${itemToSlug(prevTopic)}`);
+        }}
+      >
+        ← Previous
+      </button>
+
+      <div className=" font-bold text-gray-800 whitespace-nowrap">
+        {currentTopic ? currentTopic : ""}
+      </div>
+
+      <button
+        type="button"
+        className={`${buttonBase} bg-emerald-600 hover:bg-emerald-700 rounded-lg text-white`}
+        disabled={!nextTopic}
+        onClick={() => {
+          if (!nextTopic) return;
+          navigate(`/React/${itemToSlug(nextTopic)}`);
+        }}
+      >
+        Next →
+      </button>
+    </div>
+  );
+}
+
+const ReactLayout = () => {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const currentSlug = pathname.split("/").pop() ?? "";
+  const [activeItem, setActiveItem] = useState<string>(DEFAULT_ITEM);
+  const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    const matchedItem = slugToItemMap[currentSlug];
+    setActiveItem(matchedItem ?? DEFAULT_ITEM);
+  }, [currentSlug]);
+
+  const handleItemClick = (item: string) => {
+    setActiveItem(item);
+    navigate(`/React/${itemToSlug(item)}`);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans mt-24">
+      <div className="flex flex-col lg:flex-row relative">
         {/* Sidebar */}
         <ReactSidebar
           sections={sidebarSections}
@@ -240,15 +181,7 @@ useEffect(()=>{
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
           activeItem={activeItem}
-        onItemClick={(item) => {
-  setActiveItem(item);
-
-  const slug = item
-    .toLowerCase()
-    .replace(/\s+/g, "-"); // convert to URL
-
-  navigate(`/React/${slug}`);
-}}
+          onItemClick={handleItemClick}
           title="React Tutorial"
           icon={<Code className="w-5 h-5 text-[#04AA6D]" />}
           accentBgClass="bg-[#04AA6D]"
@@ -264,8 +197,15 @@ useEffect(()=>{
         {/* Page content injected here by React Router */}
         <main className="flex-1 min-w-0">
           <Outlet />
-        </main>
 
+          {/* Prev / Next navigation */}
+          <div className="pb-28 mx-10"><ReactPrevNextNavigation
+            currentSlug={currentSlug}
+            navigate={navigate}
+            itemToSlug={itemToSlug}
+            allTopics={sidebarSections.flatMap((s) => s.items)}
+          /></div>
+        </main>
       </div>
     </div>
   );

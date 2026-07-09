@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   ChevronRight,
-  ChevronLeft,
   Home,
   Copy,
   Check,
@@ -69,9 +68,9 @@ function CodeBlock({ code, language = "jsx", filename }: { code: string; languag
         <pre className="m-0 font-mono text-sm leading-7"><code className="text-slate-300" dangerouslySetInnerHTML={{ __html: hl(code) }} /></pre>
       </div>
       <div className="bg-slate-900 border-t border-slate-700 px-4 py-2.5 flex justify-end">
-        <button className="flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-lime-600 to-green-500 px-4 py-2 rounded-lg shadow-lg shadow-lime-900/40 hover:opacity-90 transition-opacity cursor-pointer">
+        {/* <button className="flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-lime-600 to-green-500 px-4 py-2 rounded-lg shadow-lg shadow-lime-900/40 hover:opacity-90 transition-opacity cursor-pointer">
           <Play size={12} fill="white" /> Try it Yourself »
-        </button>
+        </button> */}
       </div>
     </div>
   );
@@ -1066,14 +1065,7 @@ it("form works", () => {
           </div>
 
           {/* ── Nav ────────────────────────────────────────────────── */}
-          <div className="flex justify-between mb-8">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
-              <ChevronLeft size={15} /> Previous
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-600 border border-lime-600 text-white text-sm font-semibold hover:bg-lime-500 transition-colors cursor-pointer shadow-lg shadow-lime-900/40">
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
+        
 
           {/* ── Hero ───────────────────────────────────────────────── */}
           <div className="rounded-2xl border border-lime-500/20 bg-gradient-to-br from-slate-900 via-lime-950/20 to-slate-900 p-7 mb-8 relative overflow-hidden">
@@ -1550,38 +1542,6 @@ it("form works", () => {
           </section>
 
           {/* ── Bottom Nav ─────────────────────────────────────────── */}
-          <div className="flex justify-between mb-10">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
-              <ChevronLeft size={15} /> Previous
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-lime-600 border border-lime-600 text-white text-sm font-semibold hover:bg-lime-500 transition-colors cursor-pointer shadow-lg shadow-lime-900/40">
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
-
-          {/* ── Cards ─────────────────────────────────────────────── */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">💻</div>
-              <h3 className="font-extrabold text-white text-base mb-2">Practice Testing</h3>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">
-                Write tests for a Todo app, UserCard component, and a custom useLocalStorage hook from scratch.
-              </p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-lime-600 px-4 py-2 rounded-lg hover:bg-lime-500 transition-colors cursor-pointer">
-                Start Exercises →
-              </button>
-            </div>
-            <div className="bg-gradient-to-br from-amber-950/40 to-slate-900 border border-amber-500/20 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">🎯</div>
-              <h3 className="font-extrabold text-amber-100 text-base mb-2">Interview Prep</h3>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">
-                Testing interview questions — unit vs integration, mocking strategies, TDD, and coverage.
-              </p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-amber-600 px-4 py-2 rounded-lg hover:bg-amber-500 transition-colors cursor-pointer">
-                Start Prep →
-              </button>
-            </div>
-          </div>
 
         </div>
       </div>

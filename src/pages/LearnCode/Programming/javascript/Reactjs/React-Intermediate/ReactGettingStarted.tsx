@@ -1,12 +1,12 @@
 import { useState, useCallback, memo } from "react";
 import {
   ChevronRight,
-  ChevronLeft,
+  // ChevronLeft,
   Home,
   Play,
   CheckCircle,
-  ArrowRight,
-  ExternalLink,
+  // ArrowRight,
+  // ExternalLink,
   Copy,
   Check,
   Terminal,
@@ -15,7 +15,8 @@ import {
   Rocket,
   AlertCircle,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+
+
 
 // ============================================================================
 // TYPES
@@ -35,7 +36,7 @@ interface CodeBlockProps {
  * Memoized to prevent unnecessary re-renders
  */
 const CodeBlock = memo(({ code, language = "bash" }: CodeBlockProps) => {
-  const navigate = useNavigate();
+
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
@@ -44,9 +45,7 @@ const CodeBlock = memo(({ code, language = "bash" }: CodeBlockProps) => {
     setTimeout(() => setCopied(false), 2000);
   }, [code]);
 
-  const handleTryItYourself = useCallback(() => {
-    navigate("/all-compilers", { state: { code, language: "React JS" } });
-  }, [navigate, code, language]);
+ 
 
   return (
     <div className="rounded-lg overflow-hidden border border-slate-200 shadow-md my-4">
@@ -72,14 +71,7 @@ const CodeBlock = memo(({ code, language = "bash" }: CodeBlockProps) => {
             {copied ? <Check size={13} /> : <Copy size={13} />}
             {copied ? "Copied!" : "Copy"}
           </button>
-          {language === "jsx" && (
-            <button
-              onClick={handleTryItYourself}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-gradient-to-r from-emerald-600 to-emerald-500 text-white hover:from-emerald-700 hover:to-emerald-600 transition-all"
-            >
-              <Play size={13} fill="white" /> Try it Yourself »
-            </button>
-          )}
+          
         </div>
       </div>
 
@@ -98,7 +90,7 @@ CodeBlock.displayName = "CodeBlock";
 /**
  * Navigation Button Component - Reusable button for prev/next navigation
  */
-const NavButton = ({
+export const NavButton = ({
   children,
   onClick,
   isPrimary = false,
@@ -243,15 +235,6 @@ ReactDOM.render(<App />, document.getElementById('root'));`;
             </span>
           </div>
 
-          {/* ===== TOP NAVIGATION ===== */}
-          <div className="flex justify-between mb-8">
-            <NavButton>
-              <ChevronLeft size={15} /> React Introduction
-            </NavButton>
-            <NavButton isPrimary>
-              Next <ChevronRight size={15} />
-            </NavButton>
-          </div>
 
           {/* ===== HERO SECTION ===== */}
           <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-white border border-emerald-100 rounded-xl p-7 md:p-9 mb-9">
@@ -474,46 +457,8 @@ ReactDOM.render(<App />, document.getElementById('root'));`;
             </div>
           </section>
 
-          {/* ===== BOTTOM NAVIGATION ===== */}
-          <div className="flex justify-between mb-10">
-            <NavButton>
-              <ChevronLeft size={15} /> React Introduction
-            </NavButton>
-            <NavButton isPrimary>
-              Next <ChevronRight size={15} />
-            </NavButton>
-          </div>
 
-          {/* ===== BOTTOM CARDS ===== */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Practice Card */}
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-6 shadow-xl transition-all hover:-translate-y-1 hover:shadow-2xl">
-              <div className="text-2xl mb-2">💻</div>
-              <h3 className="font-extrabold text-white text-base mb-2">
-                Practice React
-              </h3>
-              <p className="text-slate-300 text-xs leading-relaxed mb-4">
-                Hands-on exercises to reinforce what you learn
-              </p>
-              <button className="bg-blue-500 text-white rounded-lg px-5 py-2 text-xs font-bold flex items-center gap-1.5 hover:bg-blue-600 transition-all">
-                Start Practice <ArrowRight size={14} />
-              </button>
-            </div>
 
-            {/* Interview Card */}
-            <div className="bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 rounded-xl p-6 transition-all hover:-translate-y-1 hover:shadow-lg">
-              <div className="text-2xl mb-2">🎯</div>
-              <h3 className="font-extrabold text-amber-800 text-base mb-2">
-                React Interview Prep
-              </h3>
-              <p className="text-amber-700 text-xs leading-relaxed mb-4">
-                Top React interview questions & answers
-              </p>
-              <button className="bg-amber-600 text-white rounded-lg px-5 py-2 text-xs font-bold flex items-center gap-1.5 hover:bg-amber-700 transition-all">
-                Start <ExternalLink size={14} />
-              </button>
-            </div>
-          </div>
         </div>
       </main>
     </div>

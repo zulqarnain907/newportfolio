@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   Copy,
   Check,
-  ChevronLeft,
   ChevronRight,
   Lightbulb,
   AlertTriangle,
@@ -343,23 +342,7 @@ const InterceptorFlow: React.FC = () => {
           ))}
         </div>
 
-        {/* navigation */}
-        <div className="flex justify-between">
-          <button
-            onClick={() => setStep((s) => Math.max(0, s - 1))}
-            disabled={step === 0}
-            className="flex items-center gap-1.5 text-sm font-medium px-4 py-2 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200 disabled:opacity-40 transition-all"
-          >
-            <ChevronLeft className="w-4 h-4" />Back
-          </button>
-          <button
-            onClick={() => setStep((s) => Math.min(steps.length - 1, s + 1))}
-            disabled={step === steps.length - 1}
-            className="flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-40 transition-all"
-          >
-            Next<ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
+     
       </div>
     </div>
   );
@@ -1067,19 +1050,7 @@ useEffect(() => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* sticky nav */}
-      <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm">
-        <button className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg transition-colors">
-          <ChevronLeft className="w-4 h-4" />Previous
-        </button>
-        <span className="hidden sm:flex items-center gap-1.5 text-xs text-gray-400 font-mono">
-          React <ChevronRight className="w-3 h-3" />
-          <span className="text-blue-600 font-semibold">Axios</span>
-        </span>
-        <button className="flex items-center gap-1.5 text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 px-4 py-1.5 rounded-lg transition-colors shadow-sm">
-          Next<ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
+   
 
       <div className="max-w-3xl mx-auto px-5 py-8 pb-24">
 
@@ -1358,15 +1329,7 @@ useEffect(() => {
           </div>
         </div>
 
-        {/* bottom nav */}
-        <div className="flex items-center justify-between mt-12">
-          <button className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-100 border border-gray-200 px-4 py-2 rounded-lg transition-colors shadow-sm">
-            <ChevronLeft className="w-4 h-4" />Previous
-          </button>
-          <button className="flex items-center gap-1.5 text-sm font-semibold text-white bg-blue-500 hover:bg-blue-600 px-5 py-2 rounded-lg transition-colors shadow-sm">
-            Next<ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
+      
 
       </div>
     </div>

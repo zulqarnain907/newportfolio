@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ChevronRight,
-  ChevronLeft,
+  // ChevronLeft,
   Home,
-  Play,
+  // Play,
   CheckCircle,
   Copy,
   Check,
@@ -11,7 +11,8 @@ import {
   Lightbulb,
   AlertTriangle,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+
+import { useLearnContext } from "../../../../../../context/LearnContext";
 
 // ============================================================================
 // TYPES
@@ -30,7 +31,7 @@ interface CodeBlockProps {
  * CodeBlock Component - Displays code with copy and try-it-yourself functionality
  */
 const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -39,9 +40,7 @@ const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleTryItYourself = () => {
-    navigate("/all-compilers", { state: { code, language: "React JS" } });
-  };
+ 
 
   return (
     <div className="rounded-xl overflow-hidden border border-slate-700 shadow-xl my-6">
@@ -68,14 +67,7 @@ const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
             {copied ? <Check size={12} /> : <Copy size={12} />}
             {copied ? "Copied!" : "Copy"}
           </button>
-          {language === "jsx" && (
-            <button
-              onClick={handleTryItYourself}
-              className="flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-1.5 rounded-md shadow-lg hover:opacity-90 transition-opacity"
-            >
-              <Play size={12} fill="white" /> Try it Yourself »
-            </button>
-          )}
+         
         </div>
       </div>
       <div className="bg-slate-900 p-5 overflow-x-auto">
@@ -133,7 +125,11 @@ const InfoCard = ({
 // ============================================================================
 
 const ReactPropsPage = () => {
-  const navigate = useNavigate();
+  const { setSelectedTopic } = useLearnContext();
+
+  useEffect(() => {
+    setSelectedTopic('Props');
+  }, [setSelectedTopic]);
 
   // Code Examples
   const basicProps = `// Props are like function parameters
@@ -271,18 +267,7 @@ function Greeting({ name, age = 18 }) {
             <span className="text-emerald-600 font-semibold">Props</span>
           </div>
 
-          {/* Top Navigation */}
-          <div className="flex justify-between mb-8">
-            <button className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300">
-              <ChevronLeft size={15} /> Components
-            </button>
-            <button 
-              onClick={() => navigate("/React/react-state")}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700"
-            >
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
+       
 
           {/* Hero Section */}
           <div className="bg-gradient-to-br from-emerald-50 via-sky-50 to-white border border-emerald-100 rounded-xl p-7 md:p-9 mb-9">
@@ -482,21 +467,7 @@ function UserCard({ name, role, email }) {
             </div>
           </section>
 
-          {/* Navigation */}
-          <div className="flex justify-between items-center gap-4">
-            <button
-              onClick={() => navigate("/React/react-components")}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"
-            >
-              <ChevronLeft size={15} /> Previous
-            </button>
-            <button
-              onClick={() => navigate("/React/react-state")}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700"
-            >
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
+         
         </div>
       </main>
     </div>

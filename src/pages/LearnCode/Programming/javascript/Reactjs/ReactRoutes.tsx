@@ -30,6 +30,7 @@ import ReactUseMemoPage from "./React-Intermediate/ReactUseMemoPage";
 import ReactUseQueryPage from "./React-Intermediate/ReactUseQueryPage";
 import ReactUseRefPage from "./React-Intermediate/ReactUseRefPage";
 import ReactUseStatePage from "./React-Intermediate/ReactUseStatePage";
+import ReactInterviewQuestions from "./react-interview/React.Interview";
 import ReactCodeSplittingPage from "./ReactAdvance/ReactCodeSplittingPage";
 import ReactContextAPIPage from "./ReactAdvance/ReactContextAPIPage";
 import ReactCustomHooksPage from "./ReactAdvance/ReactCustomHooksPage";
@@ -51,8 +52,9 @@ export const reactRoutes = [
   // { path: "", element: <ReactIntroPage/> }, /
   // { path: "react-home", element: <ReactHomePage /> },
   { path: "react-introduction", element: <ReactIntroPage /> },
-  { path: "react-getting-started", element: <ReactGettingStartedPage /> },
   { path: "react-es6", element: <ReactES6Page /> },
+  
+  { path: "react-getting-started", element: <ReactGettingStartedPage /> },
   { path: "react-render-html", element: <ReactRenderHtmlPage /> },
   { path: "react-jsx", element: <ReactJSXPage /> },
   { path: "react-components", element: <ReactComponentsPage/> },
@@ -97,5 +99,5 @@ export const reactRoutes = [
           {path: "react-todo-app", element: <ReactToDoAppProjectTutorialPage/> },
           {path: "react-weather-app", element: <WeatherAppProjectPage/> },
           {path: "react-calculator", element: <ReactCalculatorAppProjectPage/> },
-          // {path: "react-testing", element: <ReactTestingPage/> },
+          {path: "react-interview-questions", element: <ReactInterviewQuestions/> },
 ];

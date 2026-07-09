@@ -1,11 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ChevronRight,
-  ChevronLeft,
+  // ChevronLeft,
   Home,
   Play,
-  ArrowRight,
-  ExternalLink,
   Copy,
   Check,
   Box,
@@ -15,6 +13,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useLearnContext } from "../../../../../../context/LearnContext";
+// import { useNavigateWithTopic } from "../../../../../../hooks/useNavigateWithTopic";
 
 
 // ─── Syntax Highlighter (CSS-class based, no external lib) ──────────────────
@@ -147,7 +147,12 @@ function CodeBlock({ code, language = "jsx" }: { code: string; language?: string
 // ─── Main Page ───────────────────────────────────────────────────────────────
 const ReactES6Page = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-const navigate = useNavigate();
+  // const navigate = useNavigate();
+  const { setSelectedTopic } = useLearnContext();
+
+  useEffect(() => {
+    setSelectedTopic('ES6');
+  }, [setSelectedTopic]);
   const arrowFunctionExample = `// ES5 function
 function greet(name) {
   return "Hello " + name;
@@ -347,14 +352,7 @@ const adultNames = users
                 <span style={{ color: "#059669", fontWeight: 600 }}>React ES6</span>
               </div>
 
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 32 }}>
-                <button onClick={()=>navigate("/React/react-introduction")}
-                 className="nav-btn" style={NAV_BTN}><ChevronLeft size={15} /> React introduction</button>
-                <button onClick={()=>navigate("/React/react-getting-started")}
-                 className="nav-btn" style={{ ...NAV_BTN, background: "#059669", color: "#fff", border: "1.5px solid #059669", boxShadow: "0 2px 10px #05966940" }}>
-                  Next <ChevronRight size={15} />
-                </button>
-              </div>
+
 
               <div style={{
                 background: "linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%)",
@@ -555,50 +553,9 @@ const adultNames = users
   </div>
 </section>
 
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 40 }}>
-                <button className="nav-btn" style={NAV_BTN}><ChevronLeft size={15} /> React Getting Started</button>
-                <button className="nav-btn" style={{ ...NAV_BTN, background: "#059669", color: "#fff", border: "1.5px solid #059669", boxShadow: "0 2px 10px #05966940" }}>
-                  Next <ChevronRight size={15} />
-                </button>
-              </div>
+              
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="card" style={{
-                  background: "linear-gradient(135deg, #0f172a, #1e3a5f)",
-                  borderRadius: 14, padding: "24px 24px",
-                  boxShadow: "0 4px 20px #0f172a22",
-                }}>
-                  <div style={{ fontSize: 22, marginBottom: 8 }}>💻</div>
-                  <h3 style={{ fontWeight: 800, color: "#fff", margin: "0 0 8px", fontSize: 16 }}>Practice React</h3>
-                  <p style={{ color: "#94a3b8", fontSize: 13, margin: "0 0 16px", lineHeight: 1.5 }}>Hands-on exercises to reinforce what you learn</p>
-                  <button style={{
-                    background: "#3b82f6", color: "#fff", border: "none",
-                    borderRadius: 8, padding: "8px 18px", fontWeight: 700,
-                    fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", gap: 6,
-                  }}>
-                    Start Practice <ArrowRight size={14} />
-                  </button>
-                </div>
-
-                <div className="card" style={{
-                  background: "linear-gradient(135deg, #fffbeb, #fef3c7)",
-                  border: "1.5px solid #fde68a",
-                  borderRadius: 14, padding: "24px 24px",
-                  boxShadow: "0 4px 20px #d9770610",
-                }}>
-                  <div style={{ fontSize: 22, marginBottom: 8 }}>🎯</div>
-                  <h3 style={{ fontWeight: 800, color: "#92400e", margin: "0 0 8px", fontSize: 16 }}>React Interview Prep</h3>
-                  <p style={{ color: "#b45309", fontSize: 13, margin: "0 0 16px", lineHeight: 1.5 }}>Top React interview questions & answers</p>
-                  <button style={{
-                    background: "#d97706", color: "#fff", border: "none",
-                    borderRadius: 8, padding: "8px 18px", fontWeight: 700,
-                    fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", gap: 6,
-                  }}>
-                    Start <ExternalLink size={14} />
-                  </button>
-                </div>
-              </div>
-
+            
             </div>
           </main>
           

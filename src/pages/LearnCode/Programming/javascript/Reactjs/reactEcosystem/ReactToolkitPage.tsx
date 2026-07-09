@@ -5,7 +5,6 @@ import {
   Home,
   Copy,
   Check,
-  Play,
   AlertCircle,
   Info,
   BookOpen,
@@ -100,12 +99,6 @@ function CodeBlock({
         </pre>
       </div>
 
-      {/* Footer */}
-      <div className="bg-slate-900 border-t border-slate-700 px-4 py-2.5 flex justify-end">
-        <button className="flex items-center gap-2 text-xs font-bold text-white bg-gradient-to-r from-teal-600 to-cyan-500 px-4 py-2 rounded-lg shadow-lg shadow-teal-900/40 hover:opacity-90 transition-opacity cursor-pointer">
-          <Play size={12} fill="white" /> Try it Yourself »
-        </button>
-      </div>
     </div>
   );
 }
@@ -1562,43 +1555,6 @@ const store = configureStore({
             </div>
           </section>
 
-          {/* Bottom Nav */}
-          <div className="flex justify-between mb-10">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
-              <ChevronLeft size={15} /> Redux Intro
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-teal-600 border border-teal-600 text-white text-sm font-semibold hover:bg-teal-500 transition-colors cursor-pointer shadow-lg shadow-teal-900/30">
-              RTK Query <ChevronRight size={15} />
-            </button>
-          </div>
-
-          {/* Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">💻</div>
-              <h3 className="font-extrabold text-white text-base mb-2">
-                Practice RTK
-              </h3>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">
-                Build a full-stack-style blog app using createSlice, createAsyncThunk, and RTK Query.
-              </p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-teal-600 px-4 py-2 rounded-lg hover:bg-teal-500 transition-colors cursor-pointer">
-                Start Practice →
-              </button>
-            </div>
-            <div className="bg-gradient-to-br from-amber-950/40 to-slate-900 border border-amber-500/20 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">🎯</div>
-              <h3 className="font-extrabold text-amber-100 text-base mb-2">
-                Interview Prep
-              </h3>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">
-                RTK interview questions — Immer, memoization, RTK Query, entity adapters and more.
-              </p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-amber-600 px-4 py-2 rounded-lg hover:bg-amber-500 transition-colors cursor-pointer">
-                Start Prep →
-              </button>
-            </div>
-          </div>
 
         </div>
       </div>

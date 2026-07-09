@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Copy, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Copy, Check, } from "lucide-react";
 
 // ── tiny reusable copy button ──────────────────────────────────────────────
 const CopyButton: React.FC<{ code: string }> = ({ code }) => {
@@ -102,18 +102,7 @@ root2.render(<Dashboard />);`;
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* ── top nav bar ── */}
-      <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
-        <button className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg transition-colors">
-          <ChevronLeft className="w-4 h-4" />
-          Previous
-        </button>
-        <button className="flex items-center gap-1.5 text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-4 py-1.5 rounded-lg transition-colors shadow-sm">
-          Next
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
-
+  
       {/* ── page body ── */}
       <div className="max-w-3xl mx-auto px-5 py-8 pb-20">
 
@@ -210,17 +199,6 @@ root2.render(<Dashboard />);`;
           elements.
         </div>
 
-        {/* ── bottom prev / next ── */}
-        <div className="flex items-center justify-between mt-12">
-          <button className="flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 bg-white hover:bg-gray-100 border border-gray-200 px-4 py-2 rounded-lg transition-colors">
-            <ChevronLeft className="w-4 h-4" />
-            Previous
-          </button>
-          <button className="flex items-center gap-1.5 text-sm font-semibold text-white bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-lg transition-colors shadow-sm">
-            Next
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
 
       </div>
     </div>

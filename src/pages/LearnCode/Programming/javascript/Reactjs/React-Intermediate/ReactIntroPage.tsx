@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Play,
   CheckCircle,
@@ -15,11 +15,10 @@ import {
   Code,
   Smartphone,
   Cloud,
-  ChevronRight,
-  ChevronLeft,
   Download,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+
+import { useLearnContext } from "../../../../../../context/LearnContext";
 
 
 // ============================================================================
@@ -39,7 +38,7 @@ interface CodeBlockProps {
  * CodeBlock Component - Displays syntax-highlighted code with copy and try-it-yourself functionality
  */
 const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
-  const navigate = useNavigate();
+
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -48,10 +47,7 @@ const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleTryItYourself = () => {
-    navigate("/all-compilers", { state: { code, language: "React JS" } });
-  };
-
+  
   return (
     <div className="rounded-xl overflow-hidden border border-slate-700 shadow-xl my-6">
       <div className="bg-slate-800 flex items-center justify-between px-4 py-2.5">
@@ -77,14 +73,7 @@ const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
             {copied ? <Check size={12} /> : <Copy size={12} />}
             {copied ? "Copied!" : "Copy"}
           </button>
-          {language === "jsx" && (
-            <button
-              onClick={handleTryItYourself}
-              className="flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 px-3 py-1.5 rounded-md shadow-lg hover:opacity-90 transition-opacity"
-            >
-              <Play size={12} fill="white" /> Try it Yourself »
-            </button>
-          )}
+         
         </div>
       </div>
       <div className="bg-slate-900 p-5 overflow-x-auto">
@@ -101,7 +90,11 @@ const CodeBlock = ({ code, language = "jsx" }: CodeBlockProps) => {
 // ============================================================================
 
 const ReactIntroPage = () => {
-  const navigate = useNavigate();
+  const { setSelectedTopic } = useLearnContext();
+
+  useEffect(() => {
+    setSelectedTopic('Introduction');
+  }, [setSelectedTopic]);
 
   const simpleComponent = `function WelcomeMessage() {
   return (
@@ -364,21 +357,7 @@ function Counter() {
           </div>
         </div>
 
-        {/* Navigation */}
-        <div className="flex justify-between items-center gap-4">
-          <button
-            onClick={() => navigate("/React/react-es6")}
-            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-white text-slate-700 border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300"
-          >
-            <ChevronLeft size={15} /> Previous
-          </button>
-          <button
-            onClick={() => navigate("/React/react-getting-started")}
-            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg border-2 font-semibold text-sm transition-all bg-emerald-600 text-white border-emerald-600 shadow-md hover:bg-emerald-700"
-          >
-            Next <ChevronRight size={15} />
-          </button>
-        </div>
+        
       </div>
     </div>
   );

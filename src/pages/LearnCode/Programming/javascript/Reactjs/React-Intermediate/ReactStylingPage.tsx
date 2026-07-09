@@ -3,9 +3,8 @@ import React, { useState, useCallback, } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ChevronRight,
-  ChevronLeft,
   Home,
-  Play,
+  // Play,
   CheckCircle,
   
   Copy,
@@ -56,8 +55,8 @@ interface StyleDemoProps {
 // CODE BLOCK COMPONENT
 // ============================================================================
 
-const CodeBlock = React.memo(({ code, language = "jsx", showTryIt = false }: CodeBlockProps) => {
-  const navigate = useNavigate();
+const CodeBlock = React.memo(({ code, language = "jsx", }: CodeBlockProps) => {
+  // const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
@@ -66,9 +65,7 @@ const CodeBlock = React.memo(({ code, language = "jsx", showTryIt = false }: Cod
     setTimeout(() => setCopied(false), 2000);
   }, [code]);
 
-  const handleTryItYourself = useCallback(() => {
-    navigate("/all-compilers", { state: { code, language } });
-  }, [navigate, code, language]);
+
 
   return (
     <div className="rounded-xl overflow-hidden border border-slate-200 shadow-md my-5 transition-all hover:shadow-lg">
@@ -98,16 +95,7 @@ const CodeBlock = React.memo(({ code, language = "jsx", showTryIt = false }: Cod
           <code className="text-slate-300 whitespace-pre">{code}</code>
         </pre>
       </div>
-      {showTryIt && (
-        <div className="bg-slate-50 border-t border-slate-200 px-4 py-2.5 flex justify-end">
-          <button
-            onClick={handleTryItYourself}
-            className="bg-gradient-to-r from-emerald-600 to-emerald-500 text-white px-4 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 hover:from-emerald-700 hover:to-emerald-600 transition-all"
-          >
-            <Play size={14} fill="white" /> Try it Yourself »
-          </button>
-        </div>
-      )}
+     
     </div>
   );
 });
@@ -538,21 +526,6 @@ function ThemedComponent() {
           <span className="text-emerald-600 font-semibold">Styling</span>
         </div>
 
-        {/* ===== TOP NAVIGATION ===== */}
-        <div className="flex justify-between mb-8">
-          <button 
-            onClick={() => navigate("/react/context")}
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all"
-          >
-            <ChevronLeft size={15} /> useContext
-          </button>
-          <button 
-            onClick={() => navigate("/react/forms")}
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition-all shadow-md"
-          >
-            Forms <ChevronRight size={15} />
-          </button>
-        </div>
 
         {/* ===== HERO SECTION ===== */}
         <div className={`bg-gradient-to-br from-emerald-50 via-cyan-50 to-white border border-emerald-100 rounded-2xl p-8 mb-10 ${isDarkPreview ? "bg-gradient-to-br from-slate-800 to-slate-900 border-slate-700" : ""}`}>
@@ -1058,30 +1031,6 @@ function ThemedComponent() {
             </div>
           </div>
         </section>
-
-        {/* ===== BOTTOM NAVIGATION ===== */}
-        <div className="flex justify-between mt-8 pt-6 border-t border-slate-200">
-          <button 
-            onClick={() => navigate("/react/context")}
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg border-2 border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:bg-slate-50 transition-all"
-          >
-            <ChevronLeft size={15} /> useContext
-          </button>
-          <div className="flex gap-3">
-            <button 
-              onClick={() => window.open("https://tailwindcss.com/docs", "_blank")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-slate-200 bg-white text-slate-600 text-sm hover:bg-slate-50 transition-all"
-            >
-              <ExternalLink size={14} /> Tailwind Docs
-            </button>
-            <button 
-              onClick={() => navigate("/react/forms")}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition-all shadow-md"
-            >
-              Forms <ChevronRight size={15} />
-            </button>
-          </div>
-        </div>
 
         {/* ===== BOTTOM RESOURCE CARDS ===== */}
         <div className="grid md:grid-cols-2 gap-5 mt-8">

@@ -2,16 +2,11 @@ import { useState } from "react";
 
 import {
   ChevronRight,
-  ChevronLeft,
   Home,
-  Book,
   CheckCircle,
-  ArrowRight,
-  ExternalLink,
   Copy,
   Check,
   Package,
-  Zap,
 } from "lucide-react";
 import { Button } from "../../../../../../components/layout/button";
 
@@ -425,27 +420,7 @@ const ReactCodeSplittingPage = () => {
               <span className="text-gray-900 font-medium">Code Splitting</span>
             </div>
 
-            {/* Prev / Next */}
-            <div className="flex justify-between items-center mb-8">
-              <Button
-                variant="outline"
-                size="sm"
-                className="font-mono text-white border-0 hover:opacity-80 text-xs sm:text-sm"
-                style={{ backgroundColor: ACCENT }}
-              >
-                <ChevronLeft className="w-4 h-4 mr-1" />
-                React HOME
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                className="font-mono text-white border-0 hover:opacity-80 text-xs sm:text-sm"
-                style={{ backgroundColor: ACCENT }}
-              >
-                Lazy Loading
-                <ChevronRight className="w-4 h-4 ml-1" />
-              </Button>
-            </div>
+       
 
             {/* ── Article ───────────────────────────────────────────────────── */}
             <article>
@@ -838,70 +813,8 @@ const ReactCodeSplittingPage = () => {
                 </div>
               </section>
 
-              {/* ── Bottom Navigation ────────────────────────────────────────── */}
-              <div className="flex justify-between items-center pt-6 border-t border-gray-300">
-                <Button
-                  className="font-mono text-white border-0 hover:opacity-80 text-xs sm:text-sm"
-                  style={{ backgroundColor: ACCENT }}
-                >
-                  <ChevronLeft className="w-4 h-4 mr-2" />
-                  React HOME
-                </Button>
-                <Button
-                  className="font-mono text-white border-0 hover:opacity-80 text-xs sm:text-sm"
-                  style={{ backgroundColor: ACCENT }}
-                >
-                  Lazy Loading
-                  <ChevronRight className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
-
-              {/* ── CTA Cards ────────────────────────────────────────────────── */}
-              <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-[#FFF4A3] p-5 sm:p-6 rounded-lg border border-[#ffeb3b] hover:shadow-lg transition-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-lg flex items-center justify-center mr-3 sm:mr-4 shrink-0">
-                      <Zap className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: ACCENT }} />
-                    </div>
-                    <h3 className="font-bold text-base sm:text-lg text-gray-900">
-                      Measure Your Bundle Size
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-gray-700 mb-4">
-                    Run bundle analysis on your current project to see where you
-                    can make the biggest improvements.
-                  </p>
-                  <Button
-                    className="w-full font-mono text-white border-0 hover:opacity-80 text-xs sm:text-sm"
-                    style={{ backgroundColor: ACCENT }}
-                  >
-                    Learn About Bundle Analysis
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </div>
-
-                <div className="bg-[#FFF4A3] p-5 sm:p-6 rounded-lg border border-[#ffeb3b] hover:shadow-lg transition-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-lg flex items-center justify-center mr-3 sm:mr-4 shrink-0">
-                      <Book className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: ACCENT }} />
-                    </div>
-                    <h3 className="font-bold text-base sm:text-lg text-gray-900">
-                      Advanced Patterns
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-gray-700 mb-4">
-                    Explore advanced code splitting techniques like component
-                    co-location, chunk grouping, and priority loading.
-                  </p>
-                  <Button
-                    className="w-full font-mono text-white border-0 hover:opacity-80 text-xs sm:text-sm"
-                    style={{ backgroundColor: ACCENT }}
-                  >
-                    Read Advanced Guide
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </Button>
-                </div>
-              </div>
+    
+         
 
             </article>
           </div>

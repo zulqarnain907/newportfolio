@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   ChevronRight,
-  ChevronLeft,
+  // ChevronLeft,
   Home,
   Copy,
   Check,
@@ -571,14 +571,7 @@ function FileUpload() {
           </div>
 
           {/* Nav */}
-          <div className="flex justify-between mb-8">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
-              <ChevronLeft size={15} /> Previous
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-pink-600 border border-pink-600 text-white text-sm font-semibold hover:bg-pink-500 transition-colors cursor-pointer shadow-lg shadow-pink-900/30">
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
+        
 
           {/* Hero */}
           <div className="rounded-2xl border border-pink-500/20 bg-gradient-to-br from-slate-900 via-pink-950/20 to-slate-900 p-7 mb-8">
@@ -829,35 +822,6 @@ function FileUpload() {
             </div>
           </section>
 
-          {/* Bottom Nav */}
-          <div className="flex justify-between mb-10">
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 text-slate-300 text-sm font-semibold hover:bg-slate-800 transition-colors cursor-pointer">
-              <ChevronLeft size={15} /> Previous
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-pink-600 border border-pink-600 text-white text-sm font-semibold hover:bg-pink-500 transition-colors cursor-pointer shadow-lg shadow-pink-900/30">
-              Next <ChevronRight size={15} />
-            </button>
-          </div>
-
-          {/* Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">💻</div>
-              <h3 className="font-extrabold text-white text-base mb-2">Practice Forms</h3>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">Build a complete login form, search bar, and multi-step wizard with validation.</p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-pink-600 px-4 py-2 rounded-lg hover:bg-pink-500 transition-colors cursor-pointer">
-                Start Practice →
-              </button>
-            </div>
-            <div className="bg-gradient-to-br from-amber-950/40 to-slate-900 border border-amber-500/20 rounded-2xl p-6 hover:-translate-y-1 transition-transform duration-200 cursor-pointer">
-              <div className="text-2xl mb-3">🎯</div>
-              <h3 className="font-extrabold text-amber-100 text-base mb-2">Interview Prep</h3>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">React forms interview questions — controlled vs uncontrolled, validation patterns and more.</p>
-              <button className="flex items-center gap-2 text-xs font-bold text-white bg-amber-600 px-4 py-2 rounded-lg hover:bg-amber-500 transition-colors cursor-pointer">
-                Start Prep →
-              </button>
-            </div>
-          </div>
 
         </div>
       </div>
