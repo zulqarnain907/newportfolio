@@ -81,7 +81,7 @@ export default function ReactSidebar({
       {/* Sidebar panel */}
       <aside
         className={[ 
-          "fixed  left-0 top-0 h-full w-72 bg-[#E7E9EB] border-r pt-24 border-gray-300",
+          "fixed  left-0 top-0 h-full w-72 bg-[#E7E9EB] border-r pt- border-gray-300",
           "overflow-y-auto transform transition-transform duration-300 z-40",
           "lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen",
           isOpen ? "translate-x-0" : "-translate-x-full",

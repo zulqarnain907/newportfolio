@@ -366,15 +366,48 @@ export default function LeetCodePanel({
       </div>
 
       {/* ── Stats Row ────────────────────────────────────────────────────────── */}
-      <div className={`px-5 py-3 border-b ${T.border} flex-shrink-0
-        ${isDark ? "" : "bg-white"}`}>
-        <div className="flex gap-2">
-          <StatCard icon={<Zap size={12} />}       label="Easy"   value={`${stats.solvedEasy}/${stats.easy}`}     accent={isDark ? "text-emerald-400" : "text-emerald-600"} isDark={isDark} />
-          <StatCard icon={<TrendingUp size={12} />} label="Medium" value={`${stats.solvedMedium}/${stats.medium}`} accent={isDark ? "text-amber-400"   : "text-amber-600"}   isDark={isDark} />
-          <StatCard icon={<Flame size={12} />}      label="Hard"   value={`${stats.solvedHard}/${stats.hard}`}     accent={isDark ? "text-red-400"     : "text-red-600"}     isDark={isDark} />
-          <StatCard icon={<Star size={12} />}       label="Total"  value={`${solvedSet.size}`} sub={`/ ${leetcodeProblems.length}`} accent={isDark ? "text-indigo-400" : "text-indigo-600"} isDark={isDark} />
-        </div>
-      </div>
+     <div
+  className={`px-5 py-3 border-b ${T.border} flex-shrink-0 ${
+    isDark ? "" : "bg-white"
+  }`}
+>
+  <div className="flex gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
+    <div className="flex gap-2 min-w-max">
+      <StatCard
+        icon={<Zap size={12} />}
+        label="Easy"
+        value={`${stats.solvedEasy}/${stats.easy}`}
+        accent={isDark ? "text-emerald-400" : "text-emerald-600"}
+        isDark={isDark}
+      />
+
+      <StatCard
+        icon={<TrendingUp size={12} />}
+        label="Medium"
+        value={`${stats.solvedMedium}/${stats.medium}`}
+        accent={isDark ? "text-amber-400" : "text-amber-600"}
+        isDark={isDark}
+      />
+
+      <StatCard
+        icon={<Flame size={12} />}
+        label="Hard"
+        value={`${stats.solvedHard}/${stats.hard}`}
+        accent={isDark ? "text-red-400" : "text-red-600"}
+        isDark={isDark}
+      />
+
+      <StatCard
+        icon={<Star size={12} />}
+        label="Total"
+        value={`${solvedSet.size}`}
+        sub={`/ ${leetcodeProblems.length}`}
+        accent={isDark ? "text-indigo-400" : "text-indigo-600"}
+        isDark={isDark}
+      />
+    </div>
+  </div>
+</div>
 
       {/* ── Search & Filters ──────────────────────────────────────────────────── */}
       <div className={`px-5 py-3 border-b ${T.border} flex-shrink-0 space-y-2.5

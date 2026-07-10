@@ -69,10 +69,10 @@ const sidebarSections: SidebarSection[] = [
       "React Deployment",
     ],
   },
-  {
-    title: "React Projects",
-    items: ["React Todo App", "React Calculator", "React Weather App"],
-  },
+  // {
+  //   title: "React Projects",
+  //   items: ["React Todo App", "React Calculator", "React Weather App"],
+  // },
   {
     title:"React Interview Questios",
     items:["React Interview Questions"]
@@ -172,7 +172,7 @@ const ReactLayout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans mt-24">
+    <div className="min-h-screen bg-slate-50 font-sans">
       <div className="flex flex-col lg:flex-row relative">
         {/* Sidebar */}
         <ReactSidebar
