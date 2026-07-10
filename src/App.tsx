@@ -133,7 +133,7 @@ const App = () => (
 </Route>
 
 {/* JavaScript */}
-  <Route path="/javascript" element={<JavascriptTutorialsHomePage/>}/>
+  {/* <Route path="/javascript" element={<JavascriptTutorialsHomePage/>}/> */}
 <Route path="/javascript" element={<JavascriptLayout/>}>
 
   {/* <Route index element={<JavaScriptIntroPage />} /> */}

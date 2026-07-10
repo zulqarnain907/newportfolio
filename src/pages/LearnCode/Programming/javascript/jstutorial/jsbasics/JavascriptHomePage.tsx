@@ -549,7 +549,7 @@ const JavascriptTutorialsHomePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Footer */}
+      {/* Footer
       <footer className="bg-gray-900 text-white py-12">
         <div className="container mx-auto px-4">
           <div className="text-center">
@@ -571,7 +571,7 @@ const JavascriptTutorialsHomePage: React.FC = () => {
             <p className="text-gray-500 text-sm">© 2024 JavaScript Tutorials. All rights reserved.</p>
           </div>
         </div>
-      </footer>
+      </footer> */}
     </div>
   );
 };

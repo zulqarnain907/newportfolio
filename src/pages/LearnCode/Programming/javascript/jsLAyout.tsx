@@ -14,7 +14,7 @@ const sidebarSections = [
       "How JS Works (Browser + Engine)",
       "JS Setup & Environment",
       "First Program",
-      "Console & Output"
+      // "Console & Output"
     ]
   },
 

@@ -131,23 +131,33 @@ function ReactPrevNextNavigation({
           navigate(`/React/${itemToSlug(prevTopic)}`);
         }}
       >
-        ← Previous
+        ←Previous
       </button>
 
-      <div className=" font-bold text-gray-800 whitespace-nowrap">
-        {currentTopic ? currentTopic : ""}
-      </div>
+  <div className="font-semibold text-gray-800 whitespace-nowrap">
+  <span className="sm:hidden">
+    {currentTopic
+      ? currentTopic.length > 20
+        ? `${currentTopic.slice(0, 13)}..`
+        : currentTopic
+      : ""}
+  </span>
+
+  <span className="hidden sm:inline">
+    {currentTopic}
+  </span>
+</div>
 
       <button
         type="button"
-        className={`${buttonBase} bg-emerald-600 hover:bg-emerald-700 rounded-lg text-white`}
+        className={`${buttonBase} bg-emerald-600 hover:bg-emerald-700 rounded-lg text-white `}
         disabled={!nextTopic}
         onClick={() => {
           if (!nextTopic) return;
           navigate(`/React/${itemToSlug(nextTopic)}`);
         }}
       >
-        Next →
+        Next→
       </button>
     </div>
   );
@@ -199,7 +209,7 @@ const ReactLayout = () => {
           <Outlet />
 
           {/* Prev / Next navigation */}
-          <div className="pb-28 mx-10"><ReactPrevNextNavigation
+          <div className="pb-28 mx-5"><ReactPrevNextNavigation
             currentSlug={currentSlug}
             navigate={navigate}
             itemToSlug={itemToSlug}
