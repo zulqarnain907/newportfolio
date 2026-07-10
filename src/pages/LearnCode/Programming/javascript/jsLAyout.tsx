@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Code } from "lucide-react";
 import Sidebar from "../../../../components/section/SideBarSection";
 import { ToggleSideBarButton } from "../../../../components/ui/TogleSideBarButton";
+import { PrevNextNavigation } from "./Reactjs/ReactLayout";
 
 
 
@@ -26,7 +27,7 @@ const sidebarSections = [
       "Type Conversion",
       "Operators",
       "Expressions & Statements",
-      "Comments"
+      // "Comments"
     ]
   },
 
@@ -159,17 +160,7 @@ const sidebarSections = [
     ]
   },
 
-  {
-    title: "14. Projects",
-    items: [
-      "Counter App",
-      "Todo App",
-      "Calculator",
-      "Weather App (API)",
-      "Quiz App",
-      "Notes App"
-    ]
-  },
+  
 
   {
     title: "15. Interview Preparation",
@@ -179,7 +170,7 @@ const sidebarSections = [
       "Closures Questions",
       "this Keyword Scenarios",
       "Event Loop Questions",
-      "Coding Challenges"
+    
     ]
   }
 ];
@@ -187,17 +178,35 @@ const sidebarSections = [
 const JavascriptLayout = () => {
 
 
+  const { pathname } = useLocation();
 
-
+const itemToSlug = (item: string): string =>
+  item.toLowerCase().split(" ").join("-");
+const currentSlug = pathname.split("/").pop() ?? "";
 
     const navigate = useNavigate()
-  const [activeItem, setActiveItem] = useState(localStorage.getItem("activeItem") || "React Introduction");
+  const [activeItem, setActiveItem] = useState(currentSlug|| "what is javscript");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  localStorage.setItem("activeItem", activeItem);
-useEffect(() => {
- const saved = localStorage.getItem("activeItem");
- if(saved) setActiveItem(saved);
-}, []);
+
+// useEffect(() => {
+//  const saved = localStorage.getItem("activeItem");
+//  if(saved) setActiveItem(saved);
+// }, []);
+const slugToItemMap: Record<string, string> = sidebarSections
+  .flatMap((section) => section.items)
+  .reduce((acc, item) => {
+    acc[itemToSlug(item)] = item;
+    return acc;
+  }, {} as Record<string, string>);
+ useEffect(() => {
+    const matchedItem = slugToItemMap[currentSlug];
+    setActiveItem(matchedItem ?? "what is javscript");
+  }, [currentSlug]);
+
+  const handleItemClick = (item: string) => {
+    setActiveItem(item);
+    navigate(`/javascript/${itemToSlug(item)}`);
+  };
   return (
     <div
       style={{
@@ -216,16 +225,8 @@ useEffect(() => {
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
           activeItem={activeItem}
-        onItemClick={(item) => {
-  setActiveItem(item);
-
-  const slug = item
-    .toLowerCase()
-    .replace(/\s+/g, "-"); // convert to URL
-
-  navigate(`/javascript/${slug}`);
-}}
-          title="React Tutorial"
+        onItemClick={handleItemClick}
+          title="javscript Tutorial"
           icon={<Code className="w-5 h-5 text-[#04AA6D]" />}
           accentBgClass="bg-[#04AA6D]"
         />
@@ -240,7 +241,16 @@ useEffect(() => {
         {/* Page content injected here by React Router */}
         <main className="flex-1 min-w-0">
           <Outlet />
+             <div className="pb-28 mx-5"><PrevNextNavigation
+         topic="javascript"
+            currentSlug={currentSlug.length > 20
+        ? currentSlug.slice(0, 10): currentSlug}
+            navigate={navigate}
+            itemToSlug={itemToSlug}
+            allTopics={sidebarSections.flatMap((s) => s.items)}
+          /></div>
         </main>
+      
 
       </div>
     </div>

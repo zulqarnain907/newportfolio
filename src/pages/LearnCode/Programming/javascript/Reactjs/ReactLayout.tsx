@@ -96,13 +96,15 @@ const slugToItemMap: Record<string, string> = sidebarSections
 const DEFAULT_ITEM = "React Introduction";
 
 type PrevNextProps = {
+  topic:string
   currentSlug: string;
   navigate: ReturnType<typeof useNavigate>;
   itemToSlug: (item: string) => string;
   allTopics: string[];
 };
 
-function ReactPrevNextNavigation({
+export function PrevNextNavigation({
+  topic,
   currentSlug,
   navigate,
   itemToSlug,
@@ -128,7 +130,7 @@ function ReactPrevNextNavigation({
         disabled={!prevTopic}
         onClick={() => {
           if (!prevTopic) return;
-          navigate(`/React/${itemToSlug(prevTopic)}`);
+          navigate(`/${topic}/${itemToSlug(prevTopic)}`);
         }}
       >
         ←Previous
@@ -138,7 +140,7 @@ function ReactPrevNextNavigation({
   <span className="sm:hidden">
     {currentTopic
       ? currentTopic.length > 20
-        ? `${currentTopic.slice(0, 13)}..`
+        ? `${currentTopic.slice(0, 10)}..`
         : currentTopic
       : ""}
   </span>
@@ -154,7 +156,7 @@ function ReactPrevNextNavigation({
         disabled={!nextTopic}
         onClick={() => {
           if (!nextTopic) return;
-          navigate(`/React/${itemToSlug(nextTopic)}`);
+          navigate(`/${topic}/${itemToSlug(nextTopic)}`);
         }}
       >
         Next→
@@ -209,7 +211,8 @@ const ReactLayout = () => {
           <Outlet />
 
           {/* Prev / Next navigation */}
-          <div className="pb-28 mx-5"><ReactPrevNextNavigation
+          <div className="pb-28 mx-5"><PrevNextNavigation
+          topic="React"
             currentSlug={currentSlug}
             navigate={navigate}
             itemToSlug={itemToSlug}

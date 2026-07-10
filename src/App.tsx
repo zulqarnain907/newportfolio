@@ -75,7 +75,7 @@ import EthicalHackingPage from "./pages/LearnCode/Programming/ethicalhacking/Eth
 import DataScienceTutorialPage from "./pages/LearnCode/Programming/datascience/DataScinecPage";
 import { javascriptRoutes } from "./pages/LearnCode/Programming/javascript/jsroutes";
 
-import JavascriptTutorialsHomePage from "./pages/LearnCode/Programming/javascript/jstutorial/jsbasics/JavascriptHomePage";
+// import JavascriptTutorialsHomePage from "./pages/LearnCode/Programming/javascript/jstutorial/jsbasics/JavascriptHomePage";
 import DSAWithJavaHomePage from "./pages/LearnCode/Programming/dsawithjava/DSAHomePage";
 import ReactHomePage from "./pages/LearnCode/Programming/javascript/Reactjs/React-Intermediate/ReactHomePage";
 import JavascriptLayout from "./pages/LearnCode/Programming/javascript/jsLAyout";
